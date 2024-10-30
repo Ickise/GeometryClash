@@ -7,8 +7,6 @@ public class UnitScriptable : ScriptableObject
 
 public string NAME;
 public int numberTest;
-public int hhh;
-public string hhhjj;
-public float hhhjjg;
-public int jj;
+public float i;
+public int o;
 }
