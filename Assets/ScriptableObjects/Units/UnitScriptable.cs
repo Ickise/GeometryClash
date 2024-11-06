@@ -5,8 +5,12 @@ using UnityEngine;
 public class UnitScriptable : ScriptableObject 
 {
 
-public string NAME;
-public int numberTest;
-public float i;
-public int o;
+public string name;
+public int life;
+public float speed;
+public float damage;
+public float range;
+public float zone;
+public float cost;
+public string note;
 }
