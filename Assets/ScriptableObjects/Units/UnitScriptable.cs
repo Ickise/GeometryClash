@@ -11,6 +11,8 @@ public float speed;
 public float damage;
 public float range;
 public float zone;
+public bool isUnlocked;
+public rarity rarity;
 public float cost;
 public string note;
 }

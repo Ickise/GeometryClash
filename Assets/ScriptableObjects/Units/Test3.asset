@@ -18,5 +18,7 @@ MonoBehaviour:
   damage: 20
   range: 1
   zone: 1
+  isUnlocked: 1
+  rarity: 0
   cost: 1
   note: 

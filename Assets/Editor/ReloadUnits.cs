@@ -39,6 +39,10 @@ public class ReloadUnits : Editor
                     currentVariable.SetValue(newUnit, int.Parse($"{(dataLines[i].Split(";")[y])}", NumberStyles.Integer)); 
                 if (type == typeof(float))
                     currentVariable.SetValue(newUnit, float.Parse($"{(dataLines[i].Split(";")[y])}", NumberStyles.Float));
+                if (type == typeof(bool))
+                    currentVariable.SetValue(newUnit, bool.Parse($"{(dataLines[i].Split(";")[y])}"));
+                if (type == typeof(rarity))
+                    currentVariable.SetValue(newUnit, Enum.Parse(typeof(rarity),$"{(dataLines[i].Split(";")[y])}"));
             }
             AssetDatabase.CreateAsset(newUnit, $"Assets/ScriptableObjects/Units/{data[0]}.asset");
         }
