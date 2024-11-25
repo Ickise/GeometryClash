@@ -19,6 +19,7 @@ MonoBehaviour:
   range: 1.25
   zone: 1.25
   isUnlocked: 0
-  rarity: 1
+  attackSpeed: 1.25
+  rarity: 3
   cost: 6
   note: 
