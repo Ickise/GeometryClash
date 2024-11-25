@@ -3,12 +3,12 @@ using UnityEngine;
 public class InkManager : MonoBehaviour
 {
     public static InkManager instance;
-
-    [SerializeField] private int playerInk = 0;
-
+    
     [SerializeField] private InkUI _inkUI;
 
     [SerializeField] private float interval = 1f;
+
+    private int playerInk = 0;
 
     private float time;
 
