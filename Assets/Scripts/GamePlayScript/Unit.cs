@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class Unit : MonoBehaviour, IDamageable
@@ -13,7 +12,6 @@ public class Unit : MonoBehaviour, IDamageable
     private float timer;
     private float life;
     public bool isPlayer;
-    public bool canGo;
 
 
     private void Start()
@@ -26,7 +24,7 @@ public class Unit : MonoBehaviour, IDamageable
     void Update()
     {
         var step =  5 * Time.deltaTime;
-        if(currentTarget!= null && canGo)
+        if(currentTarget!= null)
             transform.position = Vector3.MoveTowards(transform.position, new Vector2(transform.position.x, currentTarget.position.y), step);
         if (timer <= 0) return;
         timer -= Time.deltaTime;
@@ -37,9 +35,8 @@ public class Unit : MonoBehaviour, IDamageable
     {
         if (timer <= 0) timer = coolDown;
         currentTarget = null;
-        if (!other.gameObject.GetComponent(typeof(IDamageable))) return;
-        if(other.gameObject.GetComponent<Unit>() && other.gameObject.GetComponent<Unit>().isPlayer) return;
-        other.gameObject.GetComponent<IDamageable>().TakeDamage(data.damage);
+        if (other.gameObject.GetComponent(typeof(IDamageable)) && !other.gameObject.GetComponent<Unit>().isPlayer)
+            other.gameObject.GetComponent<IDamageable>().TakeDamage(data.damage);
     }
 
     public void TakeDamage(float damage)
