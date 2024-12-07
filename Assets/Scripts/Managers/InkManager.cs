@@ -8,6 +8,8 @@ public class InkManager : MonoBehaviour
 
     [SerializeField] private float interval = 1f;
 
+    [SerializeField] private int startingInkStock;
+    
     private int playerInk = 0;
 
     private float time;
@@ -27,6 +29,8 @@ public class InkManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
+
+        playerInk = startingInkStock;
     }
 
     private void Update()
