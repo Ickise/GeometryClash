@@ -11,6 +11,7 @@ public class PlayerInfo : MonoBehaviour
     {
         if(instance == null) PlayerInfo.instance = this;
         else Destroy(this);
+        DontDestroyOnLoad(this);
     }
     
 }
