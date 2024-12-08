@@ -6,6 +6,7 @@ using System.Linq;
 using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
+using Random = UnityEngine.Random;
 
 public class CollectionLibrary : MonoBehaviour
 {
@@ -57,7 +58,7 @@ public class CollectionLibrary : MonoBehaviour
     [ContextMenu("AddTest")]
     private void AddTest()
     {
-        DeckManager.Deck.AddUnit(allUnits[0]);
+        DeckManager.Deck.AddUnit(allUnits[Random.Range(0, allUnits.Count)]);
     }
 
 
