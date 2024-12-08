@@ -13,8 +13,9 @@ public class EffectManager : MonoBehaviour
     private List<IEffect> columnEffects; //les 3 effets assignés à chaque colonne
 
     [SerializeField, Header("EffectManager parameters"),
-     Tooltip("Il faut mettre 3 cases, la première est au bout de combien de seconde le premier effet s'active, etc...")]
-    private float[] effectActivationTimes = { 20, 60, 100 };
+     Tooltip(
+         "Il faut mettre 3 variables, la première est au bout de combien de seconde le premier effet s'active, ensuite la seconde est le nombre de seconde où le prochain effet va s'activer après le premier ")]
+    private float[] effectActivationTimes = { 20, 40, 40 };
 
     private Character player;
     private AI ai;
