@@ -35,7 +35,8 @@ public class Unit : MonoBehaviour, IDamageable
     {
         if (timer <= 0) timer = coolDown;
         currentTarget = null;
-        if (other.gameObject.GetComponent(typeof(IDamageable)) && !other.gameObject.GetComponent<Unit>().isPlayer)
+        if (other.gameObject.GetComponent(typeof(IDamageable)) && (other.gameObject.GetComponent<Tower>() ||
+                                                                   !other.gameObject.GetComponent<Unit>().isPlayer))
             other.gameObject.GetComponent<IDamageable>().TakeDamage(data.damage);
     }
 
