@@ -25,8 +25,6 @@ public class CardShow : MonoBehaviour
             _ => bacgroundColor.color
         };
     }
-
-    // Update is called once per frame
     void Update()
     {
         
