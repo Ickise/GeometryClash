@@ -45,6 +45,7 @@ public class CollectionLibrary : MonoBehaviour
     [ContextMenu("Add in Inspector")]
     private void ListAllUnits()
     {
+        allUnits.Clear();
         if (!AssetDatabase.IsValidFolder($"Assets/ScriptableObjects/Units")) return;
         var filePaths = Directory.GetFiles($"Assets/ScriptableObjects/Units");
         if (filePaths.Length <= 0) return;

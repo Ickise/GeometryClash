@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -11,6 +12,7 @@ public class CardShow : MonoBehaviour
     [SerializeField] private Image sprite;
     [SerializeField] private GameObject lockImage;
     private Image bacgroundColor;
+    public bool isSelected;
     void Start()
     {
         lockImage.SetActive(!data.isUnlocked);
@@ -24,9 +26,12 @@ public class CardShow : MonoBehaviour
             rarity.legendary => Color.yellow,
             _ => bacgroundColor.color
         };
+        GetComponent<Button>().interactable = data.isUnlocked;
     }
-    void Update()
+    public void Select()
     {
-        
+        if(!DeckManager.Deck)return;
+        if (!isSelected) DeckManager.Deck.AddUnit(data);
+        else DeckManager.Deck.RemoveUnit(data);
     }
 }
