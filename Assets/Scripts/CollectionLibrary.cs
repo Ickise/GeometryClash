@@ -9,14 +9,14 @@ using Object = UnityEngine.Object;
 
 public class CollectionLibrary : MonoBehaviour
 {
-    private List<UnitScriptable> allUnits = new();
+    [SerializeField]private List<UnitScriptable> allUnits = new();
     private List<CardShow> cards = new();
     [SerializeField] private CardShow cardShow;
     [SerializeField] private Transform layout;
 
     private void Awake()
     {
-        ListAllUnits();
+        //ListAllUnits();
         CreateCards();
     }
 
@@ -40,6 +40,8 @@ public class CollectionLibrary : MonoBehaviour
             cards.Add(current);
         }
     }
+    
+    [ContextMenu("Add in Inspector")]
     private void ListAllUnits()
     {
         if (!AssetDatabase.IsValidFolder($"Assets/ScriptableObjects/Units")) return;
@@ -51,6 +53,11 @@ public class CollectionLibrary : MonoBehaviour
             if (obj is not UnitScriptable asset) continue;
             if (!allUnits.Contains(asset)) allUnits.Add(asset);
         }
+    }
+    [ContextMenu("AddTest")]
+    private void AddTest()
+    {
+        DeckManager.Deck.AddUnit(allUnits[0]);
     }
 
 
