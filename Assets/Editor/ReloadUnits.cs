@@ -43,6 +43,12 @@ public class ReloadUnits : Editor
                     currentVariable.SetValue(newUnit, bool.Parse($"{(dataLines[i].Split(";")[y])}"));
                 if (type == typeof(rarity))
                     currentVariable.SetValue(newUnit, Enum.Parse(typeof(rarity),$"{(dataLines[i].Split(";")[y])}"));
+                if (type == typeof(Sprite))
+                {
+                    if (!AssetDatabase.LoadAssetAtPath($"Assets/Art/Sprites/{(dataLines[i].Split(";")[y])}.png", typeof(Sprite))) continue;
+                    currentVariable.SetValue
+                        (newUnit, AssetDatabase.LoadAssetAtPath($"Assets/Art/Sprites/{(dataLines[i].Split(";")[y])}.png", typeof(Sprite)));
+                }
             }
             AssetDatabase.CreateAsset(newUnit, $"Assets/ScriptableObjects/Units/{data[0]}.asset");
         }

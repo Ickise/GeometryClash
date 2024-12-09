@@ -40,21 +40,26 @@ public class InputManager : MonoBehaviour
       inputMap.Touch.TouchPress.started += ctx => EndTouch(ctx);
    }
 
-   private void EndTouch(InputAction.CallbackContext ctx)
+   public Vector2 EndTouch(InputAction.CallbackContext ctx)
    {
       Debug.Log("Touch Ended" + inputMap.Touch.TouchPosition.ReadValue<Vector2>());
       if (OnEndTouch != null) OnEndTouch(inputMap.Touch.TouchPosition.ReadValue<Vector2>(), (float)ctx.time);
+      return inputMap.Touch.TouchPosition.ReadValue<Vector2>();
    }
 
-   private void StartTouch(InputAction.CallbackContext ctx)
+   public Vector2 StartTouch(InputAction.CallbackContext ctx)
    {
       Debug.Log("Touch started" + inputMap.Touch.TouchPosition.ReadValue<Vector2>());
       if (OnStartTouch != null) OnStartTouch(inputMap.Touch.TouchPosition.ReadValue<Vector2>(), (float)ctx.startTime);
+      return inputMap.Touch.TouchPosition.ReadValue<Vector2>();
    }
 
+   
    public Vector2 GetCurrentPos()
    {
       return inputMap.Touch.TouchPosition.ReadValue<Vector2>();
    }
+   
+   
    
 }
