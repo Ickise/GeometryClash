@@ -89,12 +89,6 @@ public class EffectManager : MonoBehaviour
         {
             selectedEffects.Add(shuffledEffects[i]);
         }
-
-        Debug.Log("Les effets sélectionnés pour la partie sont : ");
-        foreach (var effect in selectedEffects)
-        {
-            Debug.Log($"{effect.GetType().Name}");
-        }
     }
 
     private void AssignEffectsToColumns()
@@ -141,7 +135,6 @@ public class EffectManager : MonoBehaviour
 
         IEffect effect = columnEffects[columnIndex];
 
-        //faire l'appel de l'UI ici pour mettre à jour visuellement
         _effectUI.UpdateEffectAnnouncement(effect, columnIndex);
     }
 
