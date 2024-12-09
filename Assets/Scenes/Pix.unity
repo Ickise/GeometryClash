@@ -3061,7 +3061,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 378683250}
         m_TargetAssemblyTypeName: GridManager, Assembly-CSharp
-        m_MethodName: Testing
+        m_MethodName: SpawnSelected
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

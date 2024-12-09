@@ -10,12 +10,13 @@ public class CardUnit : MonoBehaviour
 {
    private TMP_Text unitName;
    public UnitScriptable data;
-   private Image img;
+   private Image backgroundImg;
+   [SerializeField] private Image unitImg;
    private GridManager gridManager;
 
    private void Awake()
    {
-      img = GetComponent<Image>();
+      backgroundImg = GetComponent<Image>();
       unitName = GetComponentInChildren<TMP_Text>();
       Unselection();
       gridManager = GridManager.gridManager;
@@ -26,12 +27,12 @@ public class CardUnit : MonoBehaviour
    {
       data = unitData;
       name = $"{unitData.name}Card";
-      unitName.text = unitData.name + "\n" + unitData.cost;
+      unitName.text = $"{unitData.name}\n Cost : {unitData.cost}";
    }
    
    public void Selection()
    {
-      img.color = Color.blue;
+      backgroundImg.color = Color.blue;
       if (gridManager.selected == this) return;
       if(gridManager.selected ) GridManager.gridManager.selected.Unselection();
       gridManager.selected = this;
@@ -40,7 +41,7 @@ public class CardUnit : MonoBehaviour
 
    public void Unselection()
    {
-      img.color = Color.black;
+      backgroundImg.color = Color.black;
    }
    
    

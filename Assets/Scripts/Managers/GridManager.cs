@@ -84,9 +84,10 @@ public class GridManager : MonoBehaviour
             unit.canGo = true;
     }
 
-    [ContextMenu("Testing Spawwn")]
-    public void Testing()
+    [ContextMenu("SpawnSelected")]
+    public void SpawnSelected()
     {
+        if (!selected) return;
         Spawing(selected.data);
     }
 
@@ -97,6 +98,7 @@ public class GridManager : MonoBehaviour
         current.data = unit;
         current.isPlayer = true;
         ApplyEffectOnUnit(current, GetMousePosition());
+        InkManager.instance.DecreaseInk(unit.cost);
         cooldown = 0.5f;
         middle.Add(current);
     }

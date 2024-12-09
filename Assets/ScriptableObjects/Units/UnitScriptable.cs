@@ -14,6 +14,8 @@ public float zone;
 public bool isUnlocked;
 public float attackSpeed;
 public rarity rarity;
-public float cost;
-public string note;
+public int cost;
+public string
+ note
+;
 }
