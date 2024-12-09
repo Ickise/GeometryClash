@@ -26,6 +26,7 @@ public class GridManager : MonoBehaviour
     private int[,] bigColumnMap;
 
     public Transform enemyTower;
+    public Transform playerTower;
 
 
     private void Awake()

@@ -17,7 +17,7 @@ public class Unit : MonoBehaviour, IDamageable
 
     private void Start()
     {
-        currentTarget = GridManager.gridManager.enemyTower;
+        currentTarget = isPlayer ? GridManager.gridManager.enemyTower : GridManager.gridManager.playerTower;
         sprite = GetComponent<SpriteRenderer>();
         life = data.life;
     }
@@ -25,20 +25,21 @@ public class Unit : MonoBehaviour, IDamageable
     void Update()
     {
         var step = 5 * Time.deltaTime;
-        if (currentTarget != null && canGo)
+        if (currentTarget && canGo)
             transform.position = Vector3.MoveTowards(transform.position,
                 new Vector2(transform.position.x, currentTarget.position.y), step);
         if (timer <= 0) return;
         timer -= Time.deltaTime;
     }
 
-
-    private void OnCollisionStay2D(Collision2D other)
+    private void OnTriggerEnter2D(Collider2D other)
     {
         if (timer <= 0) timer = coolDown;
         currentTarget = null;
         if (!other.gameObject.GetComponent(typeof(IDamageable))) return;
-        if (other.gameObject.GetComponent<Unit>() && other.gameObject.GetComponent<Unit>().isPlayer) return;
+        if (other.gameObject.GetComponent<Unit>() && other.gameObject.GetComponent<Unit>().isPlayer == isPlayer) return;
+        if (other.gameObject.GetComponent<Tower>() && other.gameObject.GetComponent<Tower>().isPlayer == isPlayer) return;
+        canGo = false;
         other.gameObject.GetComponent<IDamageable>().TakeDamage(data.damage);
     }
 
@@ -51,9 +52,9 @@ public class Unit : MonoBehaviour, IDamageable
         sprite.color = color;
     }
 
-
-    private void OnCollisionExit2D(Collision2D other)
+    private void OnTriggerExit2D(Collider2D other)
     {
         currentTarget = GridManager.gridManager.enemyTower;
+        canGo = true;
     }
 }

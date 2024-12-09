@@ -1,7 +1,10 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using Random = UnityEngine.Random;
 
 public class AIManager : MonoBehaviour
 {
@@ -13,58 +16,44 @@ public class AIManager : MonoBehaviour
 
     [SerializeField, Header("Settings")] 
     private float decisionInterval = 2f; 
+    private float chanceOfSpawning = 0.75f; 
+    private float decisionTimer;
 
     private Vector3Int currentTile;
-
-    private void Start()
+    
+    private void Update()
     {
-        StartCoroutine(AIDecisionLoop());
+        if (decisionTimer < decisionInterval) decisionTimer += Time.deltaTime;
+        else TryToPlaceUnit();
     }
 
-    private IEnumerator AIDecisionLoop()
-    {
-        while (true)
-        {
-            yield return new WaitForSeconds(decisionInterval);
-            TryToPlaceUnit();
-        }
-    }
-
+    // ReSharper disable Unity.PerformanceAnalysis
     private void TryToPlaceUnit()
     {
-        foreach (UnitScriptable unit in aiDeck)
+        decisionTimer = 0;
+        foreach (var unit in aiDeck.Where(unit => InkManager.instance.enemyInk >= unit.cost).Where(unit => Random.value < chanceOfSpawning))
         {
-            if (InkManager.instance.enemyInk >= unit.cost)
-            {
-                if (Random.value < 0.75f) 
-                {
-                    PlaceUnit(unit);
-                    break; 
-                }
-            }
+            PlaceUnit(unit);
+            break;
         }
     }
-
     private void PlaceUnit(UnitScriptable unit)
     {
-        Vector3 spawnCell =  new Vector3(GetRandomSpawnPosition().x + 0.5f, GetRandomSpawnPosition().y, GetRandomSpawnPosition().z);
+        var spawnCell =  new Vector3(GetRandomSpawnPosition().x - 0.5f, GetRandomSpawnPosition().y, GetRandomSpawnPosition().z);
 
-        if (!enemyTileMap.HasTile(GetRandomSpawnPosition()))
-        {
-            var newUnit = Instantiate(unitPrefab, spawnCell, Quaternion.identity);
-            newUnit.data = unit;
-            newUnit.isPlayer = false;
-
-            GridManager.gridManager.ApplyEffectOnUnit(newUnit, GetRandomSpawnPosition());
-
-            InkManager.instance.DecreaseEnemyInk(unit.cost);
-        }
+        if (enemyTileMap.HasTile(GetRandomSpawnPosition())) return;
+        var newUnit = Instantiate(unitPrefab, spawnCell, Quaternion.identity);
+        newUnit.data = unit;
+        newUnit.isPlayer = false;
+        newUnit.canGo = true;
+        GridManager.gridManager.ApplyEffectOnUnit(newUnit, GetRandomSpawnPosition());
+        InkManager.instance.DecreaseEnemyInk(unit.cost);
     }
 
     private Vector3Int GetRandomSpawnPosition()
     {
-        int x = Random.Range(0, 5);
-        int y = Random.Range(6, 8);
+        var x = Random.Range(0, 5);
+        var y = Random.Range(6, 8);
         currentTile = grid.WorldToCell( new Vector3Int(x, y, 0));
         return currentTile; 
     }
