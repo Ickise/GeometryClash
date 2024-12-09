@@ -56,4 +56,5 @@ public class InputManager : MonoBehaviour
    {
       return inputMap.Touch.TouchPosition.ReadValue<Vector2>();
    }
+   
 }
