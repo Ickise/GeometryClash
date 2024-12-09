@@ -7,7 +7,7 @@ public class EffectUI : MonoBehaviour
     [SerializeField, Header("References")] private TextMeshProUGUI effectAnnouncement;
     [SerializeField] private TextMeshProUGUI[] effectNames;
 
-    [SerializeField, Header("InkManager Settings")]
+    [SerializeField, Header("Settings")]
     private float fadeDuration = 1f;
 
     [SerializeField] private float displayDuration = 2f;

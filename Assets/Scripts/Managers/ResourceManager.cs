@@ -5,8 +5,11 @@ public class ResourceManager : MonoBehaviour
 {
     public ResourceManager instance;
 
-    public int playerMoney; //sauvegarder cette donnée
+    [SerializeField, Header("Settings")] public int playerMoney; //sauvegarder cette donnée
     public int playerLeaguePoint; //sauvegarder cette donnée
+
+    [SerializeField, Header("References")] private Reward victoryReward;
+    [SerializeField] private Reward defeatReward;
 
     [Serializable]
     public struct Reward
@@ -22,9 +25,6 @@ public class ResourceManager : MonoBehaviour
             Pack = pack;
         }
     }
-
-    [SerializeField] private Reward victoryReward;
-    [SerializeField] private Reward defeatReward;
 
     private void Awake()
     {
@@ -47,7 +47,7 @@ public class ResourceManager : MonoBehaviour
     {
         playerMoney += moneyToAdd;
     }
-    
+
     public void AddLeaguePoint(int leaguePointToAdd)
     {
         playerLeaguePoint += leaguePointToAdd;
