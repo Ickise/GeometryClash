@@ -42,6 +42,7 @@ public class CollectionLibrary : MonoBehaviour
         }
     }
     
+    /*
     [ContextMenu("Add in Inspector")]
     private void ListAllUnits()
     {
@@ -55,7 +56,7 @@ public class CollectionLibrary : MonoBehaviour
             if (obj is not UnitScriptable asset) continue;
             if (!allUnits.Contains(asset)) allUnits.Add(asset);
         }
-    }
+    }*/
     [ContextMenu("AddTest")]
     private void AddTest()
     {
