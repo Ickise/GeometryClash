@@ -65,6 +65,7 @@ public class InkManager : MonoBehaviour
     //on pourra utiliser cette fonctions un peu partout pour enlever de l'encre
     public void DecreaseInk(int decreaseValue)
     {
+        if (playerInk < decreaseValue) return;
         playerInk -= decreaseValue;
     }
 }
