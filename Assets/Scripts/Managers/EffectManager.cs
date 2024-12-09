@@ -108,6 +108,7 @@ public class EffectManager : MonoBehaviour
 
     private void OnUnitPlaced(Vector3Int position, Unit unit)
     {
+        //ici je récupère la position de l'unité et l'unité pour savoir quel effet je dois lui appliquer
         int bigColumnIndex = position.x / 2; //calcul de la "grande colonne"
         bigColumnIndex = Mathf.Clamp(bigColumnIndex, 0, 2); //empêche d'accéder à un index hors-limites
 
