@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "LastTestEffect", menuName = "IEffect/LastTest")]
+[CreateAssetMenu(fileName = "LastTestEffect", menuName = "ScriptableObject/IEffect/LastTest")]
 public class LastTestEffect : ScriptableObject, IEffect
 {
     public void ApplyEffect(Character player, AI ai)

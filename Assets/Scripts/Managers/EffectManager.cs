@@ -9,6 +9,8 @@ public class EffectManager : MonoBehaviour
     [SerializeField, Header("References")]
     private List<ScriptableObject> availableEffects; //liste des effets (ScriptableObjects) définis via l'inspecteur
 
+    [SerializeField] private EffectUI _effectUI;
+
     private List<IEffect> selectedEffects; //les 3 effets sélectionnés aléatoirement
     private List<IEffect> columnEffects; //les 3 effets assignés à chaque colonne
 
@@ -87,12 +89,6 @@ public class EffectManager : MonoBehaviour
         {
             selectedEffects.Add(shuffledEffects[i]);
         }
-
-        Debug.Log("Les effets sélectionnés pour la partie sont : ");
-        foreach (var effect in selectedEffects)
-        {
-            Debug.Log($"{effect.GetType().Name}");
-        }
     }
 
     private void AssignEffectsToColumns()
@@ -102,12 +98,13 @@ public class EffectManager : MonoBehaviour
         for (int i = 0; i < 3; i++) //1 effet par grande colonne
         {
             columnEffects.Add(selectedEffects[i]);
-            Debug.Log($"Effet {selectedEffects[i].GetType().Name} assigné à la colonne {i}");
+            _effectUI.UpdateEffectNames(selectedEffects[i].GetType().Name, i);
         }
     }
 
     private void OnUnitPlaced(Vector3Int position, Unit unit)
     {
+        //ici je récupère la position de l'unité et l'unité pour savoir quel effet je dois lui appliquer
         int bigColumnIndex = position.x / 2; //calcul de la "grande colonne"
         bigColumnIndex = Mathf.Clamp(bigColumnIndex, 0, 2); //empêche d'accéder à un index hors-limites
 
@@ -137,8 +134,8 @@ public class EffectManager : MonoBehaviour
         }
 
         IEffect effect = columnEffects[columnIndex];
-        Debug.Log($"l'effet {effect.GetType().Name} est révélé dans la colonne {columnIndex}");
-        //faire l'appel de l'UI ici pour mettre à jour visuellement
+
+        _effectUI.UpdateEffectAnnouncement(effect, columnIndex);
     }
 
     private IEnumerator ActivateEffectsAtIntervals()
