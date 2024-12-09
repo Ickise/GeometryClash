@@ -6,7 +6,7 @@ public class InkManager : MonoBehaviour
 
     [SerializeField, Header("References")] private InkUI _inkUI;
 
-    [SerializeField, Header("InkManager Settings"),
+    [SerializeField, Header("Settings"),
      Tooltip(
          "Cette variable permet de modifier le temps qu'il faut pour générer de l'encre et update le visuel du stock d'encre, 1 = 1sec")]
     private float interval = 1f;

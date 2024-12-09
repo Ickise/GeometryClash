@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 public class InkUI : MonoBehaviour
 {
-    [SerializeField] private Image radialImage;
+    [SerializeField, Header("References")] private Image radialImage;
     [SerializeField] private TextMeshProUGUI inkNumber;
 
     private void Start()
@@ -15,7 +15,7 @@ public class InkUI : MonoBehaviour
     public void UpdateRadialImage(float time)
     {
         float initialFill = 0f;
-        
+
         radialImage.fillAmount = time;
 
         if (radialImage.fillAmount >= 1)
