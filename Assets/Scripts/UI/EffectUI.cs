@@ -20,6 +20,7 @@ public class EffectUI : MonoBehaviour
         if (currentCount < repeatCount)
         {
             currentCount++;
+            effectAnnouncement.text = $"L'effet {effect.GetType().Name} est activé dans la colonne {columnIndex}";
             StartCoroutine(ShowEffectAnnouncement());
         }
     }
