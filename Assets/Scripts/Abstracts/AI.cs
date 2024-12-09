@@ -19,7 +19,7 @@ public class AI : Character
 
     private void Start()
     {
-        Initialize();
+       // Initialize();
     }
 
     protected override void Initialize()
@@ -39,7 +39,7 @@ public class AI : Character
     
     private void Update()
     {
-        currentState.Update(this);
+        //currentState.Update(this);
     }
 
 

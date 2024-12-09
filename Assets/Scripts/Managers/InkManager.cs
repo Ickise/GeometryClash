@@ -18,6 +18,8 @@ public class InkManager : MonoBehaviour
 
     private float time;
 
+    public int enemyInk = 0;
+
     private void Awake()
     {
         PreInitialize();
@@ -35,6 +37,7 @@ public class InkManager : MonoBehaviour
         }
 
         playerInk = startingInkStock;
+        enemyInk = startingInkStock;
     }
 
     private void Update()
@@ -51,21 +54,35 @@ public class InkManager : MonoBehaviour
         if (time >= interval)
         {
             IncreaseInk(1);
+            IncreaseEnemyInk(1);
             _inkUI.UpdateInkNumber(playerInk);
             time -= interval;
         }
     }
 
-    //on pourra utiliser cette fonctions un peu partout pour ajouter de l'encre
+    //on pourra utiliser cette fonction un peu partout pour ajouter de l'encre
     public void IncreaseInk(int increaseValue)
     {
         playerInk += increaseValue;
     }
 
-    //on pourra utiliser cette fonctions un peu partout pour enlever de l'encre
+    //je refacto plus tard pour gagner du temps pour le proto
+    public void IncreaseEnemyInk(int increaseValue)
+    {
+        enemyInk += increaseValue;
+    }
+
+    //on pourra utiliser cette fonction un peu partout pour enlever de l'encre
     public void DecreaseInk(int decreaseValue)
     {
         if (playerInk < decreaseValue) return;
         playerInk -= decreaseValue;
+    }
+
+    //je refacto plus tard pour gagner du temps pour le proto
+    public void DecreaseEnemyInk(int decreaseValue)
+    {
+        if (enemyInk < decreaseValue) return;
+        enemyInk -= decreaseValue;
     }
 }
