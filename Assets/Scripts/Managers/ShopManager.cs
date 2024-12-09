@@ -14,6 +14,7 @@ public class ShopManager : MonoBehaviour
    
    private void Start()
    {
+      if (PlayerInfo.instance) possibleUnits = PlayerInfo.instance.deck;
       UpdateShop();
    }
 

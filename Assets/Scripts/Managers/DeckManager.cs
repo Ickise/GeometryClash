@@ -25,13 +25,25 @@ public class DeckManager : MonoBehaviour
         units.Add(unit);
         var currentPanel = Instantiate(prefabPanel, layout);
         currentPanel.data = unit;
+        currentPanel.isSelected = true;
         panels.Add(currentPanel);
         if(units.Count >= maxCount) confirmationButton.interactable = true;
     }
-    public void RemoveUnit(int num)
+    public void RemoveUnit(UnitScriptable data)
     {
-        if (units.Count < num) return;
+        print("removing "  + data.name);
+        if(!units.Contains(data)) return;
+        var num = units.IndexOf(data);
+        print(num);
         units.RemoveAt(num);
+        Destroy(panels[num].gameObject);
         panels.RemoveAt(num);
+        confirmationButton.interactable = false;
+    }
+
+    public void SetInfo()
+    {
+        if(!PlayerInfo.instance) return;
+        PlayerInfo.instance.deck = units;
     }
 }

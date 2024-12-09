@@ -12,7 +12,7 @@ public class Tower : MonoBehaviour, IDamageable
    public float currentLife;
    [SerializeField] private Slider lifeSlider;
    [SerializeField] private float coolDown = 2;
-   [SerializeField] private float timer;
+   [SerializeField] private float timer = 2;
    //[SerializeField] private InputAction action;
 
 
@@ -20,6 +20,7 @@ public class Tower : MonoBehaviour, IDamageable
    {
       currentLife = maxLife;
       TakeDamage(0);
+      timer = coolDown;
    }
 
    public void TakeDamage(float damage)
