@@ -6,7 +6,7 @@ public class InkManager : MonoBehaviour
 
     [SerializeField, Header("References")] private InkUI _inkUI;
 
-    [SerializeField,Header("InkManager Settings"),
+    [SerializeField, Header("InkManager Settings"),
      Tooltip(
          "Cette variable permet de modifier le temps qu'il faut pour générer de l'encre et update le visuel du stock d'encre, 1 = 1sec")]
     private float interval = 1f;
@@ -43,7 +43,8 @@ public class InkManager : MonoBehaviour
         OnInterval();
     }
 
-    private void OnInterval() //cette fonction permet qu'à chaque interval l'intérieur de la fonction se joue
+    //cette fonction permet qu'à chaque interval l'intérieur de la fonction se joue
+    private void OnInterval()
     {
         _inkUI.UpdateRadialImage(time);
 
@@ -55,14 +56,14 @@ public class InkManager : MonoBehaviour
         }
     }
 
-    public void
-        IncreaseInk(int increaseValue) //on pourra utiliser cette fonctions un peu partout pour ajouter de l'encre
+    //on pourra utiliser cette fonctions un peu partout pour ajouter de l'encre
+    public void IncreaseInk(int increaseValue)
     {
         playerInk += increaseValue;
     }
 
-    public void
-        DecreaseInk(int decreaseValue) //on pourra utiliser cette fonctions un peu partout pour enlever de l'encre
+    //on pourra utiliser cette fonctions un peu partout pour enlever de l'encre
+    public void DecreaseInk(int decreaseValue)
     {
         playerInk -= decreaseValue;
     }
