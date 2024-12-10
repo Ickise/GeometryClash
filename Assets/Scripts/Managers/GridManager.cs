@@ -26,6 +26,8 @@ public class GridManager : MonoBehaviour
     private int[,] bigColumnMap;
 
     public Transform enemyTower;
+    public Transform playerTower;
+    
 
 
     private void Awake()
@@ -82,6 +84,7 @@ public class GridManager : MonoBehaviour
     {
         foreach (var unit in squad)
             unit.canGo = true;
+        squad.Clear();
     }
 
     [ContextMenu("SpawnSelected")]
