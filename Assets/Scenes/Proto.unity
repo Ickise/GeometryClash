@@ -3406,7 +3406,7 @@ MonoBehaviour:
   unitPrefab: {fileID: 2363646898330805814, guid: 7ff70fb0e86779241aa9727d1768fd55, type: 3}
   grid: {fileID: 378683248}
   enemyTileMap: {fileID: 974054617}
-  decisionInterval: 2
+  decisionInterval: 5
 --- !u!1 &1462691205
 GameObject:
   m_ObjectHideFlags: 0

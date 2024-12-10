@@ -30,7 +30,6 @@ public class Tower : MonoBehaviour, IDamageable
       lifeSlider.value = currentLife/maxLife ;
       if(currentLife <= 0) GameManager.manager.GameOver();
    }
-   
 
    private void Update()
    {

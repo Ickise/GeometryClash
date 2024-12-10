@@ -18,9 +18,17 @@ public class AIManager : MonoBehaviour
     private float decisionInterval = 2f; 
     private float chanceOfSpawning = 0.75f; 
     private float decisionTimer;
+    private GridManager gridManager;
+    private InkManager inkManager;
 
     private Vector3Int currentTile;
-    
+
+    private void Start()
+    {
+        gridManager = GridManager.gridManager;
+        inkManager = InkManager.instance;
+    }
+
     private void Update()
     {
         if (decisionTimer < decisionInterval) decisionTimer += Time.deltaTime;
@@ -31,7 +39,7 @@ public class AIManager : MonoBehaviour
     private void TryToPlaceUnit()
     {
         decisionTimer = 0;
-        foreach (var unit in aiDeck.Where(unit => InkManager.instance.enemyInk >= unit.cost).Where(unit => Random.value < chanceOfSpawning))
+        foreach (var unit in aiDeck.Where(unit => inkManager.enemyInk >= unit.cost).Where(unit => Random.value < chanceOfSpawning))
         {
             PlaceUnit(unit);
             break;
@@ -39,6 +47,7 @@ public class AIManager : MonoBehaviour
     }
     private void PlaceUnit(UnitScriptable unit)
     {
+        if (inkManager.enemyInk < unit.cost) return;
         var spawnCell =  new Vector3(GetRandomSpawnPosition().x - 0.5f, GetRandomSpawnPosition().y, GetRandomSpawnPosition().z);
 
         if (enemyTileMap.HasTile(GetRandomSpawnPosition())) return;
@@ -46,8 +55,8 @@ public class AIManager : MonoBehaviour
         newUnit.data = unit;
         newUnit.isPlayer = false;
         newUnit.canGo = true;
-        GridManager.gridManager.ApplyEffectOnUnit(newUnit, GetRandomSpawnPosition());
-        InkManager.instance.DecreaseEnemyInk(unit.cost);
+        gridManager.ApplyEffectOnUnit(newUnit, GetRandomSpawnPosition());
+        inkManager.DecreaseEnemyInk(unit.cost);
     }
 
     private Vector3Int GetRandomSpawnPosition()

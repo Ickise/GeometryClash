@@ -100,7 +100,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   data: {fileID: 0}
-  coolDown: 2
+  coolDown: 0.5
   isPlayer: 0
   canGo: 0
 --- !u!58 &8687452848493792851
