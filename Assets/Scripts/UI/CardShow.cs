@@ -17,13 +17,13 @@ public class CardShow : MonoBehaviour
     {
         lockImage.SetActive(!data.isUnlocked);
         bacgroundColor = GetComponent<Image>();
-        title.text = data.name;
+        title.text = $"{data.name}\n Cost : {data.cost}";
         bacgroundColor.color = data.rarity switch
         {
-            rarity.normal => Color.gray,
-            rarity.rare => Color.cyan,
-            rarity.epic => Color.magenta,
-            rarity.legendary => Color.yellow,
+            rarity.normal => new  Color32(150, 150, 150,255),
+            rarity.rare => new  Color32(54, 230, 255,255),
+            rarity.epic => new  Color32(214, 96, 255,255),
+            rarity.legendary =>new  Color32(255, 189, 54,255),
             _ => bacgroundColor.color
         };
         GetComponent<Button>().interactable = data.isUnlocked;

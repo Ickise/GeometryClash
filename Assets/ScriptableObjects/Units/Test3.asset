@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   name: Test3
   life: 30
-  speed: 1.25
+  speed: 0.21909533
   damage: 20
   range: 1
   zone: 1

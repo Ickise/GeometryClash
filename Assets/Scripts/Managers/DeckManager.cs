@@ -8,7 +8,7 @@ using UnityEngine.UI;
 public class DeckManager : MonoBehaviour
 {
     private List<UnitScriptable> units = new();
-    private int maxCount = 10; 
+    private int maxCount = 5; 
     [SerializeField]private Transform layout; 
     [SerializeField]private CardShow prefabPanel; 
     private List<CardShow> panels = new ();

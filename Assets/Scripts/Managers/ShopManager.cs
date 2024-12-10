@@ -24,8 +24,8 @@ public class ShopManager : MonoBehaviour
       for (int i = 0; i < maxCards - originalValue; i++)
       {
          var current = Instantiate(cardPrefab, shopTransform);
-         current.SetInfo(possibleUnits[Random.Range(0, possibleUnits.Count)]);
          currentShop.Add(current);
+         current.SetInfo(possibleUnits[Random.Range(0, possibleUnits.Count)]);
       }
    }
 }

@@ -15,7 +15,5 @@ public bool isUnlocked;
 public float attackSpeed;
 public rarity rarity;
 public int cost;
-public string
- note
-;
+public string note;
 }

@@ -8,18 +8,18 @@ using UnityEngine.UI;
 
 public class CardUnit : MonoBehaviour
 {
-   private TMP_Text unitName;
+   [SerializeField] private TMP_Text unitName;
    public UnitScriptable data;
    private Image backgroundImg;
    [SerializeField] private Image unitImg;
    private GridManager gridManager;
 
-   private void Awake()
+   private void Start()
    {
+      gridManager = GridManager.gridManager;
       backgroundImg = GetComponent<Image>();
       unitName = GetComponentInChildren<TMP_Text>();
       Unselection();
-      gridManager = GridManager.gridManager;
    }
 
 
@@ -32,7 +32,8 @@ public class CardUnit : MonoBehaviour
    
    public void Selection()
    {
-      backgroundImg.color = Color.blue;
+      if (!gridManager) return;
+      backgroundImg.color = Color.white;
       if (gridManager.selected == this) return;
       if(gridManager.selected ) GridManager.gridManager.selected.Unselection();
       gridManager.selected = this;
@@ -41,7 +42,15 @@ public class CardUnit : MonoBehaviour
 
    public void Unselection()
    {
-      backgroundImg.color = Color.black;
+      if(!data) return;
+      backgroundImg.color = data.rarity switch
+      {
+         rarity.normal => new  Color32(150, 150, 150,255),
+         rarity.rare => new  Color32(54, 230, 255,255),
+         rarity.epic => new  Color32(214, 96, 255,255),
+         rarity.legendary =>new  Color32(255, 189, 54,255),
+         _ => backgroundImg.color
+      };
    }
    
    

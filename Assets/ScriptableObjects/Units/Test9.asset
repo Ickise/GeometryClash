@@ -14,12 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   name: Test9
   life: 5
-  speed: 1.25
+  speed: 1.0908147
   damage: 43
   range: 1.55
   zone: 0.55
   isUnlocked: 1
   attackSpeed: 0.8
   rarity: 1
-  cost: 8.25
+  cost: 8
   note: 
