@@ -24,7 +24,7 @@ public class Unit : MonoBehaviour, IDamageable
         sprite.color = isPlayer ? Color.blue : Color.red;
     }
 
-    void Update()
+    private void Update()
     {
         var step = 5 * Time.deltaTime;
         if (currentTarget && canGo)
@@ -56,7 +56,6 @@ public class Unit : MonoBehaviour, IDamageable
         timer = coolDown;
         */
         other.gameObject.GetComponent<IDamageable>().TakeDamage(data.damage);
-        print(other.name);
     }
 
     public void TakeDamage(float damage)
