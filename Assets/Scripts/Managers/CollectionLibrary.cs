@@ -66,25 +66,25 @@ public class CollectionLibrary : MonoBehaviour
 
 
     [ContextMenu("name")]
-    private void test1()
+    public void SortByName()
     {
-        ChangeOrderByRarity(TypeOfSort.name);
+        ChangeOrderByData(TypeOfSort.name);
     }
     
     [ContextMenu("life")]
-    private void test2()
+    public void SortByLife()
     {
-        ChangeOrderByRarity(TypeOfSort.life);
+        ChangeOrderByData(TypeOfSort.life);
     }
     
     [ContextMenu("rarity")]
-    private void test3()
+    public void SortByRarity()
     {
-        ChangeOrderByRarity(TypeOfSort.rarity);
+        ChangeOrderByData(TypeOfSort.rarity);
     }
 
 
-    private void ChangeOrderByRarity(TypeOfSort typeOfSort)
+    private void ChangeOrderByData(TypeOfSort typeOfSort)
     {
         DestroyCards();
         switch (typeOfSort)

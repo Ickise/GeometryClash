@@ -30,7 +30,7 @@ public class CardShow : MonoBehaviour
     }
     public void Select()
     {
-        if(!DeckManager.Deck)return;
+        if(!DeckManager.Deck || !data.isUnlocked)return;
         if (!isSelected) DeckManager.Deck.AddUnit(data);
         else DeckManager.Deck.RemoveUnit(data);
     }
