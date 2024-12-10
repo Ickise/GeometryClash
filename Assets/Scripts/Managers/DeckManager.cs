@@ -1,23 +1,27 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class DeckManager : MonoBehaviour
 {
     private List<UnitScriptable> units = new();
-    private int maxCount = 5; 
+    private int maxCount = 10; 
     [SerializeField]private Transform layout; 
     [SerializeField]private CardShow prefabPanel; 
     private List<CardShow> panels = new ();
     [SerializeField] private Button confirmationButton;
+    [SerializeField] private TMP_Text text;
     public static DeckManager Deck { get; private set; }
     private void Awake()
     {
         if(Deck == null) Deck = this;
         else Destroy(this);
         confirmationButton.interactable = false;
+        text.text = $"You must have {maxCount} units in your deck to play !";
+        text.gameObject.SetActive(true);
     }
     public void AddUnit(UnitScriptable unit)
     {
@@ -27,7 +31,9 @@ public class DeckManager : MonoBehaviour
         currentPanel.data = unit;
         currentPanel.isSelected = true;
         panels.Add(currentPanel);
-        if(units.Count >= maxCount) confirmationButton.interactable = true;
+        if (units.Count < maxCount) return;
+        confirmationButton.interactable = true;
+        text.gameObject.SetActive(false);
     }
     public void RemoveUnit(UnitScriptable data)
     {
