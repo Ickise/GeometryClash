@@ -1223,7 +1223,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67bde48b4704f4c4081ea734c581ebdc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  left: []
   middle: []
+  right: []
   playerTileMap: {fileID: 133560408}
   currentTile: {x: 0, y: 0, z: 0}
   previousMousePos: {x: 0, y: 0}

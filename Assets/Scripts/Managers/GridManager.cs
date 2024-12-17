@@ -25,7 +25,7 @@ public class GridManager : MonoBehaviour
     public CardUnit selected;
     private float cooldown;
     private int[,] bigColumnMap;
-
+    private bool isDragingItem;
     public Transform enemyTower;
     public Transform playerTower;
     
@@ -71,28 +71,33 @@ public class GridManager : MonoBehaviour
     public void SelectSquad()
     {
         var current = Inputs.manager.touch.startScreenPosition.x;
+        if (isDragingItem) return;
         if(current < Screen.width / 3f)
         {
-            print("left");
+            if(left.Count < 1) return;
             SendSquad(left);
         }
         else if(current < Screen.width *0.75f )
         {
-            print("middle");
+            if(middle.Count < 1) return;
             SendSquad(middle);
         }
         else if(current > Screen.width *0.75f)
         {
-            print("right");
+            if(right.Count < 1) return;
             SendSquad(right);
         }
     }
 
     private void Update()
     {
+        isDragingItem = selected;
         if (selected && playerTileMap.GetTile(GetMousePosition()))
+        {
             highLight.transform.position =
                 new Vector3(GetMousePosition().x + 0.5f, GetMousePosition().y, GetMousePosition().z);
+            if (Inputs.manager.touch.phase == TouchPhase.Ended) SpawnSelected();
+        }
         if (cooldown > 0)
             cooldown -= Time.deltaTime;
         if(Inputs.manager.touch.phase == TouchPhase.Moved) SelectSquad();
@@ -109,10 +114,10 @@ public class GridManager : MonoBehaviour
     public void SpawnSelected()
     {
         if (!selected) return;
-        Spawing(selected.data);
+        Spawning(selected.data);
     }
 
-    private void Spawing(UnitScriptable unit)
+    private void Spawning(UnitScriptable unit)
     {
         var current = Instantiate(UnitPrefab, highLight.transform.position, Quaternion.identity);
         current.gameObject.name = unit.name;
@@ -121,7 +126,20 @@ public class GridManager : MonoBehaviour
         ApplyEffectOnUnit(current, GetMousePosition());
         InkManager.instance.DecreaseInk(unit.cost);
         cooldown = 0.5f;
-        middle.Add(current);
+        var currentPos = highLight.transform.position.x;
+        switch (currentPos)
+        {
+            case < 0.6f:
+                left.Add(current);
+                break;
+            case < 3.5f:
+                middle.Add(current);
+                break;
+            default:
+                right.Add(current);
+                break;
+        }
+        selected = null;
     }
 
     private void InitializeGridEnzo() //faut qu'on en parle à deux
