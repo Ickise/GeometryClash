@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.PlayerLoop;
 using UnityEngine.Serialization;
 using UnityEngine.Tilemaps;
+using TouchPhase = UnityEngine.InputSystem.TouchPhase;
 
 public class GridManager : MonoBehaviour
 {
@@ -42,6 +43,7 @@ public class GridManager : MonoBehaviour
     private void Start()
     {
         InitializeGrid();
+        InputManager.manager.OnSwipeEvent += Test;
     }
 
     [ContextMenu("GenerateGrid")]
@@ -78,6 +80,7 @@ public class GridManager : MonoBehaviour
                 new Vector3(GetMousePosition().x + 0.5f, GetMousePosition().y, GetMousePosition().z);
         if (cooldown > 0)
             cooldown -= Time.deltaTime;
+        if(Inputs.manager.touch.phase == TouchPhase.Moved) SendSquad(middle);
     }
 
     private void SendSquad(List<Unit> squad)
