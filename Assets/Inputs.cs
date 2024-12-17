@@ -27,12 +27,10 @@ public class Inputs : MonoBehaviour
             case TouchPhase.None:
                 break;
             case TouchPhase.Began:
-                print("touch start" + touch.startScreenPosition );
                 break;
             case TouchPhase.Moved:
                 break;
             case TouchPhase.Ended:
-                print("touch ended" + touch.screenPosition );
                 break;
             case TouchPhase.Canceled:
                 break;

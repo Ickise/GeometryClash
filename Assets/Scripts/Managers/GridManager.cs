@@ -13,9 +13,9 @@ public class GridManager : MonoBehaviour
     public static GridManager gridManager;
     private Grid grid;
     private List<Tile> tiles;
-    private List<Unit> left = new();
+    public List<Unit> left = new();
     public List<Unit> middle = new();
-    private List<Unit> right = new();
+    public List<Unit> right = new();
     [SerializeField] private Tilemap playerTileMap;
     public Vector3Int currentTile;
     [SerializeField] public Vector2 previousMousePos;
@@ -43,7 +43,7 @@ public class GridManager : MonoBehaviour
     private void Start()
     {
         InitializeGrid();
-        InputManager.manager.OnSwipeEvent += Test;
+        InputManager.manager.OnSwipeEvent += SelectSquad;
     }
 
     [ContextMenu("GenerateGrid")]
@@ -68,9 +68,24 @@ public class GridManager : MonoBehaviour
         return grid.WorldToCell(mouseWorldPos);
     }
 
-    public void Test()
+    public void SelectSquad()
     {
-        SendSquad(middle);
+        var current = Inputs.manager.touch.startScreenPosition.x;
+        if(current < Screen.width / 3f)
+        {
+            print("left");
+            SendSquad(left);
+        }
+        else if(current < Screen.width *0.75f )
+        {
+            print("middle");
+            SendSquad(middle);
+        }
+        else if(current > Screen.width *0.75f)
+        {
+            print("right");
+            SendSquad(right);
+        }
     }
 
     private void Update()
@@ -80,7 +95,7 @@ public class GridManager : MonoBehaviour
                 new Vector3(GetMousePosition().x + 0.5f, GetMousePosition().y, GetMousePosition().z);
         if (cooldown > 0)
             cooldown -= Time.deltaTime;
-        if(Inputs.manager.touch.phase == TouchPhase.Moved) SendSquad(middle);
+        if(Inputs.manager.touch.phase == TouchPhase.Moved) SelectSquad();
     }
 
     private void SendSquad(List<Unit> squad)
