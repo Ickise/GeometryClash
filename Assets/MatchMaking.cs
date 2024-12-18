@@ -36,6 +36,6 @@ public class MatchMaking : MonoBehaviour
    {
       matchFound = true;
       foundText.rectTransform.DOMove( new Vector3(foundText.rectTransform.position.x+offset, foundText.rectTransform.position.y, foundText.rectTransform.position.z), 1) ;
-      GetComponent<SceneLoader>().LoadScene("proto", 1.5f);
+      GetComponent<SceneLoader>().LoadScene("proto", 2.5f);
    }
 }
