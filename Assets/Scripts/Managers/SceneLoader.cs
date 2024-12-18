@@ -10,6 +10,13 @@ public class SceneLoader : MonoBehaviour
 {
    [SerializeField] private Image loadingImage;
 
+
+   public static SceneLoader loader;
+   private void Awake()
+   {
+      if (loader == null) loader = this;
+   }
+
    private void Start()
    {
       loadingImage.gameObject.SetActive(true);
@@ -44,5 +51,16 @@ public class SceneLoader : MonoBehaviour
       loadingImage.DOFade(1, 0.5f);
       yield return new WaitForSeconds(0.5f);
       Application.Quit();
+   }
+
+   public void Transition()
+   {
+      loadingImage.DOFade(1, 0.5f);
+      Invoke(nameof(Transition2), 1);
+   }
+
+   private void Transition2()
+   {
+      loadingImage.DOFade(0, 0.5f);
    }
 }

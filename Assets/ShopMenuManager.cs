@@ -11,6 +11,7 @@ public class ShopMenuManager : MonoBehaviour
     [SerializeField] private Transform gold;
     [SerializeField] private Transform chest;
     public static ShopMenuManager manager;
+    public GameObject chestPanel;
 
     private void Awake()
     {
