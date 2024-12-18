@@ -6,15 +6,16 @@ using UnityEngine;
 using UnityEngine.PlayerLoop;
 using UnityEngine.Serialization;
 using UnityEngine.Tilemaps;
+using TouchPhase = UnityEngine.InputSystem.TouchPhase;
 
 public class GridManager : MonoBehaviour
 {
     public static GridManager gridManager;
     private Grid grid;
     private List<Tile> tiles;
-    private List<Unit> left = new();
+    public List<Unit> left = new();
     public List<Unit> middle = new();
-    private List<Unit> right = new();
+    public List<Unit> right = new();
     [SerializeField] private Tilemap playerTileMap;
     public Vector3Int currentTile;
     [SerializeField] public Vector2 previousMousePos;
@@ -24,7 +25,7 @@ public class GridManager : MonoBehaviour
     public CardUnit selected;
     private float cooldown;
     private int[,] bigColumnMap;
-
+    private bool isDragingItem;
     public Transform enemyTower;
     public Transform playerTower;
     
@@ -42,6 +43,7 @@ public class GridManager : MonoBehaviour
     private void Start()
     {
         InitializeGrid();
+        InputManager.manager.OnSwipeEvent += SelectSquad;
     }
 
     [ContextMenu("GenerateGrid")]
@@ -66,18 +68,39 @@ public class GridManager : MonoBehaviour
         return grid.WorldToCell(mouseWorldPos);
     }
 
-    public void Test()
+    public void SelectSquad()
     {
-        SendSquad(middle);
+        var current = Inputs.manager.touch.startScreenPosition.x;
+        if (isDragingItem) return;
+        if(current < Screen.width / 3f)
+        {
+            if(left.Count < 1) return;
+            SendSquad(left);
+        }
+        else if(current < Screen.width *0.75f )
+        {
+            if(middle.Count < 1) return;
+            SendSquad(middle);
+        }
+        else if(current > Screen.width *0.75f)
+        {
+            if(right.Count < 1) return;
+            SendSquad(right);
+        }
     }
 
     private void Update()
     {
+        isDragingItem = selected;
         if (selected && playerTileMap.GetTile(GetMousePosition()))
+        {
             highLight.transform.position =
                 new Vector3(GetMousePosition().x + 0.5f, GetMousePosition().y, GetMousePosition().z);
+            if (Inputs.manager.touch.phase == TouchPhase.Ended) SpawnSelected();
+        }
         if (cooldown > 0)
             cooldown -= Time.deltaTime;
+        if(Inputs.manager.touch.phase == TouchPhase.Moved) SelectSquad();
     }
 
     private void SendSquad(List<Unit> squad)
@@ -91,10 +114,10 @@ public class GridManager : MonoBehaviour
     public void SpawnSelected()
     {
         if (!selected) return;
-        Spawing(selected.data);
+        Spawning(selected.data);
     }
 
-    private void Spawing(UnitScriptable unit)
+    private void Spawning(UnitScriptable unit)
     {
         var current = Instantiate(UnitPrefab, highLight.transform.position, Quaternion.identity);
         current.gameObject.name = unit.name;
@@ -103,7 +126,20 @@ public class GridManager : MonoBehaviour
         ApplyEffectOnUnit(current, GetMousePosition());
         InkManager.instance.DecreaseInk(unit.cost);
         cooldown = 0.5f;
-        middle.Add(current);
+        var currentPos = highLight.transform.position.x;
+        switch (currentPos)
+        {
+            case < 0.6f:
+                left.Add(current);
+                break;
+            case < 3.5f:
+                middle.Add(current);
+                break;
+            default:
+                right.Add(current);
+                break;
+        }
+        selected = null;
     }
 
     private void InitializeGridEnzo() //faut qu'on en parle à deux

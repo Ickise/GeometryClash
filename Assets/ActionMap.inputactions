@@ -24,6 +24,15 @@
                     "initialStateCheck": false
                 },
                 {
+                    "name": "TouchRelease",
+                    "type": "Button",
+                    "id": "85193019-8c07-4de9-8879-6ba78d551e78",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "Press(behavior=1)",
+                    "initialStateCheck": true
+                },
+                {
                     "name": "TouchPosition",
                     "type": "PassThrough",
                     "id": "743d75e3-cbc9-4c6e-a6c7-821fc7e4c76c",
@@ -64,6 +73,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "TouchPosition",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "9b637aaa-be6c-46ba-8f39-6b6403990bb5",
+                    "path": "<Touchscreen>/primaryTouch/press",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "TouchRelease",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
