@@ -26,8 +26,8 @@ public class GridManager : MonoBehaviour
     private float cooldown;
     private int[,] bigColumnMap;
     private bool isDragingItem;
-    public Transform enemyTower;
-    public Transform playerTower;
+    public List<Tower> enemyTower;
+    public List<Tower> playerTower;
     
 
 

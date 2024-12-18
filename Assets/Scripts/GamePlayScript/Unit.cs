@@ -18,10 +18,15 @@ public class Unit : MonoBehaviour, IDamageable
 
     private void Start()
     {
-        currentTarget = isPlayer ? GridManager.gridManager.enemyTower : GridManager.gridManager.playerTower;
+        ResetTarget();
         sprite = GetComponent<SpriteRenderer>();
         life = data.life;
         sprite.color = isPlayer ? Color.blue : Color.red;
+    }
+
+    private void ResetTarget()
+    {
+        currentTarget = isPlayer ? GridManager.gridManager.enemyTower[0].transform : GridManager.gridManager.playerTower[0].transform;
     }
 
     private void Update()
@@ -69,7 +74,7 @@ public class Unit : MonoBehaviour, IDamageable
 
     private void OnTriggerExit2D(Collider2D other)
     {
-        currentTarget = isPlayer ? GridManager.gridManager.enemyTower : GridManager.gridManager.playerTower;
+        ResetTarget();
         if(!attackingTower)canGo = true;
     }
 }
