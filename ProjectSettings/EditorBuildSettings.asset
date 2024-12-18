@@ -11,6 +11,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Proto.unity
     guid: d7aec89f5b984ff4f82fa9aa9c514bd9
+  - enabled: 1
+    path: Assets/Scenes/MatchMaking.unity
+    guid: 782ceedf46d13f04fb47796146f031aa
   m_configObjects:
     com.unity.adaptiveperformance.google.android.provider_settings: {fileID: 11400000, guid: 39fbc4cd0b806f64c97e4427a7f070cd, type: 2}
     com.unity.adaptiveperformance.loader_settings: {fileID: 11400000, guid: 2d8b6d6a495c782468ff4173e00e845b, type: 2}

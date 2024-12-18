@@ -20,10 +20,15 @@ public class SceneLoader : MonoBehaviour
    {
       StartCoroutine(LoadingScene(sceneName));
    }
+   public void LoadScene(string sceneName, float time)
+   {
+      StartCoroutine(LoadingScene(sceneName, time));
+   }
    
    //Coroutine afin de mettre une animation de changement de scène
-   private IEnumerator LoadingScene(string sceneName)
+   private IEnumerator LoadingScene(string sceneName, float time = 0)
    {
+      yield return new WaitForSeconds(time);
       loadingImage.DOFade(1, 0.5f);
       yield return new WaitForSeconds(0.5f);
       SceneManager.LoadScene(sceneName);

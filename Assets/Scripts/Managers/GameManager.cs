@@ -25,7 +25,20 @@ public class GameManager : MonoBehaviour
       pausePanel.SetActive(false); 
    }
 
-   public void GameOver(bool win = false)
+   public void CheckTowers()
+   {
+      foreach (var tower in GridManager.gridManager.enemyTower)
+      {
+         if(tower.currentLife > 0) break;
+         GameOver(true);
+      }
+      foreach (var tower in GridManager.gridManager.playerTower)
+      {
+         if(tower.currentLife > 0) break;
+         GameOver(false);
+      }
+   }
+   private void GameOver(bool win = false)
    {
       print(win ? "win" : "lose");
       endPanel.SetActive(true); 
