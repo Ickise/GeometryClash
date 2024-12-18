@@ -22,6 +22,9 @@ public class DeckManager : MonoBehaviour
         confirmationButton.interactable = false;
         text.text = $"You must have {maxCount} units in your deck to play !";
         text.gameObject.SetActive(true);
+        if(!PlayerInfo.instance) return;
+        foreach (var unit in PlayerInfo.instance.deck)
+            AddUnit(unit);
     }
     public void AddUnit(UnitScriptable unit)
     {
