@@ -422,6 +422,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b36858dd085aa594fb55dd3a80b442b6, type: 2}
   enemyName: {fileID: 858167981}
   enemyLevel: {fileID: 976719662}
+  enemyProfil: {fileID: 278682723}
 --- !u!114 &301560618
 MonoBehaviour:
   m_ObjectHideFlags: 0
