@@ -17,13 +17,26 @@ public class MatchMaking : MonoBehaviour
    [SerializeField] private Image foundText;
    [SerializeField] private Button btn;
    [SerializeField] private float offset = 1000;
+   [SerializeField] private List<AIProfileData> possibilities; 
+    private AIProfileData chosen;
 
+
+   [SerializeField] private TMP_Text enemyName;
+   [SerializeField] private TMP_Text enemyLevel;
+   [SerializeField] private Image enemyProfil;
 
    private void Start()
    {
       timeToWait = Random.Range(timeToWaitMin, timeToWaitMax);
       Invoke(nameof(MatchFound), timeToWait);
       foundText.rectTransform.position = new Vector3(foundText.rectTransform.position.x-offset, foundText.rectTransform.position.y, foundText.rectTransform.position.z);
+      enemyProfil.rectTransform.position = new Vector3(enemyProfil.rectTransform.position.x, enemyProfil.rectTransform.position.y+offset, enemyProfil.rectTransform.position.z);
+      ChosingMatch();
+   }
+
+   private void ChosingMatch()
+   {
+      chosen = possibilities[Random.Range(0, possibilities.Count)];
    }
 
    private void Update()
@@ -35,7 +48,10 @@ public class MatchMaking : MonoBehaviour
    public void MatchFound()
    {
       matchFound = true;
+      enemyName.text = chosen.aiNameProfile;
+      enemyLevel.text = "Level " + chosen.aiLeaguePointProfile;
       foundText.rectTransform.DOMove( new Vector3(foundText.rectTransform.position.x+offset, foundText.rectTransform.position.y, foundText.rectTransform.position.z), 1) ;
-      GetComponent<SceneLoader>().LoadScene("proto", 2.5f);
+      enemyProfil.rectTransform.DOMove( new Vector3(enemyProfil.rectTransform.position.x, enemyProfil.rectTransform.position.y-offset, enemyProfil.rectTransform.position.z), 1) ;
+      GetComponent<SceneLoader>().LoadScene("proto", 3f);
    }
 }
