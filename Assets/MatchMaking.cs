@@ -49,6 +49,7 @@ public class MatchMaking : MonoBehaviour
    {
       matchFound = true;
       enemyName.text = chosen.aiNameProfile;
+      PlayerInfo.instance.currentOpponent = chosen;
       enemyLevel.text = "Level " + chosen.aiLeaguePointProfile;
       foundText.rectTransform.DOMove( new Vector3(foundText.rectTransform.position.x+offset, foundText.rectTransform.position.y, foundText.rectTransform.position.z), 1) ;
       enemyProfil.rectTransform.DOMove( new Vector3(enemyProfil.rectTransform.position.x, enemyProfil.rectTransform.position.y-offset, enemyProfil.rectTransform.position.z), 1) ;
