@@ -24,7 +24,6 @@ public class GridManager : MonoBehaviour
     [SerializeField] public UnitScriptable testUnit;
     public CardUnit selected;
     private float cooldown;
-    private int[,] bigColumnMap;
     private bool isDragingItem;
     public List<Tower> enemyTower;
     public List<Tower> playerTower;
@@ -55,10 +54,6 @@ public class GridManager : MonoBehaviour
             {
             }
         }
-    }
-
-    public void SetupBoard()
-    {
     }
 
     Vector3Int GetMousePosition()
@@ -141,21 +136,7 @@ public class GridManager : MonoBehaviour
         }
         selected = null;
     }
-
-    private void InitializeGridEnzo() //faut qu'on en parle à deux
-    {
-        bigColumnMap = new int[6, 3]; //6 petites colonnes et 3 grandes colonnes
-
-        for (int i = 0; i < 6; i++) //on divise la grille en 3 grandes colonnes
-        {
-            int bigColumnIndex = i / 2; //chaque 2 colonnes forment 1 grande colonne
-            for (int j = 0; j < 3; j++)
-            {
-                bigColumnMap[i, j] = bigColumnIndex;
-            }
-        }
-    }
-
+    
     public void ApplyEffectOnUnit(Unit unit, Vector3Int position)
     {
         //int bigColumnIndex = bigColumnMap[position.x, position.y];

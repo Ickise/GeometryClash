@@ -7,6 +7,14 @@ public class AIProfileData : ScriptableObject
 
     public int aiLeaguePointProfile;
     public int aiHealthProfile;
+    public int leastAiWallHealthValue;
+    public int leastPlayerWallHealthValue;
+    public int columnWithUnitsValue;
+    public int effectConditionalNoGetValue;
+    public int effectConditionalGetByEnemyValue;
+    public int effectConditionalGetByAiValue;
+    public int minPromityMenace;
+    public int maxPromityMenace;
 
     public string aiNameProfile;
     
