@@ -12,8 +12,6 @@ public class AiManagerV2 : MonoBehaviour
     private List<float> currentTowersLife;
     private List<int> columnsWeight;
 
-    private Dictionary<int, List<Vector2Int>> grid = new Dictionary<int, List<Vector2Int>>();
-
     private void Start()
     {
         Initialize();
@@ -22,9 +20,7 @@ public class AiManagerV2 : MonoBehaviour
     private void Initialize()
     {
         GetTowersLife();
-        InitializeGrid();
         InitializeColumnsWeight();
-        PrintGrid();
     }
 
     private void InitializeColumnsWeight()
@@ -44,37 +40,6 @@ public class AiManagerV2 : MonoBehaviour
         for (int i = 0; i < currentTowers.Count; i++)
         {
             currentTowersLife.Add(currentTowers[i].currentLife);
-        }
-    }
-
-    private void InitializeGrid()
-    {
-        for (int bigColumn = 0; bigColumn < totalBigColumns; bigColumn++)
-        {
-            grid[bigColumn] = new List<Vector2Int>();
-
-            int startX = bigColumn * smallColumnNumber;
-            int endX = startX + smallColumnNumber;
-
-            for (int x = startX; x < endX; x++)
-            {
-                for (int y = 0; y < maxY; y++)
-                {
-                    grid[bigColumn].Add(new Vector2Int(x, y));
-                }
-            }
-        }
-    }
-
-    private void PrintGrid()
-    {
-        foreach (var bigColumn in grid)
-        {
-            Debug.Log($"Grande Colonne {bigColumn.Key}:");
-            foreach (var position in bigColumn.Value)
-            {
-                Debug.Log($"Position: {position}");
-            }
         }
     }
 
@@ -116,15 +81,5 @@ public class AiManagerV2 : MonoBehaviour
         }
 
         AddColumnsWeightValue(10, towerIndex); 
-    }
-
-    public List<Vector2Int> GetPositionsInBigColumn(int bigColumnIndex)
-    {
-        if (grid.ContainsKey(bigColumnIndex))
-        {
-            return grid[bigColumnIndex];
-        }
-
-        return null;
     }
 }
