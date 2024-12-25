@@ -60,7 +60,7 @@ public class Unit : MonoBehaviour, IDamageable
         }
         timer = coolDown;
         */
-        other.gameObject.GetComponent<IDamageable>().TakeDamage(data.damage);
+        other.gameObject.GetComponent<IDamageable>().TakeDamage(data.attack);
     }
 
     public void TakeDamage(float damage)

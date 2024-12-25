@@ -13,13 +13,21 @@ MonoBehaviour:
   m_Name: Test8
   m_EditorClassIdentifier: 
   name: Test8
-  life: 2
-  speed: 1.1848794
-  damage: 39
-  range: 1.475
-  zone: 0.675
-  isUnlocked: 1
-  attackSpeed: 0.925
-  rarity: 2
+  type: 0
+  details: 0
   cost: 7
-  note: 
+  life: 2
+  attack: 1
+  attackSpeed: 1
+  attackDistance: 1
+  AttackArea: {x: 1, y: 1}
+  moveSpeed: 0.76945186
+  shots: 1
+  RechargeTime: 1
+  ability: 0
+  rarity: 2
+  level: 1
+  visual: {fileID: 0}
+  isUnlocked: 1
+  note: X
+  note2: 

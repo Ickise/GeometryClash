@@ -13,13 +13,21 @@ MonoBehaviour:
   m_Name: Test9
   m_EditorClassIdentifier: 
   name: Test9
-  life: 5
-  speed: 1.0908147
-  damage: 43
-  range: 1.55
-  zone: 0.55
-  isUnlocked: 1
-  attackSpeed: 0.8
-  rarity: 1
+  type: 0
+  details: 0
   cost: 8
-  note: 
+  life: 5
+  attack: 1
+  attackSpeed: 1
+  attackDistance: 1
+  AttackArea: {x: 1, y: 1}
+  moveSpeed: 0.9709508
+  shots: 1
+  RechargeTime: 1
+  ability: 0
+  rarity: 1
+  level: 1
+  visual: {fileID: 0}
+  isUnlocked: 1
+  note: X
+  note2: 

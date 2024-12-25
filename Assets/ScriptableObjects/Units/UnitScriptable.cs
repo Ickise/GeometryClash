@@ -6,14 +6,22 @@ public class UnitScriptable : ScriptableObject
 {
 
 public string name;
-public int life;
-public float speed;
-public float damage;
-public float range;
-public float zone;
-public bool isUnlocked;
-public float attackSpeed;
-public rarity rarity;
+public Type type;
+public Details details;
 public int cost;
-public string note;
+public int life;
+public float attack;
+public float attackSpeed;
+public float attackDistance;
+public Vector2 AttackArea;
+public float moveSpeed;
+public int shots;
+public float RechargeTime;
+public Ability ability;
+public rarity rarity;
+public int level;
+public Sprite visual;
+public bool isUnlocked;
+public string note;
+public string note2;
 }

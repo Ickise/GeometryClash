@@ -41,8 +41,16 @@ public class ReloadUnits : Editor
                     currentVariable.SetValue(newUnit, float.Parse($"{(dataLines[i].Split(";")[y])}", NumberStyles.Float));
                 if (type == typeof(bool))
                     currentVariable.SetValue(newUnit, bool.Parse($"{(dataLines[i].Split(";")[y])}"));
+                if (type == typeof(Vector2))
+                    currentVariable.SetValue(newUnit, new Vector2(float.Parse($"{(dataLines[i].Split(";")[y])}", NumberStyles.Float), float.Parse($"{(dataLines[i].Split(";")[y])}", NumberStyles.Float))); 
                 if (type == typeof(rarity))
                     currentVariable.SetValue(newUnit, Enum.Parse(typeof(rarity),$"{(dataLines[i].Split(";")[y])}"));
+                if (type == typeof(Ability))
+                    currentVariable.SetValue(newUnit, Enum.Parse(typeof(Ability),$"{(dataLines[i].Split(";")[y])}"));
+                if (type == typeof(Type))
+                    currentVariable.SetValue(newUnit, Enum.Parse(typeof(Type),$"{(dataLines[i].Split(";")[y])}"));
+                if (type == typeof(Details))
+                    currentVariable.SetValue(newUnit, Enum.Parse(typeof(Details),$"{(dataLines[i].Split(";")[y])}"));
                 if (type == typeof(Sprite))
                 {
                     if (!AssetDatabase.LoadAssetAtPath($"Assets/Art/Sprites/{(dataLines[i].Split(";")[y])}.png", typeof(Sprite))) continue;

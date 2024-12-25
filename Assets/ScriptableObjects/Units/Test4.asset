@@ -13,13 +13,21 @@ MonoBehaviour:
   m_Name: Test4
   m_EditorClassIdentifier: 
   name: Test4
-  life: 4
-  speed: 0.6436184
-  damage: 25
-  range: 1.25
-  zone: 1.25
-  isUnlocked: 0
-  attackSpeed: 1.25
-  rarity: 0
+  type: 0
+  details: 0
   cost: 5
-  note: 
+  life: 4
+  attack: 1
+  attackSpeed: 1
+  attackDistance: 1
+  AttackArea: {x: 1, y: 1}
+  moveSpeed: 0.2804301
+  shots: 1
+  RechargeTime: 1
+  ability: 0
+  rarity: 0
+  level: 1
+  visual: {fileID: 0}
+  isUnlocked: 0
+  note: X
+  note2: 
