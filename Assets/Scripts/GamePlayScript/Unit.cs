@@ -13,6 +13,7 @@ public class Unit : MonoBehaviour, IDamageable
     private float life;
     public bool isPlayer;
     public bool canGo;
+    private bool canAttack;
     private bool attackingTower;
 
 
@@ -21,6 +22,8 @@ public class Unit : MonoBehaviour, IDamageable
         ResetTarget();
         sprite = GetComponent<SpriteRenderer>();
         life = data.life;
+        canAttack = true;
+        if(data.visual) sprite.sprite = data.visual;
         sprite.color = isPlayer ? Color.blue : Color.red;
     }
 
@@ -35,6 +38,9 @@ public class Unit : MonoBehaviour, IDamageable
         if (currentTarget && canGo)
             transform.position = Vector3.MoveTowards(transform.position,
                 new Vector2(transform.position.x, currentTarget.position.y), step);
+        if (timer > 0)
+            timer -= Time.deltaTime;
+        else canAttack = true; 
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -52,15 +58,9 @@ public class Unit : MonoBehaviour, IDamageable
         if(!other.gameObject.GetComponent(typeof(IDamageable))) return;
         if (other.gameObject.GetComponent<Tower>() && other.gameObject.GetComponent<Tower>().isPlayer == isPlayer) return;
         if (other.gameObject.GetComponent<Unit>() && other.gameObject.GetComponent<Unit>().isPlayer == isPlayer) return;
-        /*
-        if (timer > 0)
-        {
-            timer -= Time.deltaTime;
-            return;
-        }
-        timer = coolDown;
-        */
+        if (!canAttack) return;
         other.gameObject.GetComponent<IDamageable>().TakeDamage(data.attack);
+        canAttack = false;
     }
 
     public void TakeDamage(float damage)
