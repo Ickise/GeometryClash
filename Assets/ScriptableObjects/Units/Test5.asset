@@ -13,20 +13,20 @@ MonoBehaviour:
   m_Name: Test5
   m_EditorClassIdentifier: 
   name: Test5
-  type: 0
+  type: 1
   details: 0
-  cost: 6
-  life: 40
-  attack: 1
-  attackSpeed: 1
+  cost: 5
+  life: 140
+  attack: 13
+  attackSpeed: 1.7
   attackDistance: 1
   AttackArea: {x: 1, y: 1}
-  moveSpeed: 1
-  shots: 1
-  RechargeTime: 1
+  moveSpeed: 11
+  shots: -1
+  RechargeTime: -1
   ability: 0
-  rarity: 3
-  level: 1
+  rarity: 0
+  level: 3
   visual: {fileID: 0}
   isUnlocked: 0
   note: X

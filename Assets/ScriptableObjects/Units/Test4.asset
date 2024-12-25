@@ -14,19 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   name: Test4
   type: 0
-  details: 0
-  cost: 5
-  life: 4
-  attack: 1
-  attackSpeed: 1
-  attackDistance: 1
+  details: 3
+  cost: 6
+  life: 120
+  attack: 23
+  attackSpeed: 2.5
+  attackDistance: 2
   AttackArea: {x: 1, y: 1}
-  moveSpeed: 0.2804301
-  shots: 1
-  RechargeTime: 1
+  moveSpeed: 16
+  shots: -1
+  RechargeTime: -1
   ability: 0
-  rarity: 0
-  level: 1
+  rarity: 2
+  level: 3
   visual: {fileID: 0}
   isUnlocked: 0
   note: X

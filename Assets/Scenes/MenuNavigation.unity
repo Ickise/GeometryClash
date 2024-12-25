@@ -3863,6 +3863,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 7d85f1ebe35c6bf4eabca496bb179b4c, type: 2}
   - {fileID: 11400000, guid: c141282ed873a874aae2a402b9fd5a4a, type: 2}
   - {fileID: 11400000, guid: 3f359404515bc7c498de2df664bc8660, type: 2}
+  - {fileID: 11400000, guid: 3324576b79bc64d41998b457fcaf8c48, type: 2}
+  - {fileID: 11400000, guid: 7fae48524bdbf61448754c92b379c263, type: 2}
+  - {fileID: 11400000, guid: dc3eb1706c92ac74b885804b0cb14e02, type: 2}
+  - {fileID: 11400000, guid: 4eb6561613552f84bbb7969f4eb8dfcc, type: 2}
+  - {fileID: 11400000, guid: cfd4de9ed4f25c54d9d82dd7dd59863b, type: 2}
   cardShow: {fileID: 7558162278910811609, guid: afc23d071ffc53b478e6e171f957fc0e, type: 3}
   layout: {fileID: 308310413}
 --- !u!114 &600808962
@@ -12961,6 +12966,7 @@ MonoBehaviour:
   currentLevel: 1
   experienceToNextLevel: 10
   currentExeperience: 0
+  currentOpponent: {fileID: 0}
 --- !u!4 &1838809002
 Transform:
   m_ObjectHideFlags: 0
