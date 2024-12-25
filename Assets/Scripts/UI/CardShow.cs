@@ -34,5 +34,8 @@ public class CardShow : MonoBehaviour
         if(!DeckManager.Deck || !data.isUnlocked)return;
         if (!isSelected) DeckManager.Deck.AddUnit(data);
         else DeckManager.Deck.RemoveUnit(data);
+        var color = bacgroundColor.color;
+        color.a = isSelected ? 0.25f : 1f;
+        bacgroundColor.color = color;
     }
 }
