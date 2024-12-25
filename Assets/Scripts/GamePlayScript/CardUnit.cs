@@ -28,6 +28,7 @@ public class CardUnit : MonoBehaviour
       data = unitData;
       name = $"{unitData.name}Card";
       unitName.text = $"{unitData.name}\n Cost : {unitData.cost}";
+      if(data.visual) unitImg.sprite = data.visual;
    }
    
    public void Selection()

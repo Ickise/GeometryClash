@@ -18,6 +18,7 @@ public class CardShow : MonoBehaviour
         lockImage.SetActive(!data.isUnlocked);
         bacgroundColor = GetComponent<Image>();
         title.text = $"{data.name}\n Cost : {data.cost}";
+        if(data.visual) sprite.sprite = data.visual;
         bacgroundColor.color = data.rarity switch
         {
             rarity.normal => new  Color32(150, 150, 150,255),
