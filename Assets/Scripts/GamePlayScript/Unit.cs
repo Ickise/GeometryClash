@@ -58,9 +58,7 @@ public class Unit : MonoBehaviour, IDamageable
         if(!other.gameObject.GetComponent(typeof(IDamageable))) return;
         if (other.gameObject.GetComponent<Tower>() && other.gameObject.GetComponent<Tower>().isPlayer == isPlayer) return;
         if (other.gameObject.GetComponent<Unit>() && other.gameObject.GetComponent<Unit>().isPlayer == isPlayer) return;
-        if (!canAttack) return;
-        other.gameObject.GetComponent<IDamageable>().TakeDamage(data.attack);
-        canAttack = false;
+        Attacking(other.gameObject.GetComponent<IDamageable>());
     }
 
     public void TakeDamage(float damage)
@@ -76,5 +74,13 @@ public class Unit : MonoBehaviour, IDamageable
     {
         ResetTarget();
         if(!attackingTower)canGo = true;
+    }
+
+    private void Attacking(IDamageable target)
+    {
+        if (!this.canAttack) return;
+        target.TakeDamage(data.attack);
+        canAttack = false;
+        timer = coolDown;
     }
 }
