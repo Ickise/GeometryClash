@@ -21,11 +21,11 @@ public class ShopManager : MonoBehaviour
    private void UpdateShop()
    {
       var originalValue = currentShop.Count;
-      for (int i = 0; i < maxCards - originalValue; i++)
+      for (int i = 0; i < possibleUnits.Count; i++)
       {
          var current = Instantiate(cardPrefab, shopTransform);
          currentShop.Add(current);
-         current.SetInfo(possibleUnits[Random.Range(0, possibleUnits.Count)]);
+         current.SetInfo(possibleUnits[i]);
       }
    }
 }
