@@ -89,7 +89,8 @@ public class GridManager : MonoBehaviour
         isDragingItem = selected;
         if (selected && playerTileMap.GetTile(GetMousePosition()))
         {
-            highLight.transform.position = GetMousePosition();
+            highLight.transform.position =
+                new Vector3(GetMousePosition().x + 0.5f, GetMousePosition().y, GetMousePosition().z);
             if (Inputs.manager.touch.phase == TouchPhase.Ended) SpawnSelected();
         }
         if (cooldown > 0)
@@ -123,17 +124,16 @@ public class GridManager : MonoBehaviour
         var currentPos = highLight.transform.position.x;
         switch (currentPos)
         {
-            case < 1f:
+            case < 0.6f:
                 left.Add(current);
                 break;
-            case > 1 and < 3:
+            case < 3.5f:
                 middle.Add(current);
                 break;
-            case > 3:
+            default:
                 right.Add(current);
                 break;
         }
-
         selected = null;
     }
     
