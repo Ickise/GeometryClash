@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class Unit : MonoBehaviour, IDamageable
@@ -15,6 +16,8 @@ public class Unit : MonoBehaviour, IDamageable
     public bool canGo;
     private bool canAttack;
     private bool attackingTower;
+    private float regenerationTimer;
+    public List<Unit> squad;
 
 
     private void Start()
@@ -41,6 +44,8 @@ public class Unit : MonoBehaviour, IDamageable
         if (timer > 0)
             timer -= Time.deltaTime;
         else canAttack = true; 
+        if (regenerationTimer > 0)
+            regenerationTimer -= Time.deltaTime;
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -64,10 +69,34 @@ public class Unit : MonoBehaviour, IDamageable
     public void TakeDamage(float damage)
     {
         life -= damage;
+        if(data.ability != Ability.Shield && squad.Any(x => x.data.ability == Ability.Shield)) squad.Find(x => x.data.ability == Ability.Shield).TakeDamage(damage);
         if (life <= 0) Destroy(gameObject, 0.5f);
+        switch (data.ability)
+        {
+            case Ability.Poison:
+                print("Poison");
+                break;
+            case Ability.Shield:
+                print("Shield");
+                break;
+            case Ability.none:
+                break;
+            case Ability.Regeneration:
+                if (regenerationTimer <= 0) RegenerateSquad();
+                break;
+            default:
+                throw new ArgumentOutOfRangeException();
+        }
+
         var color = sprite.color;
         color.a = life / data.life;
         sprite.color = color;
+    }
+
+    void RegenerateSquad()
+    {
+        foreach (var unit in squad) unit.life += 30;
+        print("Regeneration");
     }
 
     private void OnTriggerExit2D(Collider2D other)
