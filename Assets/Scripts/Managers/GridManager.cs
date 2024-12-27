@@ -41,19 +41,7 @@ public class GridManager : MonoBehaviour
 
     private void Start()
     {
-        InitializeGrid();
         InputManager.manager.OnSwipeEvent += SelectSquad;
-    }
-
-    [ContextMenu("GenerateGrid")]
-    public void InitializeGrid()
-    {
-        for (int i = 0; i < 3; i++)
-        {
-            for (int j = 0; j < 2; j++)
-            {
-            }
-        }
     }
 
     Vector3Int GetMousePosition()
@@ -89,8 +77,7 @@ public class GridManager : MonoBehaviour
         isDragingItem = selected;
         if (selected && playerTileMap.GetTile(GetMousePosition()))
         {
-            highLight.transform.position =
-                new Vector3(GetMousePosition().x + 0.5f, GetMousePosition().y, GetMousePosition().z);
+            highLight.transform.position = GetMousePosition();
             if (Inputs.manager.touch.phase == TouchPhase.Ended) SpawnSelected();
         }
         if (cooldown > 0)
@@ -100,12 +87,10 @@ public class GridManager : MonoBehaviour
 
     private void SendSquad(List<Unit> squad)
     {
-        foreach (var unit in squad)
-            unit.canGo = true;
+        foreach (var unit in squad) unit.canGo = true;
         squad.Clear();
     }
-
-    [ContextMenu("SpawnSelected")]
+    
     public void SpawnSelected()
     {
         if (!selected) return;

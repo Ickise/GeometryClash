@@ -20,6 +20,7 @@ public class MatchMaking : MonoBehaviour
    [SerializeField] private List<AIProfileData> possibilities; 
     private AIProfileData chosen;
 
+    [SerializeField] string sceneName = "proto";   
 
    [SerializeField] private TMP_Text enemyName;
    [SerializeField] private TMP_Text enemyLevel;
@@ -53,6 +54,6 @@ public class MatchMaking : MonoBehaviour
       enemyLevel.text = "Level " + chosen.aiLeaguePointProfile;
       foundText.rectTransform.DOMove( new Vector3(foundText.rectTransform.position.x+offset, foundText.rectTransform.position.y, foundText.rectTransform.position.z), 1) ;
       enemyProfil.rectTransform.DOMove( new Vector3(enemyProfil.rectTransform.position.x, enemyProfil.rectTransform.position.y-offset, enemyProfil.rectTransform.position.z), 1) ;
-      GetComponent<SceneLoader>().LoadScene("proto", 3f);
+      GetComponent<SceneLoader>().LoadScene(sceneName, 3f);
    }
 }

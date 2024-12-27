@@ -2,13 +2,16 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using UnityEngine.UI;
 using Random = UnityEngine.Random;
 
 public class AIManager : MonoBehaviour
 {
     [SerializeField, Header("References")] 
+    private AIProfileData data;
     private List<UnitScriptable> aiDeck;
     [SerializeField] private Unit unitPrefab;
     [SerializeField] private Grid grid;
@@ -22,6 +25,7 @@ public class AIManager : MonoBehaviour
     private InkManager inkManager;
 
     private Vector3Int currentTile;
+    
 
     private void Start()
     {

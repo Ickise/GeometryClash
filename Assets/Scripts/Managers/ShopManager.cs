@@ -17,15 +17,13 @@ public class ShopManager : MonoBehaviour
       if (PlayerInfo.instance) possibleUnits = PlayerInfo.instance.deck;
       UpdateShop();
    }
-
    private void UpdateShop()
    {
-      var originalValue = currentShop.Count;
-      for (int i = 0; i < possibleUnits.Count; i++)
+      foreach (var unit in possibleUnits)
       {
          var current = Instantiate(cardPrefab, shopTransform);
          currentShop.Add(current);
-         current.SetInfo(possibleUnits[i]);
+         current.SetInfo(unit);
       }
    }
 }

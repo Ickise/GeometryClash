@@ -11,6 +11,7 @@ public class PlayerInfo : MonoBehaviour
     public int currentLevel;
     public int experienceToNextLevel;
     public int currentExeperience;
+    public string playerName = "PlayerName";
     public AIProfileData currentOpponent;
     private void Awake()
     {

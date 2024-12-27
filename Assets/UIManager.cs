@@ -32,7 +32,7 @@ public class UIManager : MonoBehaviour
 
     public void SetName()
     {
-        
+        playerName.text = PlayerInfo.instance.playerName;
     }
 
     public void SetLevel()
