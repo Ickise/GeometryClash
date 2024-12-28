@@ -147,4 +147,39 @@ public class GridManagerV2 : MonoBehaviour
 
         return new List<GameObject>();
     }
+
+    public bool DoesColumnContainEnemies(int columnIndex)
+    {
+        if (!columns.ContainsKey(columnIndex))
+        {
+            Debug.LogWarning($"Colonne {columnIndex} introuvable");
+            return false;
+        }
+
+        List<Unit> unitsInColumn = new List<Unit>();
+
+        int minX = columnIndex * 2;
+        int maxX = minX + 1;
+
+        foreach (Unit unit in FindObjectsOfType<Unit>()) //méthode provisoire pour récupérer les unités. Le mieux serait d'avoir 3 list d'unités
+        // dans lesquelles nous ajoutons ou enlevons des unités à chaque fois qu'on en pose ou qu'on enlève des unités.
+        {
+            Vector2 unitPosition = unit.transform.position;
+
+            if (unitPosition.x >= minX && unitPosition.x <= maxX &&
+                unitPosition.y >= 0 && unitPosition.y <= 6)
+            {
+                unitsInColumn.Add(unit);
+            }
+        }
+
+        if (unitsInColumn.Count > 0)
+        {
+            Debug.Log($"Colonne {columnIndex} contient {unitsInColumn.Count} unité(s)");
+            return true;
+        }
+
+        Debug.Log($"Colonne {columnIndex} ne contient aucune unité");
+        return false;
+    }
 }

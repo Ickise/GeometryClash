@@ -13,6 +13,7 @@ public class EffectManager : MonoBehaviour
 
     private List<IEffect> selectedEffects; //les 3 effets sélectionnés aléatoirement
     private List<IEffect> columnEffects; //les 3 effets assignés à chaque colonne
+    [SerializeField] private List<bool> columnEffectsIsRevealed;
 
     [SerializeField, Header("Settings"),
      Tooltip(
@@ -21,6 +22,7 @@ public class EffectManager : MonoBehaviour
 
     private Character player;
     private AI ai;
+    private EventManager eventManager;
 
     private void Awake()
     {
@@ -41,7 +43,10 @@ public class EffectManager : MonoBehaviour
 
     private void Start()
     {
-        EventManager.instance.OnUnitPlaced += OnUnitPlaced;
+        eventManager = EventManager.instance;
+        eventManager.OnUnitPlaced += OnUnitPlaced;
+        
+        UpdateIsRevealedList();
 
         ConvertAvailableEffects(); //cast des ScriptableObjects en IEffect
 
@@ -54,7 +59,17 @@ public class EffectManager : MonoBehaviour
 
     private void OnDestroy()
     {
-        EventManager.instance.OnUnitPlaced -= OnUnitPlaced; //désinscription à l'événement
+        eventManager.OnUnitPlaced -= OnUnitPlaced; //désinscription à l'événement
+    }
+
+    private void UpdateIsRevealedList()
+    {
+        columnEffectsIsRevealed = new List<bool>();
+
+        for (int i = 0; i < 3; i++)
+        {
+            columnEffectsIsRevealed.Add(false);
+        }
     }
 
     private void ConvertAvailableEffects()
@@ -134,6 +149,7 @@ public class EffectManager : MonoBehaviour
         }
 
         IEffect effect = columnEffects[columnIndex];
+        columnEffectsIsRevealed[columnIndex] = true;
 
         _effectUI.UpdateEffectAnnouncement(effect, columnIndex);
     }
@@ -146,5 +162,16 @@ public class EffectManager : MonoBehaviour
 
             RevealEffect(i);
         }
+    }
+    
+    public bool IsColumnRevealed(int columnIndex)
+    {
+        if (columnIndex < 0 || columnIndex >= columnEffectsIsRevealed.Count)
+        {
+            Debug.LogError($"Index {columnIndex} hors limite");
+            return false;
+        }
+
+        return columnEffectsIsRevealed[columnIndex];
     }
 }

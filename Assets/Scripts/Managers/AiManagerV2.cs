@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -15,17 +16,26 @@ public class AiManagerV2 : MonoBehaviour
     private List<float> currentPlayerTowersLife;
 
     [SerializeField] private List<int> columnsWeight;
+    
+    private EffectManager effectManager;
+    private GridManagerV2 gridManager;
 
     private void Start()
     {
-        Initialize();
+        StartCoroutine(TestCoroutine());
     }
 
     private void Initialize()
     {
+        effectManager = EffectManager.instance;
+        gridManager = GridManagerV2.instance;
+        
         InitializeColumnsWeight();
         AdjustColumnWeightAiTowersLowLife();
         AdjustColumnWeightPlayerTowersLowLife();
+        EnemyInColumn(0);
+        EnemyInColumn(1);
+        EnemyInColumn(2);
     }
 
     private void InitializeColumnsWeight()
@@ -121,10 +131,46 @@ public class AiManagerV2 : MonoBehaviour
 
         AddColumnsWeightValue(additionalValue, towerIndex);
     }
-    
-    
+
+    private bool ColumnIsRevealed(int columnIndex)
+    {
+        bool isRevealed = effectManager.IsColumnRevealed(columnIndex);
+
+        if (!isRevealed)
+        {
+            return false;
+        }
+
+        return true;
+    }
+
+    private void EnemyInColumn(int columnIndex)
+    {
+        if (!ColumnIsRevealed(columnIndex))
+        {
+            return;
+        }
+
+        bool containsEnemies = gridManager.DoesColumnContainEnemies(columnIndex);
+
+        if (!containsEnemies)
+        {
+            Debug.Log($"La colonne {columnIndex} ne contient pas d'ennemis");
+            return;
+        }
+
+        AddColumnsWeightValue(additionalValue, columnIndex);
+    }
+
+
     private void AddColumnsWeightValue(int value, int index)
     {
         columnsWeight[index] += value;
+    }
+
+    private IEnumerator TestCoroutine()
+    {
+        yield return new WaitForSeconds(5f);
+        Initialize();
     }
 }
