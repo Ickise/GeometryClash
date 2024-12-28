@@ -6,11 +6,15 @@ public class AiManagerV2 : MonoBehaviour
     [SerializeField] private int maxY = 6;
     [SerializeField] private int smallColumnNumber = 2;
     [SerializeField] private int totalBigColumns = 3;
+    [SerializeField] private int additionalValue = 10;
 
-    [SerializeField] private List<Tower> currentTowers;
+    [SerializeField] private List<Tower> currentAiTowers;
+    [SerializeField] private List<Tower> currentPlayerTowers;
 
-    private List<float> currentTowersLife;
-    private List<int> columnsWeight;
+    private List<float> currentAiTowersLife;
+    private List<float> currentPlayerTowersLife;
+
+    [SerializeField] private List<int> columnsWeight;
 
     private void Start()
     {
@@ -19,8 +23,9 @@ public class AiManagerV2 : MonoBehaviour
 
     private void Initialize()
     {
-        GetTowersLife();
         InitializeColumnsWeight();
+        AdjustColumnWeightAiTowersLowLife();
+        AdjustColumnWeightPlayerTowersLowLife();
     }
 
     private void InitializeColumnsWeight()
@@ -33,53 +38,93 @@ public class AiManagerV2 : MonoBehaviour
         }
     }
 
-    private void GetTowersLife()
+    private void UpdateTowersLife()
     {
-        currentTowersLife = new List<float>();
+        currentAiTowersLife = new List<float>();
+        currentPlayerTowersLife = new List<float>();
 
-        for (int i = 0; i < currentTowers.Count; i++)
+        for (int i = 0; i < 3; i++)
         {
-            currentTowersLife.Add(currentTowers[i].currentLife);
+            currentAiTowersLife.Add(currentAiTowers[i].currentLife);
+            currentPlayerTowersLife.Add(currentPlayerTowers[i].currentLife);
         }
     }
 
-    private void AddColumnsWeightValue(int value, int index)
+    private int GetIndexAiTowerLowLife()
     {
-        columnsWeight[index] += value;
-    }
-    
-    private int GetIndexOfTowerWithLeastLife()
-    {
-        if (currentTowersLife == null || currentTowersLife.Count == 0)
+        UpdateTowersLife();
+        if (currentAiTowersLife == null || currentAiTowersLife.Count == 0)
         {
-            Debug.LogError("La liste des vies des tours est vide ou nulle !");
+            Debug.LogError("La liste des vies des tours de l'IA est vide ou nulle");
             return -1;
         }
 
         int minIndex = 0;
-        float minLife = currentTowersLife[0];
+        float minLife = currentAiTowersLife[0];
 
-        for (int i = 1; i < currentTowersLife.Count; i++)
+        for (int i = 1; i < currentAiTowersLife.Count; i++)
         {
-            if (currentTowersLife[i] < minLife)
+            if (currentAiTowersLife[i] < minLife)
             {
-                minLife = currentTowersLife[i];
+                minLife = currentAiTowersLife[i];
                 minIndex = i;
             }
         }
 
         return minIndex;
     }
-    
-    public void AdjustColumnWeightToTowerWithLeastLife()
+
+    private int GetIndexPlayerTowerLowLife()
     {
-        int towerIndex = GetIndexOfTowerWithLeastLife();
-        if (towerIndex <= 0)
+        UpdateTowersLife();
+        if (currentPlayerTowersLife == null || currentPlayerTowersLife.Count == 0)
         {
-            Debug.LogWarning("Impossible de trouver une tour avec le moins de PV.");
+            Debug.LogError("La liste des vies des tours du Joueur est vide ou nulle");
+            return -1;
+        }
+
+        int minIndex = 0;
+        float minLife = currentPlayerTowersLife[0];
+
+        for (int i = 1; i < currentPlayerTowersLife.Count; i++)
+        {
+            if (currentPlayerTowersLife[i] < minLife)
+            {
+                minLife = currentPlayerTowersLife[i];
+                minIndex = i;
+            }
+        }
+
+        return minIndex;
+    }
+
+    private void AdjustColumnWeightAiTowersLowLife()
+    {
+        int towerIndex = GetIndexAiTowerLowLife();
+        if (towerIndex < 0)
+        {
+            Debug.LogWarning("Impossible de trouver une tour avec le moins de PV pour l'IA");
             return;
         }
 
-        AddColumnsWeightValue(10, towerIndex); 
+        AddColumnsWeightValue(additionalValue, towerIndex);
+    }
+
+    private void AdjustColumnWeightPlayerTowersLowLife()
+    {
+        int towerIndex = GetIndexPlayerTowerLowLife();
+        if (towerIndex < 0)
+        {
+            Debug.LogWarning("Impossible de trouver une tour avec le moins de PV pour le Joueur");
+            return;
+        }
+
+        AddColumnsWeightValue(additionalValue, towerIndex);
+    }
+    
+    
+    private void AddColumnsWeightValue(int value, int index)
+    {
+        columnsWeight[index] += value;
     }
 }
