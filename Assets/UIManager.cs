@@ -23,6 +23,7 @@ public class UIManager : MonoBehaviour
     {
         UpdateMoney();
         SetLevel();
+        SetName();
     }
 
     public void UpdateMoney()
