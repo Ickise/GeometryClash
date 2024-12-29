@@ -22,6 +22,7 @@ public class NameSetter : MonoBehaviour
    public void SetInfo()
    {
       PlayerInfo.instance.playerName = inputField.text;
+      PlayerPrefs.SetString("PlayerName", inputField.text);
       UIManager.manager.SetName();
       SetInfoUI();
    }

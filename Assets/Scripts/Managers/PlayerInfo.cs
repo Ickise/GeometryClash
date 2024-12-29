@@ -18,11 +18,16 @@ public class PlayerInfo : MonoBehaviour
         if(instance == null) PlayerInfo.instance = this;
         else Destroy(this);
         DontDestroyOnLoad(this);
+        if(PlayerPrefs.HasKey("PlayerName")) playerName = PlayerPrefs.GetString("PlayerName");
+        else PlayerPrefs.SetString("PlayerName", playerName);
+        if(PlayerPrefs.HasKey("PlayerLevel")) currentLevel = PlayerPrefs.GetInt("PlayerLevel");
+        else PlayerPrefs.SetInt("PlayerLevel", currentLevel);
     }
 
     private void NextLevel()
     {
         currentLevel++;
+        PlayerPrefs.SetInt("PlayerLevel", currentLevel);
         currentExeperience -= experienceToNextLevel;
         experienceToNextLevel *= 2;
         if (UIManager.manager) UIManager.manager.SetLevel();
