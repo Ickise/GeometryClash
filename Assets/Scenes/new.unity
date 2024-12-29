@@ -3247,6 +3247,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ea4848c68c28db24aa79ec60a058a118, type: 2}
   - {fileID: 11400000, guid: 7a8aa2ea7aeb93c40aa4ac304edc3569, type: 2}
   _effectUI: {fileID: 1655666127}
+  columnEffectsIsRevealed: 
   effectActivationTimes:
   - 20
   - 40
@@ -5378,10 +5379,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 708be34de3fc85942a622cafbd8311f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  data: {fileID: 0}
+  data: {fileID: 11400000, guid: a6209c8704898c74e9997c0b8f141ea2, type: 2}
   unitPrefab: {fileID: 2363646898330805814, guid: 7ff70fb0e86779241aa9727d1768fd55, type: 3}
   grid: {fileID: 357740491}
-  enemyTileMap: {fileID: 0}
+  enemyTileMap: {fileID: 169047012}
   decisionInterval: 5
 --- !u!114 &1379669504
 MonoBehaviour:

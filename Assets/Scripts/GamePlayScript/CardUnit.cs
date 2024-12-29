@@ -38,12 +38,14 @@ public class CardUnit : MonoBehaviour
       if (gridManager.selected == this) return;
       if(gridManager.selected ) GridManager.gridManager.selected.Unselection();
       gridManager.selected = this;
+      gridManager.isDragingItem = true;
    }
    
 
    public void Unselection()
    {
       if(!data) return;
+      gridManager.isDragingItem = false;
       backgroundImg.color = data.rarity switch
       {
          rarity.normal => new  Color32(150, 150, 150,255),

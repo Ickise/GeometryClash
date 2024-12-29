@@ -24,7 +24,7 @@ public class GridManager : MonoBehaviour
     [SerializeField] public UnitScriptable testUnit;
     public CardUnit selected;
     private float cooldown;
-    private bool isDragingItem;
+    public bool isDragingItem;
     public List<Tower> enemyTower;
     public List<Tower> playerTower;
     
@@ -74,12 +74,13 @@ public class GridManager : MonoBehaviour
 
     private void Update()
     {
-        isDragingItem = selected;
+        //isDragingItem = selected;
         if (selected && playerTileMap.GetTile(GetMousePosition()))
         {
             highLight.transform.position = GetMousePosition();
             if (Inputs.manager.touch.phase == TouchPhase.Ended) SpawnSelected();
         }
+        else if (Inputs.manager.touch.phase == TouchPhase.Ended) selected = null;
         if (cooldown > 0)
             cooldown -= Time.deltaTime;
         if(Inputs.manager.touch.phase == TouchPhase.Moved) SelectSquad();
@@ -94,6 +95,7 @@ public class GridManager : MonoBehaviour
     public void SpawnSelected()
     {
         if (!selected) return;
+        isDragingItem = false;
         Spawning(selected.data);
     }
 
