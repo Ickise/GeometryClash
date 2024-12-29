@@ -9,6 +9,7 @@ using Random = UnityEngine.Random;
 
 public class MatchMaking : MonoBehaviour
 {
+   [Header("General Infos")]
    [SerializeField] private Image loadingCircle;
    private float timeToWait;
    private bool matchFound;
@@ -19,15 +20,21 @@ public class MatchMaking : MonoBehaviour
    [SerializeField] private float offset = 1000;
    [SerializeField] private List<AIProfileData> possibilities; 
     private AIProfileData chosen;
-
-    [SerializeField] string sceneName = "proto";   
-
+   [SerializeField] string sceneName = "proto";   
+    
+    [Header("Enemy Info UI")]
    [SerializeField] private TMP_Text enemyName;
    [SerializeField] private TMP_Text enemyLevel;
    [SerializeField] private Image enemyProfil;
+   
+   [Header("Player Info UI")]
+   [SerializeField] private TMP_Text playerName;
+   [SerializeField] private TMP_Text playerLevel;
 
    private void Start()
    {
+      playerName.text = PlayerInfo.instance.playerName;
+      playerLevel.text = PlayerInfo.instance.currentLevel.ToString();
       timeToWait = Random.Range(timeToWaitMin, timeToWaitMax);
       Invoke(nameof(MatchFound), timeToWait);
       foundText.rectTransform.position = new Vector3(foundText.rectTransform.position.x-offset, foundText.rectTransform.position.y, foundText.rectTransform.position.z);

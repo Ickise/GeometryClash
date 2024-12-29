@@ -1656,6 +1656,7 @@ MonoBehaviour:
   UnitPrefab: {fileID: 2363646898330805814, guid: 7ff70fb0e86779241aa9727d1768fd55, type: 3}
   testUnit: {fileID: 11400000, guid: cbefff5aee5c3ac42a317b0a58696cf8, type: 2}
   selected: {fileID: 0}
+  isDragingItem: 0
   enemyTower:
   - {fileID: 436312960}
   - {fileID: 1739824050}

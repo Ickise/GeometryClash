@@ -88,7 +88,11 @@ public class GridManager : MonoBehaviour
 
     private void SendSquad(List<Unit> squad)
     {
-        foreach (var unit in squad) unit.canGo = true;
+        foreach (var unit in squad)
+        {
+            unit.canGo = true;
+            unit.squad = new List<Unit>(squad);
+        }
         squad.Clear();
     }
     
