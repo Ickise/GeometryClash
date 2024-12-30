@@ -13,6 +13,7 @@ public class PlayerInfo : MonoBehaviour
     public int currentExeperience;
     public string playerName = "PlayerName";
     public AIProfileData currentOpponent;
+    
     private void Awake()
     {
         if(instance == null) PlayerInfo.instance = this;
@@ -22,6 +23,7 @@ public class PlayerInfo : MonoBehaviour
         else PlayerPrefs.SetString("PlayerName", playerName);
         if(PlayerPrefs.HasKey("PlayerLevel")) currentLevel = PlayerPrefs.GetInt("PlayerLevel");
         else PlayerPrefs.SetInt("PlayerLevel", currentLevel);
+        if(PlayerPrefs.HasKey("Money")) money = PlayerPrefs.GetInt("Money");
     }
 
     private void NextLevel()
@@ -39,7 +41,12 @@ public class PlayerInfo : MonoBehaviour
         currentExeperience += newXP;
         if(currentExeperience > experienceToNextLevel) NextLevel();
     }
-    
+
+    public void AddMoney(int newMoney)
+    {
+        money += newMoney;
+        PlayerPrefs.SetInt("Money", money);
+    }
     
     [ContextMenu("testing")]
 

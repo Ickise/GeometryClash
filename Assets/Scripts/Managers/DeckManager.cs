@@ -14,11 +14,19 @@ public class DeckManager : MonoBehaviour
     private List<CardShow> panels = new ();
     [SerializeField] private Button confirmationButton;
     [SerializeField] private TMP_Text text;
+    private CardShow selectedCard;
+    
+    [Header("Info UI")]
+    [SerializeField] private TMP_Text infoText;
+    [SerializeField] private Image infoImage;
+    [SerializeField] private Image infoPanel;
+    
     public static DeckManager Deck { get; private set; }
     private void Awake()
     {
         if(Deck == null) Deck = this;
         else Destroy(this);
+        infoPanel.gameObject.SetActive(false);
         confirmationButton.interactable = false;
         text.text = $"You must have {maxCount} units in your deck to play !";
         text.gameObject.SetActive(true);
@@ -54,5 +62,28 @@ public class DeckManager : MonoBehaviour
     {
         if(!PlayerInfo.instance) return;
         PlayerInfo.instance.deck = units;
+        for (var i = 0; i < units.Count; i++) PlayerPrefs.SetString($"Card{i}", PlayerInfo.instance.deck[i].name);
+    }
+
+    public void ShowCardInfo(CardShow card)
+    {
+        selectedCard = card;
+        infoPanel.gameObject.SetActive(true);
+        infoImage.sprite = card.data.visual;
+        infoPanel.color = card.data.rarity switch
+        {
+            rarity.normal => new  Color32(150, 150, 150,255),
+            rarity.rare => new  Color32(54, 230, 255,255),
+            rarity.epic => new  Color32(214, 96, 255,255),
+            rarity.legendary =>new  Color32(255, 189, 54,255),
+            _ =>  infoPanel.color
+        };
+        infoText.text = $"Name : {card.data.name} \n Type : {card.data.type}\n Cost :{card.data.cost}$ \n Abilities : {card.data.ability}";
+    }
+
+    public void HideCardInfo()
+    {
+        selectedCard.showingInfo = false;
+        selectedCard = null;
     }
 }

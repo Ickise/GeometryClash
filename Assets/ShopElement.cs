@@ -26,11 +26,11 @@ public class ShopElement : MonoBehaviour
         if(PlayerInfo.instance.money < info.price) return;
 
 
-        if (!info.isChest) PlayerInfo.instance.money += info.addRessource;
+        if (!info.isChest) PlayerInfo.instance.AddMoney(info.addRessource);
         else ShopMenuManager.manager.chestPanel.SetActive(true);
         
         ShopMenuManager.manager.RemoveObject(info);
-        if(!info.trueMoney)PlayerInfo.instance.money -= info.price;
+        if(!info.trueMoney)PlayerInfo.instance.AddMoney(-info.price);
         if(UIManager.manager) UIManager.manager.UpdateMoney();
         Destroy(gameObject);
     }

@@ -4,6 +4,7 @@ using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
+using TouchPhase = UnityEngine.InputSystem.TouchPhase;
 
 public class CardShow : MonoBehaviour
 {
@@ -13,6 +14,9 @@ public class CardShow : MonoBehaviour
     [SerializeField] private GameObject lockImage;
     private Image bacgroundColor;
     public bool isSelected;
+    float pressTime;
+    private bool timerGO;
+    [HideInInspector]public bool showingInfo;
     void Start()
     {
         lockImage.SetActive(!data.isUnlocked);
@@ -31,8 +35,27 @@ public class CardShow : MonoBehaviour
     }
     public void Select()
     {
+        timerGO = false;
+        if(showingInfo) return;
         if(!DeckManager.Deck || !data.isUnlocked)return;
         if (!isSelected) DeckManager.Deck.AddUnit(data);
         else DeckManager.Deck.RemoveUnit(data);
+    }
+
+    public void Show()
+    {
+        timerGO = true;
+    }
+    
+    private void Update()
+    {
+        if(timerGO)
+        {
+            pressTime += Time.deltaTime;
+            if (!(pressTime > 1)) return;
+            DeckManager.Deck.ShowCardInfo(this);
+            showingInfo = true;
+        }
+        else pressTime = 0;
     }
 }

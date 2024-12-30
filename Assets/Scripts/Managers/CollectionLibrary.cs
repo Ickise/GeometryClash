@@ -17,9 +17,16 @@ public class CollectionLibrary : MonoBehaviour
 
     private void Awake()
     {
-        //ListAllUnits();
         CreateCards();
+        if(!PlayerInfo.instance) return;
+        PlayerInfo.instance.deck.Clear();
+        for (int i = 0; i < 4; i++)
+        {
+            if(PlayerPrefs.HasKey($"Card{i}"))
+                PlayerInfo.instance.deck.Add(allUnits.Find(x => x.name == PlayerPrefs.GetString($"Card{i}")));
+        }
     }
+    
 
     private void DestroyCards()
     {

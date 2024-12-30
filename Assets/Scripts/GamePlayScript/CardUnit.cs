@@ -5,6 +5,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.PlayerLoop;
 using UnityEngine.UI;
+using TouchPhase = UnityEngine.InputSystem.TouchPhase;
 
 public class CardUnit : MonoBehaviour
 {
@@ -13,6 +14,7 @@ public class CardUnit : MonoBehaviour
    private Image backgroundImg;
    [SerializeField] private Image unitImg;
    private GridManager gridManager;
+   private float pressTime; 
 
    private void Start()
    {
@@ -55,7 +57,4 @@ public class CardUnit : MonoBehaviour
          _ => backgroundImg.color
       };
    }
-   
-   
-   
 }

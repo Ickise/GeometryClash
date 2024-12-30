@@ -17,6 +17,7 @@ public class Unit : MonoBehaviour, IDamageable
     private bool canAttack;
     private bool attackingTower;
     private float regenerationTimer;
+    private float squadSpeed;
     public List<Unit> squad;
 
 
@@ -28,6 +29,7 @@ public class Unit : MonoBehaviour, IDamageable
         canAttack = true;
         if(data.visual) sprite.sprite = data.visual;
         sprite.color = isPlayer ? Color.blue : Color.red;
+        squadSpeed = squad.Sum(unit => unit.data.moveSpeed) / squad.Count;
     }
 
     private void ResetTarget()
