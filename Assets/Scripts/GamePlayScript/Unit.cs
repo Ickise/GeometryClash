@@ -29,17 +29,18 @@ public class Unit : MonoBehaviour, IDamageable
         canAttack = true;
         if(data.visual) sprite.sprite = data.visual;
         sprite.color = isPlayer ? Color.blue : Color.red;
-        squadSpeed = squad.Sum(unit => unit.data.moveSpeed) / squad.Count;
     }
 
-    private void ResetTarget()
+    public  void ResetTarget()
     {
+        canGo = true;
         currentTarget = isPlayer ? GridManager.gridManager.enemyTower[0].transform : GridManager.gridManager.playerTower[0].transform;
+        squadSpeed = squad.Sum(unit => unit.data.moveSpeed) / squad.Count;
     }
 
     private void Update()
     {
-        var step = 5 * Time.deltaTime;
+        var step = squadSpeed * Time.deltaTime;
         if (currentTarget && canGo)
             transform.position = Vector3.MoveTowards(transform.position,
                 new Vector2(transform.position.x, currentTarget.position.y), step);
@@ -54,6 +55,11 @@ public class Unit : MonoBehaviour, IDamageable
     {
         if (!other.gameObject.GetComponent(typeof(IDamageable))) return;
         if (other.gameObject.GetComponent<Tower>() && other.gameObject.GetComponent<Tower>().isPlayer == isPlayer) return;
+        if (squad.Contains(other.gameObject.GetComponent<Unit>()))
+        {
+            canGo = false;
+            return;
+        }
         currentTarget = null;
         if (other.gameObject.GetComponent<Unit>() && other.gameObject.GetComponent<Unit>().isPlayer == isPlayer) return;
         if (other.gameObject.GetComponent<Tower>() && other.gameObject.GetComponent<Tower>().isPlayer != isPlayer) attackingTower = true;

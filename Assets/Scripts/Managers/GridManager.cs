@@ -90,8 +90,8 @@ public class GridManager : MonoBehaviour
     {
         foreach (var unit in squad)
         {
-            unit.canGo = true;
             unit.squad = new List<Unit>(squad);
+            unit.ResetTarget();
         }
         squad.Clear();
     }
@@ -115,10 +115,10 @@ public class GridManager : MonoBehaviour
         var currentPos = highLight.transform.position.x;
         switch (currentPos)
         {
-            case < 0.6f:
+            case < 0.5f:
                 left.Add(current);
                 break;
-            case < 3.5f:
+            case < 3f:
                 middle.Add(current);
                 break;
             default:

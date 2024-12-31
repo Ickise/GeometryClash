@@ -11,7 +11,6 @@ public class GameManager : MonoBehaviour
 {
    public static GameManager manager;
    [SerializeField] private GameObject pausePanel;
-   [SerializeField] private GameObject endPanel;
    private AIProfileData data;
    
    [SerializeField, Header("Profil UI")] 
@@ -19,6 +18,10 @@ public class GameManager : MonoBehaviour
    [SerializeField]private Image enemyLogo;
    [SerializeField]private TMP_Text playerName;
    [SerializeField]private Image playerLogo;
+   
+   [ Header("EndMenu")]
+   [SerializeField] private GameObject endPanel;
+   [SerializeField] private TMP_Text winTxt;
 
    private void Awake()
    {
@@ -59,6 +62,10 @@ public class GameManager : MonoBehaviour
    {
       print(win ? "win" : "lose");
       endPanel.SetActive(true); 
+      var xpPoint = win ? 100 : 10;
+      winTxt.text = win ? $"{PlayerInfo.instance.playerName} won" : $"{PlayerInfo.instance.currentOpponent.aiNameProfile} won";
+      winTxt.text += $"\n{xpPoint}";
+      PlayerInfo.instance.AddExperience(xpPoint);
    }
 
    public void Reload()
