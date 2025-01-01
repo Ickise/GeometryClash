@@ -40,7 +40,9 @@ public class NameSetter : MonoBehaviour
       PlayerInfo.instance.currentLevel = 1;
       PlayerInfo.instance.experienceToNextLevel = 10;
       UIManager.manager.SetLevel();
-      PlayerPrefs.SetInt("PlayerLevel", 1);
+      PlayerPrefs.SetInt("PlayerLevel", 1 );
       
    }
 }
+
+
