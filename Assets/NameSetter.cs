@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class NameSetter : MonoBehaviour
 {
@@ -25,5 +26,21 @@ public class NameSetter : MonoBehaviour
       PlayerPrefs.SetString("PlayerName", inputField.text);
       UIManager.manager.SetName();
       SetInfoUI();
+   }
+
+   public void Reset()
+   {
+      var newName = $"Player{Random.Range(12, 156)}";
+      PlayerInfo.instance.playerName = newName;
+      PlayerPrefs.SetString("PlayerName", newName);
+      UIManager.manager.SetName();
+      SetInfoUI();
+      PlayerInfo.instance.deck = null;
+      PlayerInfo.instance.currentExeperience = 0;
+      PlayerInfo.instance.currentLevel = 1;
+      PlayerInfo.instance.experienceToNextLevel = 10;
+      UIManager.manager.SetLevel();
+      PlayerPrefs.SetInt("PlayerLevel", 1);
+      
    }
 }
