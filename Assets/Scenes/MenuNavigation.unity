@@ -4602,20 +4602,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   allUnits:
-  - {fileID: 11400000, guid: cbefff5aee5c3ac42a317b0a58696cf8, type: 2}
-  - {fileID: 11400000, guid: 853b599884876244d9e4db5ced1b342b, type: 2}
-  - {fileID: 11400000, guid: 3133d58c97b4a8346beb87cba3ce5bb5, type: 2}
-  - {fileID: 11400000, guid: 65ba8f4bebf4ae549829e8361ff203d6, type: 2}
-  - {fileID: 11400000, guid: 65fe9c04edc70174397468fbe8119dd7, type: 2}
-  - {fileID: 11400000, guid: fd4f25913f7a76140952b5c71abdcbaa, type: 2}
-  - {fileID: 11400000, guid: 7d85f1ebe35c6bf4eabca496bb179b4c, type: 2}
-  - {fileID: 11400000, guid: c141282ed873a874aae2a402b9fd5a4a, type: 2}
-  - {fileID: 11400000, guid: 3f359404515bc7c498de2df664bc8660, type: 2}
-  - {fileID: 11400000, guid: 3324576b79bc64d41998b457fcaf8c48, type: 2}
-  - {fileID: 11400000, guid: 7fae48524bdbf61448754c92b379c263, type: 2}
-  - {fileID: 11400000, guid: dc3eb1706c92ac74b885804b0cb14e02, type: 2}
-  - {fileID: 11400000, guid: 4eb6561613552f84bbb7969f4eb8dfcc, type: 2}
-  - {fileID: 11400000, guid: cfd4de9ed4f25c54d9d82dd7dd59863b, type: 2}
+  - {fileID: 11400000, guid: 9041b2c17253a7646af1af2a81be35e4, type: 2}
+  - {fileID: 11400000, guid: 2a27341e273328c4497d0ec29fa54efa, type: 2}
+  - {fileID: 11400000, guid: d6cd38f6572ce444981ad3a0c1b8aa2d, type: 2}
+  - {fileID: 11400000, guid: 7bd36a188a6b2124a9a39045c0ac43a2, type: 2}
+  - {fileID: 11400000, guid: 346e90cdf706d3245a96b0af89cdceea, type: 2}
+  - {fileID: 11400000, guid: de088fcf744e8624e87d70ac4e6f8aac, type: 2}
+  - {fileID: 11400000, guid: e72b79175edb11441ab714193cdb6d08, type: 2}
+  - {fileID: 11400000, guid: 5c1bb3b2396697845a7df8c411479baf, type: 2}
+  - {fileID: 11400000, guid: 60ce7df7089e83f42b7d4ec96d94ccc3, type: 2}
+  - {fileID: 11400000, guid: 750801c75ff353348933528fb2328ed1, type: 2}
+  - {fileID: 11400000, guid: 899bbf35ec268054e828b430b54fa6d8, type: 2}
+  - {fileID: 11400000, guid: f982738a2ad19154e9f5ae56695ad89e, type: 2}
   cardShow: {fileID: 7558162278910811609, guid: afc23d071ffc53b478e6e171f957fc0e, type: 3}
   layout: {fileID: 308310413}
 --- !u!114 &600808962

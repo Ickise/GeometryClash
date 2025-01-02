@@ -7,7 +7,6 @@ public class UnitScriptable : ScriptableObject
 
 public string name;
 public Type type;
-public Details details;
 public int cost;
 public int life;
 public float attack;
@@ -22,6 +21,7 @@ public rarity rarity;
 public int level;
 public Sprite visual;
 public bool isUnlocked;
+public bool alwaysUnlocked;
 public string note;
 public string note2;
 }
