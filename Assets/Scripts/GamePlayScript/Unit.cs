@@ -61,7 +61,11 @@ public class Unit : MonoBehaviour, IDamageable
             return;
         }
         currentTarget = null;
-        if (other.gameObject.GetComponent<Unit>() && other.gameObject.GetComponent<Unit>().isPlayer == isPlayer) return;
+        if (other.gameObject.GetComponent<Unit>() && other.gameObject.GetComponent<Unit>().isPlayer == isPlayer) 
+        {
+            foreach (var unit in squad) unit.canGo = false;
+            return;
+        }
         if (other.gameObject.GetComponent<Tower>() && other.gameObject.GetComponent<Tower>().isPlayer != isPlayer) attackingTower = true;
         foreach (var unit in squad) unit.canGo = false;
     }
@@ -110,7 +114,8 @@ public class Unit : MonoBehaviour, IDamageable
     private void OnTriggerExit2D(Collider2D other)
     {
         foreach (var unit in squad) unit.ResetTarget();
-        if(!attackingTower)canGo = true;
+        if (attackingTower) return;
+        foreach (var unit in squad) unit.canGo = true;
     }
 
     private void Attacking(IDamageable target)
