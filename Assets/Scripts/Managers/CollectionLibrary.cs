@@ -22,11 +22,7 @@ public class CollectionLibrary : MonoBehaviour
         PlayerInfo.instance.deck.Clear();
         for (var i = 0; i < 6; i++)
         {
-            if(PlayerPrefs.HasKey($"Card{i}"))
-            {
-                print(allUnits.Find(x => x.name == PlayerPrefs.GetString($"Card{i}")).name);
-                PlayerInfo.instance.deck.Add(allUnits.Find(x => x.name == PlayerPrefs.GetString($"Card{i}")));
-            }
+            if(PlayerPrefs.HasKey($"Card{i}")) PlayerInfo.instance.deck.Add(allUnits.Find(x => x.name == PlayerPrefs.GetString($"Card{i}")));
         }
     }
     
