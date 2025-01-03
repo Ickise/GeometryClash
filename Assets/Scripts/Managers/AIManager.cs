@@ -4,19 +4,18 @@ using UnityEngine;
 
 public class AiManagerV2 : MonoBehaviour
 {
-    [SerializeField] private int maxY = 6;
-    [SerializeField] private int smallColumnNumber = 2;
-    [SerializeField] private int totalBigColumns = 3;
+    [SerializeField, Header("Settings")] private int maxY = 6;
+    [SerializeField] private int totalColumns = 3;
     [SerializeField] private int additionalValue = 10;
 
-    [SerializeField] private List<Tower> currentAiTowers;
+    [SerializeField, Header("References")] private List<Tower> currentAiTowers;
     [SerializeField] private List<Tower> currentPlayerTowers;
 
     private List<float> currentAiTowersLife;
     private List<float> currentPlayerTowersLife;
 
-    [SerializeField] private List<int> columnsWeight;
-    
+    [SerializeField, Header("Debug")] private List<int> columnsWeight;
+
     private EffectManager effectManager;
     private GridManagerV2 gridManager;
 
@@ -29,7 +28,7 @@ public class AiManagerV2 : MonoBehaviour
     {
         effectManager = EffectManager.instance;
         gridManager = GridManagerV2.instance;
-        
+
         InitializeColumnsWeight();
         AdjustColumnWeightAiTowersLowLife();
         AdjustColumnWeightPlayerTowersLowLife();
@@ -40,9 +39,9 @@ public class AiManagerV2 : MonoBehaviour
 
     private void InitializeColumnsWeight()
     {
-        columnsWeight = new List<int>(totalBigColumns);
+        columnsWeight = new List<int>(totalColumns);
 
-        for (int i = 0; i < totalBigColumns; i++)
+        for (int i = 0; i < totalColumns; i++)
         {
             columnsWeight.Add(0);
         }
@@ -146,7 +145,7 @@ public class AiManagerV2 : MonoBehaviour
 
     private void EnemyInColumn(int columnIndex)
     {
-        if (!ColumnIsRevealed(columnIndex))
+        if (ColumnIsRevealed(columnIndex))
         {
             return;
         }
@@ -170,7 +169,7 @@ public class AiManagerV2 : MonoBehaviour
 
     private IEnumerator TestCoroutine()
     {
-        yield return new WaitForSeconds(5f);
+        yield return new WaitForSeconds(10f);
         Initialize();
     }
 }

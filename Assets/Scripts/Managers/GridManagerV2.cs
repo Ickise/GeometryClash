@@ -98,7 +98,7 @@ public class GridManagerV2 : MonoBehaviour
                 }
             }
         }
-        
+
         if (cooldown > 0)
         {
             cooldown -= Time.deltaTime;
@@ -151,6 +151,7 @@ public class GridManagerV2 : MonoBehaviour
         Debug.Log($"Unité {newUnit.data.name} placée en {position}.");
         InkManager.instance.DecreaseInk(testUnit.cost);
         selected = null;
+        PlaceUnitInColumn(position, newUnit, DeterminedColumn(position));
     }
 
     private void GenerateGrid()
@@ -272,37 +273,29 @@ public class GridManagerV2 : MonoBehaviour
     {
         Vector2 unitPosition = unit.transform.position;
 
-        int column = -1;
-        if (unitPosition.x >= 0 && unitPosition.x <= 1)
+        DeterminedColumn(unitPosition);
+
+        if (!units.ContainsKey(DeterminedColumn(unitPosition)))
         {
-            column = 0;
-        }
-        else if (unitPosition.x >= 2 && unitPosition.x <= 3)
-        {
-            column = 1;
-        }
-        else if (unitPosition.x >= 4 && unitPosition.x <= 5)
-        {
-            column = 2;
-        }
-        else
-        {
-            Debug.LogWarning($"Position {unitPosition} en dehors des colonnes définies.");
-            return;
+            units[DeterminedColumn(unitPosition)] = new List<Unit>();
         }
 
-        if (!units.ContainsKey(column))
-        {
-            units[column] = new List<Unit>();
-        }
+        units[DeterminedColumn(unitPosition)].Add(unit);
 
-        units[column].Add(unit);
-
-        Debug.Log($"Unité ajoutée à la colonne {column}.");
+        Debug.Log($"unité ajoutée à la colonne {DeterminedColumn(unitPosition)}");
     }
 
-    public void RemoveUnitInColumn()
+    private int DeterminedColumn(Vector2 position)
     {
+        if (position.x >= 0 && position.x <= 1) return 0;
+        if (position.x >= 2 && position.x <= 3) return 1;
+        if (position.x >= 4 && position.x <= 5) return 2;
+        return -1;
+    }
+
+    public void RemoveUnitInColumn(Unit unit)
+    {
+        units[DeterminedColumn(unit.transform.position)].Remove(unit);
         // faire une méthode qui sera appelée par les autres scripts pour retirer une unité de son dictionnaire
     }
 }
