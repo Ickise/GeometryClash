@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1583869920791332921}
   - component: {fileID: 3423990531927822785}
-  - component: {fileID: 6084937806828812124}
   m_Layer: 0
   m_Name: Square
   m_TagString: Untagged
@@ -85,15 +84,3 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &6084937806828812124
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6421327242677721126}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 60894a922fdb9b845a14dc9d861f0174, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 

@@ -15,22 +15,30 @@ public class GridManagerV2 : MonoBehaviour
     private int rowCountBottom = 2;
 
     [SerializeField] private int rowCountTop = 2;
-    [SerializeField] private int gapBetweenRows = 3;
+    [SerializeField] private int gapBetweenRows = 4;
 
-    private Dictionary<Vector2, GameObject> cellPositions = new Dictionary<Vector2, GameObject>();
-    private Dictionary<int, List<GameObject>> columns = new Dictionary<int, List<GameObject>>();
-    private Dictionary<int, List<Unit>> units = new Dictionary<int, List<Unit>>();
+    private Dictionary<Vector2, GameObject>
+        cellPositions = new Dictionary<Vector2, GameObject>(); // dictionnaire des positions et références des cellules
+
+    private Dictionary<int, List<GameObject>>
+        columns = new Dictionary<int, List<GameObject>>(); // dictionnaire des colonnes et des cellules associées
+
+    private Dictionary<int, List<Unit>>
+        units = new Dictionary<int, List<Unit>>();
+
     private HashSet<Vector2> occupiedCells = new HashSet<Vector2>();
 
     private EventManager eventManager;
 
     public Vector2 currentTile;
+    [SerializeField] public Vector2 previousMousePos;
     [SerializeField] public GameObject highLight;
     [SerializeField] public Unit UnitPrefab;
     [SerializeField] public UnitScriptable testUnit;
     public CardUnit selected;
     private float cooldown;
-    private bool isDraggingItem;
+    public List<Tower> enemyTower;
+    public List<Tower> playerTower;
 
     private void Awake()
     {
@@ -49,34 +57,36 @@ public class GridManagerV2 : MonoBehaviour
         }
     }
 
+
     private void Start()
     {
         GenerateGrid();
         highLight = Instantiate(highLight);
+        highLight.SetActive(false);
         eventManager = EventManager.instance;
-        eventManager.OnUnitPlaced += OnUnitPlaced;
+        eventManager.OnUnitPlaced += PlaceUnitInColumn;
     }
 
     private void OnDestroy()
     {
-        eventManager.OnUnitPlaced -= OnUnitPlaced;
+        eventManager.OnUnitPlaced -= PlaceUnitInColumn; //désinscription à l'événement
     }
 
     private void Update()
     {
-        isDraggingItem = selected;
-
         if (selected)
         {
             Vector2 mousePosition = GetMousePosition();
 
             if (mousePosition != Vector2.zero)
             {
-                highLight.transform.position = mousePosition;
+                highLight.SetActive(true);
+                highLight.transform.position = cellPositions[mousePosition].transform.position;
 
                 if (Inputs.manager.touch.phase == TouchPhase.Ended)
                 {
                     PlaceUnit(mousePosition);
+                    highLight.SetActive(false);
                 }
             }
         }
@@ -92,7 +102,7 @@ public class GridManagerV2 : MonoBehaviour
         Vector2 mouseWorldPos = Camera.main.ScreenToWorldPoint(InputManager.manager.GetCurrentPos());
 
         Vector2? cellPosition = GetCellPosition(mouseWorldPos);
-        if (cellPosition.HasValue && !occupiedCells.Contains(cellPosition.Value)) 
+        if (cellPosition.HasValue && !occupiedCells.Contains(cellPosition.Value))
         {
             currentTile = cellPosition.Value;
             return currentTile;
@@ -109,14 +119,25 @@ public class GridManagerV2 : MonoBehaviour
             return;
         }
 
+        if (cellPositions.TryGetValue(tilePosition, out GameObject cell))
+        {
+            Cell cellComponent = cell.GetComponent<Cell>();
+            if (!cellComponent.isPlayerCell)
+            {
+                Debug.LogWarning($"impossible de placer une unité sur la cellule {tilePosition} ");
+                return;
+            }
+        }
+
         SpawnUnit(tilePosition);
-        occupiedCells.Add(tilePosition); 
+        occupiedCells.Add(tilePosition);
+        highLight.SetActive(false);
     }
 
     private void SpawnUnit(Vector2 position)
     {
         var newUnit = Instantiate(UnitPrefab, position, Quaternion.identity);
-        newUnit.data = testUnit; 
+        newUnit.data = testUnit;
         newUnit.isPlayer = true;
 
         Debug.Log($"Unité {newUnit.data.name} placée en {position}.");
@@ -124,6 +145,89 @@ public class GridManagerV2 : MonoBehaviour
         selected = null;
     }
 
+    private void GenerateGrid()
+    {
+        GenerateGridSection(startY: -1, rowCount: rowCountBottom,
+            isPlayerSection: true); // ici on crée la grille du joueur 
+        GenerateGridSection(startY: rowCountBottom + gapBetweenRows, rowCount: rowCountTop,
+            isPlayerSection: false); // ici celle de l'IA
+    }
+
+    // génère une section de la grille à partir de la position de départ Y
+    // le paramètre startY c'est la position de départ en Y
+    // le paramètre rowCount c'est le nombre de lignes à générer
+    private void GenerateGridSection(int startY, int rowCount, bool isPlayerSection)
+    {
+        for (int y = startY; y < startY + rowCount; y++)
+        {
+            // colonne 1 (x = 0 et x = 1)
+            for (int x = 0; x < 2; x++)
+            {
+                CreateCell(new Vector2(x, y), columnIndex: 0, isPlayerCell: isPlayerSection);
+            }
+
+            // colonne 2 (x = 2 et x = 3)
+            for (int x = 2; x < 4; x++)
+            {
+                CreateCell(new Vector2(x, y), columnIndex: 1, isPlayerCell: isPlayerSection);
+            }
+
+            // colonne 3 (x = 4 et x = 5)
+            for (int x = 4; x < 6; x++)
+            {
+                CreateCell(new Vector2(x, y), columnIndex: 2, isPlayerCell: isPlayerSection);
+            }
+        }
+    }
+
+    // permet de créer une cellule à une position donnée dans la grille
+    // le paramètre position c'est la position dans la grille (x, y)
+    // le paramètre columnIndex c'est l'index de la colonne à laquelle appartient la cellule
+    private void CreateCell(Vector2 position, int columnIndex, bool isPlayerCell)
+    {
+        // calculer la position du monde de la cellule (en utilisant la taille des cellules)
+        Vector2 worldPosition = new Vector2(position.x * cellSize.x, position.y * cellSize.y);
+
+        // j'instancie le prefab de la cellule 
+        GameObject newCell = Instantiate(cellPrefab, worldPosition, Quaternion.identity, transform);
+        newCell.name =
+            $"Cell ({position.x}, {position.y})"; // ça permet juste de nommer la cellule pour la reconnaître
+
+        Cell cellComponent = newCell.GetComponent<Cell>();
+        cellComponent.isPlayerCell = isPlayerCell;
+
+        cellPositions[position] = newCell;
+
+        if (!columns.ContainsKey(columnIndex))
+        {
+            columns[columnIndex] = new List<GameObject>();
+        }
+
+        columns[columnIndex].Add(newCell);
+    }
+
+    private void Spawning(UnitScriptable unit)
+    {
+        var current = Instantiate(UnitPrefab, highLight.transform.position, Quaternion.identity);
+        current.gameObject.name = unit.name;
+        current.data = unit;
+        current.isPlayer = true;
+        //   ApplyEffectOnUnit(current, GetMousePosition(), 1);
+        InkManager.instance.DecreaseInk(unit.cost);
+        cooldown = 0.5f;
+
+        selected = null;
+    }
+
+    public void ApplyEffectOnUnit(Unit unit, Vector3Int position, int columnIndex)
+    {
+        EventManager.instance.TriggerUnitPlaced(position, unit,
+            columnIndex); //ici grâce à ça je sais quelle unité doit recevoir l'effet
+    }
+
+
+    // retourne la World position d'une cellule dans la grille
+    // le paramètre worldPosition c'est la position de la cellule dans le monde (x, y)
     private Vector2? GetCellPosition(Vector2 worldPosition)
     {
         foreach (var cellPosition in cellPositions.Keys)
@@ -146,51 +250,37 @@ public class GridManagerV2 : MonoBehaviour
         return null;
     }
 
-    private void GenerateGrid()
+    // retourne toutes les cellules d'une colonne donnée
+    // le paramètre columnIndex c'est l'index de la colonne
+    public List<GameObject> GetColumnCells(int columnIndex)
     {
-        GenerateGridSection(startY: 0, rowCount: rowCountBottom);
-        GenerateGridSection(startY: rowCountBottom + gapBetweenRows, rowCount: rowCountTop);
-    }
-
-    private void GenerateGridSection(int startY, int rowCount)
-    {
-        for (int y = startY; y < startY + rowCount; y++)
+        if (columns.ContainsKey(columnIndex))
         {
-            for (int x = 0; x < 2; x++)
-            {
-                CreateCell(new Vector2(x, y), columnIndex: 0);
-            }
-
-            for (int x = 2; x < 4; x++)
-            {
-                CreateCell(new Vector2(x, y), columnIndex: 1);
-            }
-
-            for (int x = 4; x < 6; x++)
-            {
-                CreateCell(new Vector2(x, y), columnIndex: 2);
-            }
+            return columns[columnIndex];
         }
+
+        return new List<GameObject>();
     }
 
-    private void CreateCell(Vector2 position, int columnIndex)
+    public bool DoesColumnContainEnemies(int columnIndex)
     {
-        Vector2 worldPosition = new Vector2(position.x * cellSize.x, position.y * cellSize.y);
-
-        GameObject newCell = Instantiate(cellPrefab, worldPosition, Quaternion.identity, transform);
-        newCell.name = $"Cell ({position.x}, {position.y})";
-
-        cellPositions[position] = newCell;
-
         if (!columns.ContainsKey(columnIndex))
         {
-            columns[columnIndex] = new List<GameObject>();
+            Debug.LogWarning($"Colonne {columnIndex} introuvable");
+            return false;
         }
 
-        columns[columnIndex].Add(newCell);
+        if (units[columnIndex].Count > 0)
+        {
+            Debug.Log($"Colonne {columnIndex} contient {units[columnIndex].Count} unité(s)");
+            return true;
+        }
+
+        Debug.Log($"Colonne {columnIndex} ne contient aucune unité");
+        return false;
     }
 
-    private void OnUnitPlaced(Vector3Int position, Unit unit, int columnIndex)
+    private void PlaceUnitInColumn(Vector3Int position, Unit unit, int columnIndex)
     {
         Vector2 unitPosition = unit.transform.position;
 

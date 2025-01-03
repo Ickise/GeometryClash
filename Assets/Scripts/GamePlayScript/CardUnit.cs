@@ -12,13 +12,13 @@ public class CardUnit : MonoBehaviour
    public UnitScriptable data;
    private Image backgroundImg;
    [SerializeField] private Image unitImg;
-   private GridManager gridManager;
-   //private GridManagerV2 gridManager;
+   //private GridManager gridManager;
+   private GridManagerV2 gridManager;
 
    private void Start()
    {
-      //gridManager = GridManagerV2.instance;
-      gridManager = GridManager.gridManager;
+      gridManager = GridManagerV2.instance;
+     // gridManager = GridManager.gridManager;
       backgroundImg = GetComponent<Image>();
       unitName = GetComponentInChildren<TMP_Text>();
       Unselection();
@@ -38,7 +38,7 @@ public class CardUnit : MonoBehaviour
       if (!gridManager) return;
       backgroundImg.color = Color.white;
       if (gridManager.selected == this) return;
-      if(gridManager.selected ) GridManager.gridManager.selected.Unselection();
+      if(gridManager.selected ) GridManagerV2.instance.selected.Unselection(); //à modifier
       gridManager.selected = this;
    }
    

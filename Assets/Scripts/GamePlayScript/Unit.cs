@@ -34,7 +34,7 @@ public class Unit : MonoBehaviour, IDamageable
     public  void ResetTarget()
     {
         canGo = true;
-        currentTarget = isPlayer ? GridManager.gridManager.enemyTower[0].transform : GridManager.gridManager.playerTower[0].transform;
+        currentTarget = isPlayer ? GridManagerV2.instance.enemyTower[0].transform : GridManagerV2.instance.playerTower[0].transform; // à modifier
         squadSpeed = squad.Sum(unit => unit.data.moveSpeed) / squad.Count;
     }
 
