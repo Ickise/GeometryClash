@@ -1,10 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using Unity.Mathematics;
 using UnityEngine;
-using UnityEngine.PlayerLoop;
-using UnityEngine.Serialization;
 using UnityEngine.Tilemaps;
 using TouchPhase = UnityEngine.InputSystem.TouchPhase;
 
@@ -28,7 +25,6 @@ public class GridManager : MonoBehaviour
     public List<Tower> enemyTower;
     public List<Tower> playerTower;
     
-
 
     private void Awake()
     {
@@ -109,7 +105,7 @@ public class GridManager : MonoBehaviour
         current.gameObject.name = unit.name;
         current.data = unit;
         current.isPlayer = true;
-        ApplyEffectOnUnit(current, GetMousePosition());
+        ApplyEffectOnUnit(current, GetMousePosition(), 1);
         InkManager.instance.DecreaseInk(unit.cost);
         cooldown = 0.5f;
         var currentPos = highLight.transform.position.x;
@@ -128,10 +124,9 @@ public class GridManager : MonoBehaviour
         selected = null;
     }
     
-    public void ApplyEffectOnUnit(Unit unit, Vector3Int position)
+    public void ApplyEffectOnUnit(Unit unit, Vector3Int position, int columnIndex)
     {
         //int bigColumnIndex = bigColumnMap[position.x, position.y];
-        EventManager.instance.TriggerUnitPlaced(position,
-            unit); //ici grâce à ça je sais quelle unité doit recevoir l'effet
+        EventManager.instance.TriggerUnitPlaced(position, unit, columnIndex); //ici grâce à ça je sais quelle unité doit recevoir l'effet
     }
 }

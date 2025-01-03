@@ -1,73 +1,176 @@
-using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
-using TMPro;
 using UnityEngine;
-using UnityEngine.Tilemaps;
-using UnityEngine.UI;
-using Random = UnityEngine.Random;
 
-public class AIManager : MonoBehaviour
+public class AiManagerV2 : MonoBehaviour
 {
-    [SerializeField, Header("References")] 
-    private AIProfileData data;
-    private List<UnitScriptable> aiDeck;
-    [SerializeField] private Unit unitPrefab;
-    [SerializeField] private Grid grid;
-    [SerializeField] private Tilemap enemyTileMap;
+    [SerializeField] private int maxY = 6;
+    [SerializeField] private int smallColumnNumber = 2;
+    [SerializeField] private int totalBigColumns = 3;
+    [SerializeField] private int additionalValue = 10;
 
-    [SerializeField, Header("Settings")] 
-    private float decisionInterval = 2f; 
-    private float chanceOfSpawning = 0.75f; 
-    private float decisionTimer;
-    private GridManager gridManager;
-    private InkManager inkManager;
+    [SerializeField] private List<Tower> currentAiTowers;
+    [SerializeField] private List<Tower> currentPlayerTowers;
 
-    private Vector3Int currentTile;
+    private List<float> currentAiTowersLife;
+    private List<float> currentPlayerTowersLife;
+
+    [SerializeField] private List<int> columnsWeight;
     
+    private EffectManager effectManager;
+    private GridManagerV2 gridManager;
 
     private void Start()
     {
-        gridManager = GridManager.gridManager;
-        inkManager = InkManager.instance;
+        StartCoroutine(TestCoroutine());
     }
 
-    private void Update()
+    private void Initialize()
     {
-        if (decisionTimer < decisionInterval) decisionTimer += Time.deltaTime;
-        else TryToPlaceUnit();
+        effectManager = EffectManager.instance;
+        gridManager = GridManagerV2.instance;
+        
+        InitializeColumnsWeight();
+        AdjustColumnWeightAiTowersLowLife();
+        AdjustColumnWeightPlayerTowersLowLife();
+        EnemyInColumn(0);
+        EnemyInColumn(1);
+        EnemyInColumn(2);
     }
 
-    // ReSharper disable Unity.PerformanceAnalysis
-    private void TryToPlaceUnit()
+    private void InitializeColumnsWeight()
     {
-        decisionTimer = 0;
-        foreach (var unit in aiDeck.Where(unit => inkManager.enemyInk >= unit.cost).Where(unit => Random.value < chanceOfSpawning))
+        columnsWeight = new List<int>(totalBigColumns);
+
+        for (int i = 0; i < totalBigColumns; i++)
         {
-            PlaceUnit(unit);
-            break;
+            columnsWeight.Add(0);
         }
     }
-    private void PlaceUnit(UnitScriptable unit)
-    {
-        if (inkManager.enemyInk < unit.cost) return;
-        var spawnCell =  new Vector3(GetRandomSpawnPosition().x - 0.5f, GetRandomSpawnPosition().y, GetRandomSpawnPosition().z);
 
-        if (enemyTileMap.HasTile(GetRandomSpawnPosition())) return;
-        var newUnit = Instantiate(unitPrefab, spawnCell, Quaternion.identity);
-        newUnit.data = unit;
-        newUnit.isPlayer = false;
-        newUnit.canGo = true;
-        gridManager.ApplyEffectOnUnit(newUnit, GetRandomSpawnPosition());
-        inkManager.DecreaseEnemyInk(unit.cost);
+    private void UpdateTowersLife()
+    {
+        currentAiTowersLife = new List<float>();
+        currentPlayerTowersLife = new List<float>();
+
+        for (int i = 0; i < 3; i++)
+        {
+            currentAiTowersLife.Add(currentAiTowers[i].currentLife);
+            currentPlayerTowersLife.Add(currentPlayerTowers[i].currentLife);
+        }
     }
 
-    private Vector3Int GetRandomSpawnPosition()
+    private int GetIndexAiTowerLowLife()
     {
-        var x = Random.Range(0, 5);
-        var y = Random.Range(6, 8);
-        currentTile = grid.WorldToCell( new Vector3Int(x, y, 0));
-        return currentTile; 
+        UpdateTowersLife();
+        if (currentAiTowersLife == null || currentAiTowersLife.Count == 0)
+        {
+            Debug.LogError("La liste des vies des tours de l'IA est vide ou nulle");
+            return -1;
+        }
+
+        int minIndex = 0;
+        float minLife = currentAiTowersLife[0];
+
+        for (int i = 1; i < currentAiTowersLife.Count; i++)
+        {
+            if (currentAiTowersLife[i] < minLife)
+            {
+                minLife = currentAiTowersLife[i];
+                minIndex = i;
+            }
+        }
+
+        return minIndex;
+    }
+
+    private int GetIndexPlayerTowerLowLife()
+    {
+        UpdateTowersLife();
+        if (currentPlayerTowersLife == null || currentPlayerTowersLife.Count == 0)
+        {
+            Debug.LogError("La liste des vies des tours du Joueur est vide ou nulle");
+            return -1;
+        }
+
+        int minIndex = 0;
+        float minLife = currentPlayerTowersLife[0];
+
+        for (int i = 1; i < currentPlayerTowersLife.Count; i++)
+        {
+            if (currentPlayerTowersLife[i] < minLife)
+            {
+                minLife = currentPlayerTowersLife[i];
+                minIndex = i;
+            }
+        }
+
+        return minIndex;
+    }
+
+    private void AdjustColumnWeightAiTowersLowLife()
+    {
+        int towerIndex = GetIndexAiTowerLowLife();
+        if (towerIndex < 0)
+        {
+            Debug.LogWarning("Impossible de trouver une tour avec le moins de PV pour l'IA");
+            return;
+        }
+
+        AddColumnsWeightValue(additionalValue, towerIndex);
+    }
+
+    private void AdjustColumnWeightPlayerTowersLowLife()
+    {
+        int towerIndex = GetIndexPlayerTowerLowLife();
+        if (towerIndex < 0)
+        {
+            Debug.LogWarning("Impossible de trouver une tour avec le moins de PV pour le Joueur");
+            return;
+        }
+
+        AddColumnsWeightValue(additionalValue, towerIndex);
+    }
+
+    private bool ColumnIsRevealed(int columnIndex)
+    {
+        bool isRevealed = effectManager.IsColumnRevealed(columnIndex);
+
+        if (!isRevealed)
+        {
+            return false;
+        }
+
+        return true;
+    }
+
+    private void EnemyInColumn(int columnIndex)
+    {
+        if (!ColumnIsRevealed(columnIndex))
+        {
+            return;
+        }
+
+        bool containsEnemies = gridManager.DoesColumnContainEnemies(columnIndex);
+
+        if (!containsEnemies)
+        {
+            Debug.Log($"La colonne {columnIndex} ne contient pas d'ennemis");
+            return;
+        }
+
+        AddColumnsWeightValue(additionalValue, columnIndex);
+    }
+
+
+    private void AddColumnsWeightValue(int value, int index)
+    {
+        columnsWeight[index] += value;
+    }
+
+    private IEnumerator TestCoroutine()
+    {
+        yield return new WaitForSeconds(5f);
+        Initialize();
     }
 }

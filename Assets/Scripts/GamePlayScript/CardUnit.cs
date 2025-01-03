@@ -5,7 +5,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.PlayerLoop;
 using UnityEngine.UI;
-using TouchPhase = UnityEngine.InputSystem.TouchPhase;
 
 public class CardUnit : MonoBehaviour
 {
@@ -14,10 +13,11 @@ public class CardUnit : MonoBehaviour
    private Image backgroundImg;
    [SerializeField] private Image unitImg;
    private GridManager gridManager;
-   private float pressTime; 
+   //private GridManagerV2 gridManager;
 
    private void Start()
    {
+      //gridManager = GridManagerV2.instance;
       gridManager = GridManager.gridManager;
       backgroundImg = GetComponent<Image>();
       unitName = GetComponentInChildren<TMP_Text>();
@@ -40,14 +40,12 @@ public class CardUnit : MonoBehaviour
       if (gridManager.selected == this) return;
       if(gridManager.selected ) GridManager.gridManager.selected.Unselection();
       gridManager.selected = this;
-      gridManager.isDragingItem = true;
    }
    
 
    public void Unselection()
    {
       if(!data) return;
-      gridManager.isDragingItem = false;
       backgroundImg.color = data.rarity switch
       {
          rarity.normal => new  Color32(150, 150, 150,255),
@@ -57,4 +55,7 @@ public class CardUnit : MonoBehaviour
          _ => backgroundImg.color
       };
    }
+   
+   
+   
 }
