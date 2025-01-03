@@ -40,10 +40,10 @@ public class Unit : MonoBehaviour, IDamageable
 
     private void Update()
     {
-        var step = squadSpeed * Time.deltaTime;
-        if (currentTarget && canGo)
-            transform.position = Vector3.MoveTowards(transform.position,
-                new Vector2(transform.position.x, currentTarget.position.y), step);
+      /*  var step = squadSpeed * Time.deltaTime;
+      if (currentTarget && canGo)
+            transform.position = Vector2.MoveTowards(transform.position,
+                new Vector2(transform.position.x, currentTarget.position.y), step);*/ //cette ligne crée une erreur
         if (timer > 0)
             timer -= Time.deltaTime;
         else canAttack = true; 

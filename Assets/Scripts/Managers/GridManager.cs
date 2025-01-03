@@ -127,6 +127,6 @@ public class GridManager : MonoBehaviour
     public void ApplyEffectOnUnit(Unit unit, Vector3Int position, int columnIndex)
     {
         //int bigColumnIndex = bigColumnMap[position.x, position.y];
-        EventManager.instance.TriggerUnitPlaced(position, unit, columnIndex); //ici grâce à ça je sais quelle unité doit recevoir l'effet
+    //    EventManager.instance.TriggerUnitPlaced(position, unit, columnIndex); //ici grâce à ça je sais quelle unité doit recevoir l'effet
     }
 }

@@ -22,9 +22,9 @@ public class EventManager : MonoBehaviour
         }
     }
 
-    public event Action<Vector3Int, Unit, int> OnUnitPlaced; //évenement déclenché par l'événement d'après ce qui permet de savoir l'unité placé à quel endroit et quelle unité
+    public event Action<Vector2, Unit, int> OnUnitPlaced; //évenement déclenché par l'événement d'après ce qui permet de savoir l'unité placé à quel endroit et quelle unité
 
-    public void TriggerUnitPlaced(Vector3Int position, Unit unit, int columnIndex)
+    public void TriggerUnitPlaced(Vector2 position, Unit unit, int columnIndex)
     {
         OnUnitPlaced?.Invoke(position, unit, columnIndex);
     }

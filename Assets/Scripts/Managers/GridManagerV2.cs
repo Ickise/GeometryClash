@@ -205,21 +205,8 @@ public class GridManagerV2 : MonoBehaviour
 
         columns[columnIndex].Add(newCell);
     }
-
-    private void Spawning(UnitScriptable unit)
-    {
-        var current = Instantiate(UnitPrefab, highLight.transform.position, Quaternion.identity);
-        current.gameObject.name = unit.name;
-        current.data = unit;
-        current.isPlayer = true;
-        //   ApplyEffectOnUnit(current, GetMousePosition(), 1);
-        InkManager.instance.DecreaseInk(unit.cost);
-        cooldown = 0.5f;
-
-        selected = null;
-    }
-
-    public void ApplyEffectOnUnit(Unit unit, Vector3Int position, int columnIndex)
+    
+    public void ApplyEffectOnUnit(Unit unit, Vector2 position, int columnIndex)
     {
         EventManager.instance.TriggerUnitPlaced(position, unit,
             columnIndex); //ici grâce à ça je sais quelle unité doit recevoir l'effet
@@ -280,7 +267,7 @@ public class GridManagerV2 : MonoBehaviour
         return false;
     }
 
-    private void PlaceUnitInColumn(Vector3Int position, Unit unit, int columnIndex)
+    private void PlaceUnitInColumn(Vector2 position, Unit unit, int columnIndex)
     {
         Vector2 unitPosition = unit.transform.position;
 
