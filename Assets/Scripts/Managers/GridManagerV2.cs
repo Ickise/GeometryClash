@@ -6,16 +6,23 @@ public class GridManagerV2 : MonoBehaviour
 {
     public static GridManagerV2 instance;
 
-    [SerializeField, Header("Grid Settings")]
-    private GameObject cellPrefab;
+    [HideInInspector] public Vector2 currentTile;
+    [HideInInspector] public CardUnit selected;
 
-    [SerializeField] private Vector2 cellSize = new Vector2(1, 1);
-
-    [Header("Grid Dimensions")] [SerializeField]
-    private int rowCountBottom = 2;
+    [SerializeField, Header("Settings")] private Vector2 cellSize = new Vector2(1, 1);
+    [SerializeField] private int rowCountBottom = 2;
 
     [SerializeField] private int rowCountTop = 2;
     [SerializeField] private int gapBetweenRows = 4;
+
+    [Header("References")] public Unit UnitPrefab;
+    public UnitScriptable testUnit;
+
+    public List<Tower> enemyTower;
+    public List<Tower> playerTower;
+
+    [SerializeField] private GameObject cellPrefab;
+    [SerializeField] private GameObject highLight;
 
     private Dictionary<Vector2, GameObject>
         cellPositions = new Dictionary<Vector2, GameObject>(); // dictionnaire des positions et références des cellules
@@ -30,15 +37,7 @@ public class GridManagerV2 : MonoBehaviour
 
     private EventManager eventManager;
 
-    public Vector2 currentTile;
-    [SerializeField] public Vector2 previousMousePos;
-    [SerializeField] public GameObject highLight;
-    [SerializeField] public Unit UnitPrefab;
-    [SerializeField] public UnitScriptable testUnit;
-    public CardUnit selected;
     private float cooldown;
-    public List<Tower> enemyTower;
-    public List<Tower> playerTower;
 
     private void Awake()
     {
@@ -57,8 +56,12 @@ public class GridManagerV2 : MonoBehaviour
         }
     }
 
-
     private void Start()
+    {
+        Initialize();
+    }
+
+    private void Initialize()
     {
         GenerateGrid();
         highLight = Instantiate(highLight);
@@ -73,6 +76,11 @@ public class GridManagerV2 : MonoBehaviour
     }
 
     private void Update()
+    {
+        PlaceUnitUpdate();
+    }
+
+    private void PlaceUnitUpdate()
     {
         if (selected)
         {
@@ -90,7 +98,7 @@ public class GridManagerV2 : MonoBehaviour
                 }
             }
         }
-
+        
         if (cooldown > 0)
         {
             cooldown -= Time.deltaTime;
@@ -115,7 +123,7 @@ public class GridManagerV2 : MonoBehaviour
     {
         if (occupiedCells.Contains(tilePosition))
         {
-            Debug.LogWarning($"Cellule {tilePosition} déjà occupée.");
+            Debug.LogWarning($"la cellule {tilePosition} est déjà occupée");
             return;
         }
 
@@ -185,7 +193,7 @@ public class GridManagerV2 : MonoBehaviour
     // le paramètre columnIndex c'est l'index de la colonne à laquelle appartient la cellule
     private void CreateCell(Vector2 position, int columnIndex, bool isPlayerCell)
     {
-        // calculer la position du monde de la cellule (en utilisant la taille des cellules)
+        // calculer la position monde de la cellule (en utilisant la taille des cellules)
         Vector2 worldPosition = new Vector2(position.x * cellSize.x, position.y * cellSize.y);
 
         // j'instancie le prefab de la cellule 
@@ -205,13 +213,6 @@ public class GridManagerV2 : MonoBehaviour
 
         columns[columnIndex].Add(newCell);
     }
-    
-    public void ApplyEffectOnUnit(Unit unit, Vector2 position, int columnIndex)
-    {
-        EventManager.instance.TriggerUnitPlaced(position, unit,
-            columnIndex); //ici grâce à ça je sais quelle unité doit recevoir l'effet
-    }
-
 
     // retourne la World position d'une cellule dans la grille
     // le paramètre worldPosition c'est la position de la cellule dans le monde (x, y)
