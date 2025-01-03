@@ -300,4 +300,9 @@ public class GridManagerV2 : MonoBehaviour
 
         Debug.Log($"Unité ajoutée à la colonne {column}.");
     }
+
+    public void RemoveUnitInColumn()
+    {
+        // faire une méthode qui sera appelée par les autres scripts pour retirer une unité de son dictionnaire
+    }
 }
