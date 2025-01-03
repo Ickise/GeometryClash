@@ -62,7 +62,10 @@ public class DeckManager : MonoBehaviour
     {
         if(!PlayerInfo.instance) return;
         PlayerInfo.instance.deck = units;
-        for (var i = 0; i < units.Count; i++) PlayerPrefs.SetString($"Card{i}", PlayerInfo.instance.deck[i].name);
+        for (var i = 0; i < units.Count; i++)
+        {
+            PlayerPrefs.SetString($"Card{i}", PlayerInfo.instance.deck[i].name);
+        }
     }
 
     public void ShowCardInfo(CardShow card)

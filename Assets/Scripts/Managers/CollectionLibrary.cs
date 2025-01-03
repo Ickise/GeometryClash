@@ -20,10 +20,13 @@ public class CollectionLibrary : MonoBehaviour
         CreateCards();
         if(!PlayerInfo.instance) return;
         PlayerInfo.instance.deck.Clear();
-        for (int i = 0; i < 4; i++)
+        for (var i = 0; i < 6; i++)
         {
             if(PlayerPrefs.HasKey($"Card{i}"))
+            {
+                print(allUnits.Find(x => x.name == PlayerPrefs.GetString($"Card{i}")).name);
                 PlayerInfo.instance.deck.Add(allUnits.Find(x => x.name == PlayerPrefs.GetString($"Card{i}")));
+            }
         }
     }
     
