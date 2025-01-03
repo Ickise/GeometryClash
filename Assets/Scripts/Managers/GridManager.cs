@@ -88,6 +88,7 @@ public class GridManager : MonoBehaviour
         {
             unit.squad = new List<Unit>(squad);
             unit.ResetTarget();
+            unit.col = squad == left ? Column.left : squad == middle ? Column.middle : Column.right;
         }
         squad.Clear();
     }

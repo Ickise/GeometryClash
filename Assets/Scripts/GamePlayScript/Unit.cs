@@ -18,6 +18,7 @@ public class Unit : MonoBehaviour, IDamageable
     private bool attackingTower;
     private float regenerationTimer;
     private float squadSpeed;
+    public Column col;
     public List<Unit> squad;
 
 
@@ -40,15 +41,15 @@ public class Unit : MonoBehaviour, IDamageable
 
     private void Update()
     {
-      /*  var step = squadSpeed * Time.deltaTime;
+      var step = squadSpeed * Time.deltaTime;
       if (currentTarget && canGo)
             transform.position = Vector2.MoveTowards(transform.position,
-                new Vector2(transform.position.x, currentTarget.position.y), step);*/ //cette ligne crée une erreur
-        if (timer > 0)
+                new Vector2(transform.position.x, currentTarget.position.y), step);
+      if (timer > 0)
             timer -= Time.deltaTime;
-        else canAttack = true; 
-        if (regenerationTimer > 0)
-            regenerationTimer -= Time.deltaTime;
+      else canAttack = true; 
+      if (regenerationTimer > 0)
+          regenerationTimer -= Time.deltaTime;
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -125,4 +126,11 @@ public class Unit : MonoBehaviour, IDamageable
         canAttack = false;
         timer = coolDown;
     }
+}
+
+public enum Column
+{
+    left,
+    middle,
+    right,
 }
