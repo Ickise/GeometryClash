@@ -33,8 +33,6 @@ public class Tower : MonoBehaviour, IDamageable
 
    private void Update()
    {
-      if (timer <= 0) return;
-      timer -= Time.deltaTime;
    }
 
    /*
