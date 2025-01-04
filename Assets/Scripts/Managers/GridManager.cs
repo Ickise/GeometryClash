@@ -9,9 +9,6 @@ public class GridManager : MonoBehaviour
     public static GridManager gridManager;
     private Grid grid;
     private List<Tile> tiles;
-    public List<Unit> left = new();
-    public List<Unit> middle = new();
-    public List<Unit> right = new();
     [SerializeField] private Tilemap playerTileMap;
     public Vector3Int currentTile;
     [SerializeField] public Vector2 previousMousePos;
@@ -23,6 +20,14 @@ public class GridManager : MonoBehaviour
     public bool isDragingItem;
     public List<Tower> enemyTower;
     public List<Tower> playerTower;
+    
+    public List<Unit> left = new();
+    public List<Unit> middle = new();
+    public List<Unit> right = new();
+    
+    public List<Unit> IAleft = new();
+    public List<Unit> IAmiddle = new();
+    public List<Unit> IAright = new();
     
     
     
@@ -123,7 +128,25 @@ public class GridManager : MonoBehaviour
         {
             unit.squad = new List<Unit>(squad);
             unit.ResetTarget();
-            unit.col = squad == left ? Column.left : squad == middle ? Column.middle : Column.right;
+            if(unit.isPlayer)unit.col = squad == left ? Column.left : squad == middle ? Column.middle : Column.right;
+            else unit.col = squad == IAleft ? Column.left : squad == IAmiddle ? Column.middle : Column.right;
+            switch (unit.col)
+            {
+                case Column.left:
+                    if (unit.isPlayer) playerUnitLeft++;
+                    else iaUnitLeft++;
+                    break;
+                case Column.middle:
+                    if (unit.isPlayer) playerUnitMiddle++;
+                    else iaUnitMiddle++;
+                    break;
+                case Column.right:
+                    if (unit.isPlayer) playerUnitRight++;
+                    else iaUnitRight++;
+                    break;
+                default:
+                        throw new ArgumentOutOfRangeException();
+            }
         }
         squad.Clear();
     }
@@ -135,12 +158,12 @@ public class GridManager : MonoBehaviour
         Spawning(selected.data);
     }
 
-    private void Spawning(UnitScriptable unit)
+    private void Spawning(UnitScriptable unit, bool isPlayer = true)
     {
         var current = Instantiate(UnitPrefab, highLight.transform.position, Quaternion.identity);
         current.gameObject.name = unit.name;
         current.data = unit;
-        current.isPlayer = true;
+        current.isPlayer = isPlayer;
         ApplyEffectOnUnit(current, GetMousePosition(), 1);
         InkManager.instance.DecreaseInk(unit.cost);
         cooldown = 0.5f;
