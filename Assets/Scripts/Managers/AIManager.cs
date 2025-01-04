@@ -36,7 +36,8 @@ public class AiManagerV2 : MonoBehaviour
         gridManager = GridManagerV2.instance;
 
         InitializeColumnsWeight();
-
+        InitializeTowersTransforms();
+        
         AdjustWeightLowLifeTower(true);
         AdjustWeightLowLifeTower(false);
 
