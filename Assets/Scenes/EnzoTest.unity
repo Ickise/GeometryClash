@@ -177,7 +177,7 @@ MonoBehaviour:
   - {fileID: 1595680357}
   - {fileID: 1419338070}
   - {fileID: 1478344256}
-  columnsWeight: 
+  columnsWeight: []
 --- !u!1 &53696799
 GameObject:
   m_ObjectHideFlags: 0
@@ -2804,7 +2804,7 @@ GameObject:
   - component: {fileID: 794204285}
   - component: {fileID: 794204284}
   m_Layer: 0
-  m_Name: EffectManger
+  m_Name: EffectManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
