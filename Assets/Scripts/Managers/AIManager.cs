@@ -21,10 +21,11 @@ public class AiManagerV2 : MonoBehaviour
     private List<IEffect> columnEffects;
 
     private EffectManager effectManager;
-    private GridManagerV2 gridManager;
+    private GridManager gridManager;
 
     private float proximityThreat;
 
+    //isEnemy true = IA
     private void Start()
     {
         StartCoroutine(TestCoroutine());
@@ -33,7 +34,7 @@ public class AiManagerV2 : MonoBehaviour
     private void Initialize()
     {
         effectManager = EffectManager.instance;
-        gridManager = GridManagerV2.instance;
+        gridManager = GridManager.gridManager;
 
         InitializeColumnsWeight();
         InitializeTowersTransforms();
@@ -43,7 +44,22 @@ public class AiManagerV2 : MonoBehaviour
 
         for (int columnIndex = 0; columnIndex < totalColumns; columnIndex++)
         {
-            EnemyInColumn(columnIndex);
+            Column column = Column.left;
+            
+            switch (columnIndex)
+            {
+                case 0 :
+                    column = Column.left;
+                    break;
+                case 1 :
+                    column = Column.middle;
+                    break;
+                case 2 :
+                    column = Column.right;
+                    break;
+            }
+            
+            EnemyInColumn(columnIndex, column);
         }
 
         AdjustWeightConditionalEffectComplete();
@@ -133,14 +149,14 @@ public class AiManagerV2 : MonoBehaviour
         return true;
     }
 
-    private void EnemyInColumn(int columnIndex)
+    private void EnemyInColumn(int columnIndex, Column column)
     {
         if (ColumnIsRevealed(columnIndex))
         {
             return;
         }
 
-        bool containsEnemies = gridManager.DoesColumnContainEnemies(columnIndex);
+        bool containsEnemies = gridManager.UnitsInCol(column) > 0;
 
         if (!containsEnemies)
         {

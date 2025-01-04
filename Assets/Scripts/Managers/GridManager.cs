@@ -21,29 +21,28 @@ public class GridManager : MonoBehaviour
     public bool isDragingItem;
     public List<Tower> enemyTower;
     public List<Tower> playerTower;
-    
+
     public List<Unit> left = new();
     public List<Unit> middle = new();
     public List<Unit> right = new();
-    
+
     public List<Unit> IAleft = new();
     public List<Unit> IAmiddle = new();
     public List<Unit> IAright = new();
-    
-    
-    
-    private List<Unit> playerUnitLeft;
-    private List<Unit> playerUnitMiddle;
-    private List<Unit> playerUnitRight;
-    
-    private List<Unit> iaUnitLeft;
-    private List<Unit> iaUnitMiddle;
-    private List<Unit> iaUnitRight;
+
+
+    private List<Unit> playerUnitLeft = new();
+    private List<Unit> playerUnitMiddle = new();
+    private List<Unit> playerUnitRight = new();
+
+    private List<Unit> iaUnitLeft = new();
+    private List<Unit> iaUnitMiddle = new();
+    private List<Unit> iaUnitRight = new();
 
     private IEffect leftEffect;
     private IEffect middleEffect;
     private IEffect rightEffect;
-    
+
 
     private void Awake()
     {
@@ -64,18 +63,25 @@ public class GridManager : MonoBehaviour
         return column switch
         {
             Column.left => isEnemy ? iaUnitLeft.Count : playerUnitLeft.Count,
-            Column.middle =>isEnemy ? iaUnitMiddle.Count:  playerUnitMiddle.Count,
+            Column.middle => isEnemy ? iaUnitMiddle.Count : playerUnitMiddle.Count,
             Column.right => isEnemy ? iaUnitRight.Count : playerUnitRight.Count,
             _ => throw new ArgumentOutOfRangeException(nameof(column), column, null)
         };
     }
+
     public bool EffectInCol(Column column, bool isEnemy = false)
     {
         return column switch
         {
-            Column.left => leftEffect is not null && (leftEffect.IsUnlocked() && (isEnemy && leftEffect.UnlockedForPlayer(false) || !isEnemy && leftEffect.UnlockedForPlayer())),
-            Column.middle => leftEffect is not null && (middleEffect.IsUnlocked() && (isEnemy && middleEffect.UnlockedForPlayer(false) || !isEnemy && middleEffect.UnlockedForPlayer())),
-            Column.right => rightEffect is not null && (rightEffect.IsUnlocked() && (isEnemy && rightEffect.UnlockedForPlayer(false) || !isEnemy && rightEffect.UnlockedForPlayer())),
+            Column.left => leftEffect is not null && (leftEffect.IsUnlocked() &&
+                                                      (isEnemy && leftEffect.UnlockedForPlayer(false) ||
+                                                       !isEnemy && leftEffect.UnlockedForPlayer())),
+            Column.middle => leftEffect is not null && (middleEffect.IsUnlocked() &&
+                                                        (isEnemy && middleEffect.UnlockedForPlayer(false) ||
+                                                         !isEnemy && middleEffect.UnlockedForPlayer())),
+            Column.right => rightEffect is not null && (rightEffect.IsUnlocked() &&
+                                                        (isEnemy && rightEffect.UnlockedForPlayer(false) ||
+                                                         !isEnemy && rightEffect.UnlockedForPlayer())),
             _ => throw new ArgumentOutOfRangeException(nameof(column), column, null)
         };
     }
@@ -89,7 +95,10 @@ public class GridManager : MonoBehaviour
             Column.right => playerUnitRight,
             _ => playerUnitLeft
         };
-        return (from unit in col where unit.squad.Count > 1 select Vector3.Distance(new Vector3(0, unit.transform.position.y, 0), new Vector3(0, enemyTower[0].transform.position.y, 0))).Prepend(10f).Min();
+        return (from unit in col
+            where unit.squad.Count > 1
+            select Vector3.Distance(new Vector3(0, unit.transform.position.y, 0),
+                new Vector3(0, enemyTower[0].transform.position.y, 0))).Prepend(10f).Min();
     }
 
     public void DestroyUnit(Unit unit)
@@ -124,19 +133,19 @@ public class GridManager : MonoBehaviour
     {
         var current = Inputs.manager.touch.startScreenPosition.x;
         if (isDragingItem) return;
-        if(current < Screen.width / 3f)
+        if (current < Screen.width / 3f)
         {
-            if(left.Count < 1) return;
+            if (left.Count < 1) return;
             SendSquad(left);
         }
-        else if(current < Screen.width *0.75f )
+        else if (current < Screen.width * 0.75f)
         {
-            if(middle.Count < 1) return;
+            if (middle.Count < 1) return;
             SendSquad(middle);
         }
-        else if(current > Screen.width *0.75f)
+        else if (current > Screen.width * 0.75f)
         {
-            if(right.Count < 1) return;
+            if (right.Count < 1) return;
             SendSquad(right);
         }
     }
@@ -154,9 +163,10 @@ public class GridManager : MonoBehaviour
             if (Inputs.manager.touch.phase == TouchPhase.Ended) SpawnSelected();
         }
         else if (Inputs.manager.touch.phase == TouchPhase.Ended) selected = null;
+
         if (cooldown > 0)
             cooldown -= Time.deltaTime;
-        if(Inputs.manager.touch.phase == TouchPhase.Moved) SelectSquad();
+        if (Inputs.manager.touch.phase == TouchPhase.Moved) SelectSquad();
     }
 
     private void CheckEffects()
@@ -166,11 +176,13 @@ public class GridManager : MonoBehaviour
             if (leftEffect.UnlockedForPlayer()) leftEffect.ApplyEffect(playerUnitLeft);
             if (leftEffect.UnlockedForPlayer(false)) leftEffect.ApplyEffect(iaUnitLeft);
         }
+
         if (middleEffect is not null && !middleEffect.IsUnlocked())
         {
             if (middleEffect.UnlockedForPlayer()) middleEffect.ApplyEffect(playerUnitLeft);
             if (middleEffect.UnlockedForPlayer(false)) middleEffect.ApplyEffect(iaUnitLeft);
         }
+
         if (rightEffect is not null && !rightEffect.IsUnlocked())
         {
             if (rightEffect.UnlockedForPlayer(true)) rightEffect.ApplyEffect(playerUnitLeft);
@@ -184,7 +196,7 @@ public class GridManager : MonoBehaviour
         {
             unit.squad = new List<Unit>(squad);
             unit.ResetTarget();
-            if(unit.isPlayer)unit.col = squad == left ? Column.left : squad == middle ? Column.middle : Column.right;
+            if (unit.isPlayer) unit.col = squad == left ? Column.left : squad == middle ? Column.middle : Column.right;
             else unit.col = squad == IAleft ? Column.left : squad == IAmiddle ? Column.middle : Column.right;
             switch (unit.col)
             {
@@ -201,12 +213,13 @@ public class GridManager : MonoBehaviour
                     else iaUnitRight.Add(unit);
                     break;
                 default:
-                        throw new ArgumentOutOfRangeException();
+                    throw new ArgumentOutOfRangeException();
             }
         }
+
         squad.Clear();
     }
-    
+
     public void SpawnSelected()
     {
         if (!selected) return;
@@ -236,12 +249,13 @@ public class GridManager : MonoBehaviour
                 right.Add(current);
                 break;
         }
+
         selected = null;
     }
-    
+
     public void ApplyEffectOnUnit(Unit unit, Vector3Int position, int columnIndex)
     {
         //int bigColumnIndex = bigColumnMap[position.x, position.y];
-    //    EventManager.instance.TriggerUnitPlaced(position, unit, columnIndex); //ici grâce à ça je sais quelle unité doit recevoir l'effet
+        //    EventManager.instance.TriggerUnitPlaced(position, unit, columnIndex); //ici grâce à ça je sais quelle unité doit recevoir l'effet
     }
 }
