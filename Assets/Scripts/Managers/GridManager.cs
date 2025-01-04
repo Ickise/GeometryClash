@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using TouchPhase = UnityEngine.InputSystem.TouchPhase;
@@ -31,13 +32,13 @@ public class GridManager : MonoBehaviour
     
     
     
-    private int playerUnitLeft;
-    private int playerUnitMiddle;
-    private int playerUnitRight;
+    private List<Unit> playerUnitLeft;
+    private List<Unit> playerUnitMiddle;
+    private List<Unit> playerUnitRight;
     
-    private int iaUnitLeft;
-    private int iaUnitMiddle;
-    private int iaUnitRight;
+    private List<Unit> iaUnitLeft;
+    private List<Unit> iaUnitMiddle;
+    private List<Unit> iaUnitRight;
 
     private IEffect leftEffect;
     private IEffect middleEffect;
@@ -62,9 +63,9 @@ public class GridManager : MonoBehaviour
     {
         return column switch
         {
-            Column.left => isEnemy ? iaUnitLeft : playerUnitLeft,
-            Column.middle =>isEnemy ? iaUnitMiddle:  playerUnitMiddle,
-            Column.right => isEnemy ? iaUnitRight : playerUnitRight,
+            Column.left => isEnemy ? iaUnitLeft.Count : playerUnitLeft.Count,
+            Column.middle =>isEnemy ? iaUnitMiddle.Count:  playerUnitMiddle.Count,
+            Column.right => isEnemy ? iaUnitRight.Count : playerUnitRight.Count,
             _ => throw new ArgumentOutOfRangeException(nameof(column), column, null)
         };
     }
@@ -77,6 +78,18 @@ public class GridManager : MonoBehaviour
             Column.right => rightEffect is not null && (rightEffect.IsUnlocked() && (isEnemy && rightEffect.UnlockedForPlayer(false) || !isEnemy && rightEffect.UnlockedForPlayer())),
             _ => throw new ArgumentOutOfRangeException(nameof(column), column, null)
         };
+    }
+
+    public float DistanceSquad(Column column)
+    {
+        var col = column switch
+        {
+            Column.left => playerUnitLeft,
+            Column.middle => playerUnitMiddle,
+            Column.right => playerUnitRight,
+            _ => playerUnitLeft
+        };
+        return (from unit in col where unit.squad.Count > 1 select Vector3.Distance(new Vector3(0, unit.transform.position.y, 0), new Vector3(0, enemyTower[0].transform.position.y, 0))).Prepend(10f).Min();
     }
     
 
@@ -133,16 +146,16 @@ public class GridManager : MonoBehaviour
             switch (unit.col)
             {
                 case Column.left:
-                    if (unit.isPlayer) playerUnitLeft++;
-                    else iaUnitLeft++;
+                    if (unit.isPlayer) playerUnitLeft.Add(unit);
+                    else iaUnitLeft.Add(unit);
                     break;
                 case Column.middle:
-                    if (unit.isPlayer) playerUnitMiddle++;
-                    else iaUnitMiddle++;
+                    if (unit.isPlayer) playerUnitMiddle.Add(unit);
+                    else iaUnitMiddle.Add(unit);
                     break;
                 case Column.right:
-                    if (unit.isPlayer) playerUnitRight++;
-                    else iaUnitRight++;
+                    if (unit.isPlayer) playerUnitRight.Add(unit);
+                    else iaUnitRight.Add(unit);
                     break;
                 default:
                         throw new ArgumentOutOfRangeException();
