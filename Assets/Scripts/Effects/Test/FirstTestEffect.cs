@@ -1,11 +1,13 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "FirstTestEffect", menuName = "ScriptableObject/IEffect/FirstTest")]
 public class FirstTestEffect : ScriptableObject, IEffect
 {
-    public void ApplyEffect(Character player, AI ai)
+    
+    public void ApplyEffect(List<Unit> units)
     {
-        Debug.Log("FirstTestEffect");
+        throw new System.NotImplementedException();
     }
 
     public bool IsConditional()

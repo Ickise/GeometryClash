@@ -91,7 +91,27 @@ public class GridManager : MonoBehaviour
         };
         return (from unit in col where unit.squad.Count > 1 select Vector3.Distance(new Vector3(0, unit.transform.position.y, 0), new Vector3(0, enemyTower[0].transform.position.y, 0))).Prepend(10f).Min();
     }
-    
+
+    public void DestroyUnit(Unit unit)
+    {
+        switch (unit.col)
+        {
+            case Column.left:
+                if (unit.isPlayer) playerUnitLeft.Remove(unit);
+                else iaUnitLeft.Remove(unit);
+                break;
+            case Column.middle:
+                if (unit.isPlayer) playerUnitMiddle.Remove(unit);
+                else iaUnitMiddle.Remove(unit);
+                break;
+            case Column.right:
+                if (unit.isPlayer) playerUnitRight.Remove(unit);
+                else iaUnitRight.Remove(unit);
+                break;
+            default:
+                throw new ArgumentOutOfRangeException();
+        }
+    }
 
     Vector3Int GetMousePosition()
     {
@@ -124,6 +144,10 @@ public class GridManager : MonoBehaviour
     private void Update()
     {
         //isDragingItem = selected;
+
+
+        CheckEffects();
+
         if (selected && playerTileMap.GetTile(GetMousePosition()))
         {
             highLight.transform.position = GetMousePosition();
@@ -133,6 +157,25 @@ public class GridManager : MonoBehaviour
         if (cooldown > 0)
             cooldown -= Time.deltaTime;
         if(Inputs.manager.touch.phase == TouchPhase.Moved) SelectSquad();
+    }
+
+    private void CheckEffects()
+    {
+        if (leftEffect is not null && !leftEffect.IsUnlocked())
+        {
+            if (leftEffect.UnlockedForPlayer()) leftEffect.ApplyEffect(playerUnitLeft);
+            if (leftEffect.UnlockedForPlayer(false)) leftEffect.ApplyEffect(iaUnitLeft);
+        }
+        if (middleEffect is not null && !middleEffect.IsUnlocked())
+        {
+            if (middleEffect.UnlockedForPlayer()) middleEffect.ApplyEffect(playerUnitLeft);
+            if (middleEffect.UnlockedForPlayer(false)) middleEffect.ApplyEffect(iaUnitLeft);
+        }
+        if (rightEffect is not null && !rightEffect.IsUnlocked())
+        {
+            if (rightEffect.UnlockedForPlayer(true)) rightEffect.ApplyEffect(playerUnitLeft);
+            if (rightEffect.UnlockedForPlayer(false)) rightEffect.ApplyEffect(iaUnitLeft);
+        }
     }
 
     private void SendSquad(List<Unit> squad)

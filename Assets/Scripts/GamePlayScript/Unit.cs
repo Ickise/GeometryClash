@@ -83,7 +83,7 @@ public class Unit : MonoBehaviour, IDamageable
     {
         life -= damage;
         if(data.ability != Ability.Shield && squad.Any(x => x.data.ability == Ability.Shield)) squad.Find(x => x.data.ability == Ability.Shield).TakeDamage(damage);
-        if (life <= 0) Destroy(gameObject, 0.5f);
+        if (life <= 0) Death();
         switch (data.ability)
         {
             case Ability.Poison:
@@ -104,6 +104,13 @@ public class Unit : MonoBehaviour, IDamageable
         var color = sprite.color;
         color.a = life / data.life;
         sprite.color = color;
+    }
+
+    void Death()
+    {
+        foreach (var unit in squad.Where(unit => unit != this)) unit.squad.Remove(this);
+        GridManager.gridManager.DestroyUnit(this);
+        Destroy(gameObject, 0.5f);
     }
 
     void RegenerateSquad()
