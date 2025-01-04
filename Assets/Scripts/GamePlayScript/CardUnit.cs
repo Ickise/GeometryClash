@@ -13,12 +13,12 @@ public class CardUnit : MonoBehaviour
    private Image backgroundImg;
    [SerializeField] private Image unitImg;
    //private GridManager gridManager;
-   private GridManagerV2 gridManager;
+   private GridManager gridManager;
 
    private void Start()
    {
-      gridManager = GridManagerV2.instance;
-     // gridManager = GridManager.gridManager;
+      //gridManager = GridManagerV2.instance;
+      gridManager = GridManager.gridManager;
       backgroundImg = GetComponent<Image>();
       unitName = GetComponentInChildren<TMP_Text>();
       Unselection();
