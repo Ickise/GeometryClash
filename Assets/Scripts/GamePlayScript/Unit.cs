@@ -14,12 +14,12 @@ public class Unit : MonoBehaviour, IDamageable
     private float life;
     public bool isPlayer;
     public bool canGo;
-    private bool canAttack;
     private bool attackingTower;
     private float regenerationTimer;
     private float squadSpeed;
     public Column col;
     public List<Unit> squad;
+    private IDamageable target;
 
 
     private void Start()
@@ -27,7 +27,6 @@ public class Unit : MonoBehaviour, IDamageable
         ResetTarget();
         sprite = GetComponent<SpriteRenderer>();
         life = data.life;
-        canAttack = true;
         if(data.visual) sprite.sprite = data.visual;
         sprite.color = isPlayer ? Color.blue : Color.red;
     }
@@ -47,7 +46,7 @@ public class Unit : MonoBehaviour, IDamageable
                 new Vector2(transform.position.x, currentTarget.position.y), step);
       if (timer > 0)
             timer -= Time.deltaTime;
-      else canAttack = true; 
+      else if (target != null) Attacking(target);
       if (regenerationTimer > 0)
           regenerationTimer -= Time.deltaTime;
     }
@@ -76,7 +75,7 @@ public class Unit : MonoBehaviour, IDamageable
         if(!other.gameObject.GetComponent(typeof(IDamageable))) return;
         if (other.gameObject.GetComponent<Tower>() && other.gameObject.GetComponent<Tower>().isPlayer == isPlayer) return;
         if (other.gameObject.GetComponent<Unit>() && other.gameObject.GetComponent<Unit>().isPlayer == isPlayer) return;
-        Attacking(other.gameObject.GetComponent<IDamageable>());
+        target = other.gameObject.GetComponent<IDamageable>();
     }
 
     public void TakeDamage(float damage)
@@ -128,10 +127,9 @@ public class Unit : MonoBehaviour, IDamageable
 
     private void Attacking(IDamageable target)
     {
-        if (!this.canAttack) return;
+        print("attack");
         target.TakeDamage(data.attack);
-        canAttack = false;
-        timer = coolDown;
+        timer = data.attackSpeed;
     }
 }
 
