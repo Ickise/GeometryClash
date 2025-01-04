@@ -76,7 +76,7 @@ public class GridManager : MonoBehaviour
             Column.left => leftEffect is not null && (leftEffect.IsUnlocked() &&
                                                       (isEnemy && leftEffect.UnlockedForPlayer(false) ||
                                                        !isEnemy && leftEffect.UnlockedForPlayer())),
-            Column.middle => leftEffect is not null && (middleEffect.IsUnlocked() &&
+            Column.middle => middleEffect is not null && (middleEffect.IsUnlocked() &&
                                                         (isEnemy && middleEffect.UnlockedForPlayer(false) ||
                                                          !isEnemy && middleEffect.UnlockedForPlayer())),
             Column.right => rightEffect is not null && (rightEffect.IsUnlocked() &&
