@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -25,6 +24,20 @@ public class GridManager : MonoBehaviour
     public List<Tower> enemyTower;
     public List<Tower> playerTower;
     
+    
+    
+    private int playerUnitLeft;
+    private int playerUnitMiddle;
+    private int playerUnitRight;
+    
+    private int iaUnitLeft;
+    private int iaUnitMiddle;
+    private int iaUnitRight;
+
+    private IEffect leftEffect;
+    private IEffect middleEffect;
+    private IEffect rightEffect;
+    
 
     private void Awake()
     {
@@ -40,14 +53,36 @@ public class GridManager : MonoBehaviour
         InputManager.manager.OnSwipeEvent += SelectSquad;
     }
 
+    public int UnitsInCol(Column column, bool isEnemy = false)
+    {
+        return column switch
+        {
+            Column.left => isEnemy ? iaUnitLeft : playerUnitLeft,
+            Column.middle =>isEnemy ? iaUnitMiddle:  playerUnitMiddle,
+            Column.right => isEnemy ? iaUnitRight : playerUnitRight,
+            _ => throw new ArgumentOutOfRangeException(nameof(column), column, null)
+        };
+    }
+    public bool EffectInCol(Column column, bool isEnemy = false)
+    {
+        return column switch
+        {
+            Column.left => leftEffect is not null && (leftEffect.IsUnlocked() && (isEnemy && leftEffect.UnlockedForPlayer(false) || !isEnemy && leftEffect.UnlockedForPlayer())),
+            Column.middle => leftEffect is not null && (middleEffect.IsUnlocked() && (isEnemy && middleEffect.UnlockedForPlayer(false) || !isEnemy && middleEffect.UnlockedForPlayer())),
+            Column.right => rightEffect is not null && (rightEffect.IsUnlocked() && (isEnemy && rightEffect.UnlockedForPlayer(false) || !isEnemy && rightEffect.UnlockedForPlayer())),
+            _ => throw new ArgumentOutOfRangeException(nameof(column), column, null)
+        };
+    }
+    
+
     Vector3Int GetMousePosition()
     {
-        Vector3 mouseWorldPos = Camera.main.ScreenToWorldPoint(InputManager.manager.GetCurrentPos());
+        var mouseWorldPos = Camera.main.ScreenToWorldPoint(InputManager.manager.GetCurrentPos());
         currentTile = grid.WorldToCell(mouseWorldPos);
         return grid.WorldToCell(mouseWorldPos);
     }
 
-    public void SelectSquad()
+    private void SelectSquad()
     {
         var current = Inputs.manager.touch.startScreenPosition.x;
         if (isDragingItem) return;

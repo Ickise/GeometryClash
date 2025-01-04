@@ -22,4 +22,14 @@ public class FirstTestEffect : ScriptableObject, IEffect
 
         return true;
     }
+
+    public bool UnlockedForPlayer(bool isPlayer = true)
+    {
+        throw new System.NotImplementedException();
+    }
+
+    public bool IsUnlocked()
+    {
+        throw new System.NotImplementedException();
+    }
 }
