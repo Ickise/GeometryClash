@@ -6,18 +6,24 @@ public class AiManagerV2 : MonoBehaviour
 {
     [SerializeField, Header("Settings")] private int maxY = 6;
     [SerializeField] private int totalColumns = 3;
-    [SerializeField] private int additionalValue = 10;
+    [SerializeField] private float additionalValue = 10;
 
     [SerializeField, Header("References")] private List<Tower> currentAiTowers;
     [SerializeField] private List<Tower> currentPlayerTowers;
 
+    [SerializeField, Header("Debug")] private List<float> columnsWeight;
+
     private List<float> currentAiTowersLife;
     private List<float> currentPlayerTowersLife;
 
-    [SerializeField, Header("Debug")] private List<int> columnsWeight;
+    private List<Transform> currentAiTowersTransforms;
+
+    private List<IEffect> columnEffects;
 
     private EffectManager effectManager;
     private GridManagerV2 gridManager;
+
+    private float proximityThreat;
 
     private void Start()
     {
@@ -30,20 +36,35 @@ public class AiManagerV2 : MonoBehaviour
         gridManager = GridManagerV2.instance;
 
         InitializeColumnsWeight();
-        AdjustColumnWeightAiTowersLowLife();
-        AdjustColumnWeightPlayerTowersLowLife();
-        EnemyInColumn(0);
-        EnemyInColumn(1);
-        EnemyInColumn(2);
+
+        AdjustWeightLowLifeTower(true);
+        AdjustWeightLowLifeTower(false);
+
+        for (int columnIndex = 0; columnIndex < totalColumns; columnIndex++)
+        {
+            EnemyInColumn(columnIndex);
+        }
+
+        AdjustWeightConditionalEffectComplete();
     }
 
     private void InitializeColumnsWeight()
     {
-        columnsWeight = new List<int>(totalColumns);
+        columnsWeight = new List<float>(totalColumns);
 
         for (int i = 0; i < totalColumns; i++)
         {
             columnsWeight.Add(0);
+        }
+    }
+
+    private void InitializeTowersTransforms()
+    {
+        currentAiTowersTransforms = new List<Transform>();
+
+        for (int i = 0; i < totalColumns; i++)
+        {
+            currentAiTowersTransforms.Add(currentAiTowers[i].transform);
         }
     }
 
@@ -52,30 +73,33 @@ public class AiManagerV2 : MonoBehaviour
         currentAiTowersLife = new List<float>();
         currentPlayerTowersLife = new List<float>();
 
-        for (int i = 0; i < 3; i++)
+        for (int i = 0; i < totalColumns; i++)
         {
             currentAiTowersLife.Add(currentAiTowers[i].currentLife);
             currentPlayerTowersLife.Add(currentPlayerTowers[i].currentLife);
         }
     }
 
-    private int GetIndexAiTowerLowLife()
+    private int GetLowLifeTowerIndex(bool isAi)
     {
         UpdateTowersLife();
-        if (currentAiTowersLife == null || currentAiTowersLife.Count == 0)
+
+        List<float> currentTowersLife = isAi ? currentAiTowersLife : currentPlayerTowersLife;
+
+        if (currentTowersLife == null || currentTowersLife.Count == 0)
         {
             Debug.LogError("La liste des vies des tours de l'IA est vide ou nulle");
             return -1;
         }
 
         int minIndex = 0;
-        float minLife = currentAiTowersLife[0];
+        float minLife = currentTowersLife[0];
 
-        for (int i = 1; i < currentAiTowersLife.Count; i++)
+        for (int i = 1; i < currentTowersLife.Count; i++)
         {
-            if (currentAiTowersLife[i] < minLife)
+            if (currentTowersLife[i] < minLife)
             {
-                minLife = currentAiTowersLife[i];
+                minLife = currentTowersLife[i];
                 minIndex = i;
             }
         }
@@ -83,48 +107,13 @@ public class AiManagerV2 : MonoBehaviour
         return minIndex;
     }
 
-    private int GetIndexPlayerTowerLowLife()
+    private void AdjustWeightLowLifeTower(bool isAi)
     {
-        UpdateTowersLife();
-        if (currentPlayerTowersLife == null || currentPlayerTowersLife.Count == 0)
-        {
-            Debug.LogError("La liste des vies des tours du Joueur est vide ou nulle");
-            return -1;
-        }
+        int towerIndex = GetLowLifeTowerIndex(isAi);
 
-        int minIndex = 0;
-        float minLife = currentPlayerTowersLife[0];
-
-        for (int i = 1; i < currentPlayerTowersLife.Count; i++)
-        {
-            if (currentPlayerTowersLife[i] < minLife)
-            {
-                minLife = currentPlayerTowersLife[i];
-                minIndex = i;
-            }
-        }
-
-        return minIndex;
-    }
-
-    private void AdjustColumnWeightAiTowersLowLife()
-    {
-        int towerIndex = GetIndexAiTowerLowLife();
         if (towerIndex < 0)
         {
             Debug.LogWarning("Impossible de trouver une tour avec le moins de PV pour l'IA");
-            return;
-        }
-
-        AddColumnsWeightValue(additionalValue, towerIndex);
-    }
-
-    private void AdjustColumnWeightPlayerTowersLowLife()
-    {
-        int towerIndex = GetIndexPlayerTowerLowLife();
-        if (towerIndex < 0)
-        {
-            Debug.LogWarning("Impossible de trouver une tour avec le moins de PV pour le Joueur");
             return;
         }
 
@@ -161,15 +150,86 @@ public class AiManagerV2 : MonoBehaviour
         AddColumnsWeightValue(additionalValue, columnIndex);
     }
 
+    private bool IsConditionalEffect(int columnIndex)
+    {
+        columnEffects = effectManager.columnEffects;
 
-    private void AddColumnsWeightValue(int value, int index)
+        if (!columnEffects[columnIndex].IsConditional())
+        {
+            return false;
+        }
+
+        return true;
+    }
+
+    private bool ConditionalEffectIsCompleted(int columnIndex)
+    {
+        columnEffects = effectManager.columnEffects;
+
+        if (!columnEffects[columnIndex].IsComplete(null, null)) //rajouter condition pour dire complété ou non
+        {
+            return false;
+        }
+
+        return true;
+    }
+
+    private bool ConditionalEffectCompleteByAi(int columnIndex, bool isWinByAi)
+    {
+        if (ConditionalEffectIsCompleted(columnIndex) && !isWinByAi)
+        {
+            return false;
+        }
+
+        return true;
+    }
+
+    private void AdjustWeightConditionalEffectComplete()
+    {
+        for (int i = 0; i < totalColumns; i++)
+        {
+            if (!IsConditionalEffect(i))
+            {
+                Debug.Log($"La colonne {columnEffects[i]} n'a pas un effet conditionnel");
+                return;
+            }
+
+            if (!ConditionalEffectIsCompleted(i))
+            {
+                Debug.Log(
+                    $"La colonne {columnEffects[i]} a gagné des points puisque son effet est conditionnel mais pas complété");
+                AddColumnsWeightValue(additionalValue, i);
+            }
+            else if
+                (ConditionalEffectCompleteByAi(i,
+                    true)) //modifier l'emplacement du bool dans la condition pour dire obtenu par l'IA ou non
+            {
+                Debug.Log(
+                    $"La colonne {columnEffects[i]} a gagné des points puisque son effet est condtionnel et complété par l'IA");
+                AddColumnsWeightValue(additionalValue, i);
+            }
+            else
+            {
+                Debug.Log(
+                    $"La colonne {columnEffects[i]} a perdu des points puisque son effet est condtionnel mais complété par le joueur");
+                RemoveColumnsWeightValue(additionalValue, i);
+            }
+        }
+    }
+
+    private void AddColumnsWeightValue(float value, int index)
     {
         columnsWeight[index] += value;
     }
 
+    private void RemoveColumnsWeightValue(float value, int index)
+    {
+        columnsWeight[index] -= value;
+    }
+
     private IEnumerator TestCoroutine()
     {
-        yield return new WaitForSeconds(10f);
+        yield return new WaitForSeconds(12f);
         Initialize();
     }
 }

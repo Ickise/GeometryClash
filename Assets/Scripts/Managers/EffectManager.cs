@@ -6,22 +6,22 @@ public class EffectManager : MonoBehaviour
 {
     public static EffectManager instance;
 
+    public List<IEffect> columnEffects { get; private set; } //les 3 effets assignés à chaque colonne
+    
+    [SerializeField, Header("Settings"),
+     Tooltip(
+         "Il faut mettre 3 variables, la première est au bout de combien de seconde le premier effet s'active, ensuite la seconde est le nombre de seconde où le prochain effet va s'activer après le premier ")]
+    private float[] effectActivationTimes = { 20, 40, 40 };
+    
     [SerializeField, Header("References")]
     private List<ScriptableObject> availableEffects; //liste des effets (ScriptableObjects) définis via l'inspecteur
 
     [SerializeField] private EffectUI _effectUI;
 
     private List<IEffect> selectedEffects; //les 3 effets sélectionnés aléatoirement
-    private List<IEffect> columnEffects; //les 3 effets assignés à chaque colonne
-    [SerializeField] private List<bool> columnEffectsIsRevealed;
 
-    [SerializeField, Header("Settings"),
-     Tooltip(
-         "Il faut mettre 3 variables, la première est au bout de combien de seconde le premier effet s'active, ensuite la seconde est le nombre de seconde où le prochain effet va s'activer après le premier ")]
-    private float[] effectActivationTimes = { 20, 40, 40 };
+    private List<bool> columnEffectsIsRevealed;
 
-    private Character player;
-    private AI ai;
     private EventManager eventManager;
 
     private void Awake()
@@ -45,7 +45,7 @@ public class EffectManager : MonoBehaviour
     {
         eventManager = EventManager.instance;
         eventManager.OnUnitPlaced += OnUnitPlaced;
-        
+
         UpdateIsRevealedList();
 
         ConvertAvailableEffects(); //cast des ScriptableObjects en IEffect
@@ -120,10 +120,10 @@ public class EffectManager : MonoBehaviour
     private void OnUnitPlaced(Vector2 position, Unit unit, int columnIndex)
     {
         //ici je récupère la position de l'unité et l'unité pour savoir quel effet je dois lui appliquer
-      //  int bigColumnIndex = position.x / 2; //calcul de la "grande colonne"
-      //  bigColumnIndex = Mathf.Clamp(bigColumnIndex, 0, 2); //empêche d'accéder à un index hors-limites
+        //  int bigColumnIndex = position.x / 2; //calcul de la "grande colonne"
+        //  bigColumnIndex = Mathf.Clamp(bigColumnIndex, 0, 2); //empêche d'accéder à un index hors-limites
 
-      //  columnEffects[bigColumnIndex].ApplyEffect(player, ai);
+        //  columnEffects[bigColumnIndex].ApplyEffect(player, ai);
     }
 
     private void Shuffle<T>(List<T> list)
@@ -163,7 +163,7 @@ public class EffectManager : MonoBehaviour
             RevealEffect(i);
         }
     }
-    
+
     public bool IsColumnRevealed(int columnIndex)
     {
         if (columnIndex < 0 || columnIndex >= columnEffectsIsRevealed.Count)

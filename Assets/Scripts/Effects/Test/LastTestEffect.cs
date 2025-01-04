@@ -8,8 +8,18 @@ public class LastTestEffect : ScriptableObject, IEffect
         Debug.Log("LastTestEffect");
     }
 
-    public bool CanActivate(Character player, AI ai)
+    public bool IsConditional()
     {
+        return true;
+    }
+
+    public bool IsComplete(Character player, AI ai)
+    {
+        if (!IsConditional())
+        {
+            return false;
+        }
+
         return true;
     }
 }

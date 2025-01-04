@@ -8,8 +8,17 @@ public class SecondTestEffect : ScriptableObject, IEffect
         Debug.Log("SecondTestEffect");
     }
 
-    public bool CanActivate(Character player, AI ai)
+    public bool IsConditional()
     {
+        return false;
+    }
+    public bool IsComplete(Character player, AI ai)
+    {
+        if (!IsConditional())
+        {
+            return false;
+        }
+
         return true;
     }
 }
