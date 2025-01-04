@@ -23,7 +23,7 @@ public class AiManagerV2 : MonoBehaviour
     private EffectManager effectManager;
     private GridManager gridManager;
 
-    private float proximityThreat;
+    private float proximityThreat = 0f;
 
     //isEnemy true = IA
     private void Start()
@@ -38,16 +38,15 @@ public class AiManagerV2 : MonoBehaviour
 
         InitializeColumnsWeight();
         InitializeTowersTransforms();
-        
+
         AdjustWeightLowLifeTower(true);
         AdjustWeightLowLifeTower(false);
 
-        for (int columnIndex = 0; columnIndex < totalColumns; columnIndex++)
-        {
-            EnemyInColumn(columnIndex, SwitchColumn(columnIndex));
-        }
+        AdjustWeightEnemyInColumn();
 
         AdjustWeightConditionalEffectComplete();
+        
+        AdjustWeightProximityThreat();
     }
 
     private void InitializeColumnsWeight()
@@ -73,16 +72,16 @@ public class AiManagerV2 : MonoBehaviour
     private Column SwitchColumn(int columnIndex)
     {
         Column column = Column.left;
-            
+
         switch (columnIndex)
         {
-            case 0 :
+            case 0:
                 column = Column.left;
                 break;
-            case 1 :
+            case 1:
                 column = Column.middle;
                 break;
-            case 2 :
+            case 2:
                 column = Column.right;
                 break;
         }
@@ -154,22 +153,25 @@ public class AiManagerV2 : MonoBehaviour
         return true;
     }
 
-    private void EnemyInColumn(int columnIndex, Column column)
+    private void AdjustWeightEnemyInColumn()
     {
-        if (ColumnIsRevealed(columnIndex))
+        for (int i = 0; i < totalColumns; i++)
         {
-            return;
+            if (ColumnIsRevealed(i))
+            {
+                return;
+            }
+
+            bool containsEnemies = gridManager.UnitsInCol(SwitchColumn(i)) > 0;
+
+            if (!containsEnemies)
+            {
+                Debug.Log($"La colonne {i} ne contient pas d'ennemis");
+                return;
+            }
+
+            AddColumnsWeightValue(additionalValue, i);
         }
-
-        bool containsEnemies = gridManager.UnitsInCol(column) > 0;
-
-        if (!containsEnemies)
-        {
-            Debug.Log($"La colonne {columnIndex} ne contient pas d'ennemis");
-            return;
-        }
-
-        AddColumnsWeightValue(additionalValue, columnIndex);
     }
 
     private bool IsConditionalEffect(int columnIndex)
@@ -200,18 +202,28 @@ public class AiManagerV2 : MonoBehaviour
                     $"La colonne {columnEffects[i]} a gagné des points puisque son effet est conditionnel mais pas débloqué par joueur et IA");
                 AddColumnsWeightValue(additionalValue, i);
             }
-            else if(gridManager.EffectInCol(SwitchColumn(i), true))
+            else if (gridManager.EffectInCol(SwitchColumn(i), true))
             {
                 Debug.Log(
                     $"La colonne {columnEffects[i]} a gagné des points puisque son effet est condtionnel et complété par l'IA");
                 AddColumnsWeightValue(additionalValue, i);
             }
-            else if(gridManager.EffectInCol(SwitchColumn(i)))
+            else if (gridManager.EffectInCol(SwitchColumn(i)))
             {
                 Debug.Log(
                     $"La colonne {columnEffects[i]} a perdu des points puisque son effet est condtionnel mais complété par le joueur");
                 RemoveColumnsWeightValue(additionalValue, i);
             }
+        }
+    }
+
+    private void AdjustWeightProximityThreat()
+    {
+        for (int i = 0; i < totalColumns; i++)
+        {
+            proximityThreat = gridManager.DistanceSquad(SwitchColumn(i));
+            AddColumnsWeightValue(proximityThreat, i);
+            Debug.Log($"Menace de proximité valant {proximityThreat} de la colonne {i}");
         }
     }
 

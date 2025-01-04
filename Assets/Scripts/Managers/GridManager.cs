@@ -95,10 +95,19 @@ public class GridManager : MonoBehaviour
             Column.right => playerUnitRight,
             _ => playerUnitLeft
         };
+        
+        var targetTower = column switch
+        {
+            Column.left => enemyTower[0],
+            Column.middle => enemyTower[1],
+            Column.right => enemyTower[2],
+            _ => enemyTower[0]
+        };
+        
         return (from unit in col
             where unit.squad.Count > 1
             select Vector3.Distance(new Vector3(0, unit.transform.position.y, 0),
-                new Vector3(0, enemyTower[0].transform.position.y, 0))).Prepend(10f).Min();
+                new Vector3(0, targetTower.transform.position.y, 0))).Prepend(0f).Min();
     }
 
     public void DestroyUnit(Unit unit)
