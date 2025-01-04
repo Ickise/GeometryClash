@@ -132,6 +132,7 @@ public class AiManagerV2 : MonoBehaviour
             }
         }
 
+        Debug.Log($"La tour avec le moins de PV est celle de la colonne numéro {minIndex}");
         return minIndex;
     }
 
@@ -144,7 +145,7 @@ public class AiManagerV2 : MonoBehaviour
             Debug.LogWarning("Impossible de trouver une tour avec le moins de PV pour l'IA");
             return;
         }
-
+        
         AddColumnsWeightValue(additionalValue, towerIndex);
     }
 
@@ -242,7 +243,8 @@ public class AiManagerV2 : MonoBehaviour
             activeResponse = gridManager.UnitsInCol(SwitchColumn(i), true);
 
             int result = menace - activeResponse;
-
+            
+            Debug.Log($"La colonne {i} a ajouté {result} à son poids puisqu'elle affronte {menace} unités ennemies et a {activeResponse} unités");
             AddColumnsWeightValue(result, i);
         }
     }
@@ -277,7 +279,7 @@ public class AiManagerV2 : MonoBehaviour
 
     private IEnumerator TestCoroutine()
     {
-        yield return new WaitForSeconds(12f);
+        yield return new WaitForSeconds(16f);
         Initialize();
     }
 }
