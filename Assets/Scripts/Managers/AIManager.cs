@@ -24,6 +24,9 @@ public class AiManagerV2 : MonoBehaviour
     private GridManager gridManager;
 
     private float proximityThreat = 0f;
+    
+    private int menace;
+    private int activeResponse;
 
     //isEnemy true = IA
     private void Start()
@@ -47,6 +50,8 @@ public class AiManagerV2 : MonoBehaviour
         AdjustWeightConditionalEffectComplete();
         
         AdjustWeightProximityThreat();
+
+        AdjustWeightEnemyNumberInColumn();
     }
 
     private void InitializeColumnsWeight()
@@ -224,6 +229,19 @@ public class AiManagerV2 : MonoBehaviour
             proximityThreat = gridManager.DistanceSquad(SwitchColumn(i));
             AddColumnsWeightValue(proximityThreat, i);
             Debug.Log($"Menace de proximité valant {proximityThreat} de la colonne {i}");
+        }
+    }
+    
+    private void AdjustWeightEnemyNumberInColumn()
+    {
+        for (int i = 0; i < totalColumns; i++)
+        {
+            menace = gridManager.UnitsInCol(SwitchColumn(i));
+            activeResponse = gridManager.UnitsInCol(SwitchColumn(i), true);
+
+            int result = menace - activeResponse;
+
+            AddColumnsWeightValue(result, i);
         }
     }
 
