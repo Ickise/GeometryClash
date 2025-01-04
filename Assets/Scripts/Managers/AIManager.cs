@@ -52,6 +52,8 @@ public class AiManagerV2 : MonoBehaviour
         AdjustWeightProximityThreat();
 
         AdjustWeightEnemyNumberInColumn();
+
+        ChooseColumn();
     }
 
     private void InitializeColumnsWeight()
@@ -253,6 +255,24 @@ public class AiManagerV2 : MonoBehaviour
     private void RemoveColumnsWeightValue(float value, int index)
     {
         columnsWeight[index] -= value;
+    }
+    
+    private int ChooseColumn()
+    {
+        int index = 0;
+        float biggestWeight = columnsWeight[0];
+
+        for (int i = 1; i < totalColumns; i++)
+        {
+            if (columnsWeight[i] > biggestWeight)
+            {
+                biggestWeight = columnsWeight[i];
+                index = i;
+            }
+        }
+        
+        Debug.Log($"La colonne choisit est la numéro {index} avec un poids de {biggestWeight}");
+        return index;
     }
 
     private IEnumerator TestCoroutine()

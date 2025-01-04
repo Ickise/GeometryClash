@@ -3361,7 +3361,7 @@ GameObject:
   - component: {fileID: 794204285}
   - component: {fileID: 794204284}
   m_Layer: 0
-  m_Name: EffectManger
+  m_Name: EffectManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
