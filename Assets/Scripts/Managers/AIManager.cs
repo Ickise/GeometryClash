@@ -44,22 +44,7 @@ public class AiManagerV2 : MonoBehaviour
 
         for (int columnIndex = 0; columnIndex < totalColumns; columnIndex++)
         {
-            Column column = Column.left;
-            
-            switch (columnIndex)
-            {
-                case 0 :
-                    column = Column.left;
-                    break;
-                case 1 :
-                    column = Column.middle;
-                    break;
-                case 2 :
-                    column = Column.right;
-                    break;
-            }
-            
-            EnemyInColumn(columnIndex, column);
+            EnemyInColumn(columnIndex, SwitchColumn(columnIndex));
         }
 
         AdjustWeightConditionalEffectComplete();
@@ -83,6 +68,26 @@ public class AiManagerV2 : MonoBehaviour
         {
             currentAiTowersTransforms.Add(currentAiTowers[i].transform);
         }
+    }
+
+    private Column SwitchColumn(int columnIndex)
+    {
+        Column column = Column.left;
+            
+        switch (columnIndex)
+        {
+            case 0 :
+                column = Column.left;
+                break;
+            case 1 :
+                column = Column.middle;
+                break;
+            case 2 :
+                column = Column.right;
+                break;
+        }
+
+        return column;
     }
 
     private void UpdateTowersLife()
@@ -179,28 +184,6 @@ public class AiManagerV2 : MonoBehaviour
         return true;
     }
 
-    private bool ConditionalEffectIsCompleted(int columnIndex)
-    {
-        columnEffects = effectManager.columnEffects;
-
-        if (!columnEffects[columnIndex].IsComplete(null, null)) //rajouter condition pour dire complété ou non
-        {
-            return false;
-        }
-
-        return true;
-    }
-
-    private bool ConditionalEffectCompleteByAi(int columnIndex, bool isWinByAi)
-    {
-        if (ConditionalEffectIsCompleted(columnIndex) && !isWinByAi)
-        {
-            return false;
-        }
-
-        return true;
-    }
-
     private void AdjustWeightConditionalEffectComplete()
     {
         for (int i = 0; i < totalColumns; i++)
@@ -211,21 +194,19 @@ public class AiManagerV2 : MonoBehaviour
                 return;
             }
 
-            if (!ConditionalEffectIsCompleted(i))
+            if (!gridManager.EffectInCol(SwitchColumn(i), true) && !gridManager.EffectInCol(SwitchColumn(i)))
             {
                 Debug.Log(
-                    $"La colonne {columnEffects[i]} a gagné des points puisque son effet est conditionnel mais pas complété");
+                    $"La colonne {columnEffects[i]} a gagné des points puisque son effet est conditionnel mais pas débloqué par joueur et IA");
                 AddColumnsWeightValue(additionalValue, i);
             }
-            else if
-                (ConditionalEffectCompleteByAi(i,
-                    true)) //modifier l'emplacement du bool dans la condition pour dire obtenu par l'IA ou non
+            else if(gridManager.EffectInCol(SwitchColumn(i), true))
             {
                 Debug.Log(
                     $"La colonne {columnEffects[i]} a gagné des points puisque son effet est condtionnel et complété par l'IA");
                 AddColumnsWeightValue(additionalValue, i);
             }
-            else
+            else if(gridManager.EffectInCol(SwitchColumn(i)))
             {
                 Debug.Log(
                     $"La colonne {columnEffects[i]} a perdu des points puisque son effet est condtionnel mais complété par le joueur");
