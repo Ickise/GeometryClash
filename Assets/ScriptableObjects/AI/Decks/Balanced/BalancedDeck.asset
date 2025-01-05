@@ -19,3 +19,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 2a27341e273328c4497d0ec29fa54efa, type: 2}
   - {fileID: 11400000, guid: 7bd36a188a6b2124a9a39045c0ac43a2, type: 2}
   level: 1
+  patterns:
+  - patternName: 
+    unitsInPattern:
+    - unit: {fileID: 0}
+      position: {x: 0, y: 0}
