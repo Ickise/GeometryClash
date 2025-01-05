@@ -95,7 +95,6 @@ public class GridManager : MonoBehaviour
             Column.right => playerUnitRight,
             _ => playerUnitLeft
         };
-        
         var targetTower = column switch
         {
             Column.left => enemyTower[0],
@@ -103,7 +102,6 @@ public class GridManager : MonoBehaviour
             Column.right => enemyTower[2],
             _ => enemyTower[0]
         };
-        
         return (from unit in col
             where unit.squad.Count > 1
             select Vector3.Distance(new Vector3(0, unit.transform.position.y, 0),
@@ -162,17 +160,13 @@ public class GridManager : MonoBehaviour
     private void Update()
     {
         isDragingItem = selected;
-
-
         CheckEffects();
-
         if (selected && playerTileMap.GetTile(GetMousePosition()))
         {
             highLight.transform.position = GetMousePosition();
             if (Inputs.manager.touch.phase == TouchPhase.Ended) SpawnSelected();
         }
         else if (Inputs.manager.touch.phase == TouchPhase.Ended) selected = null;
-
         if (cooldown > 0)
             cooldown -= Time.deltaTime;
         if (Inputs.manager.touch.phase == TouchPhase.Moved) SelectSquad();
@@ -226,7 +220,6 @@ public class GridManager : MonoBehaviour
                     throw new ArgumentOutOfRangeException();
             }
         }
-
         squad.Clear();
     }
 
@@ -259,8 +252,6 @@ public class GridManager : MonoBehaviour
                 right.Add(current);
                 break;
         }
-
-        
         selected = null;
     }
 
