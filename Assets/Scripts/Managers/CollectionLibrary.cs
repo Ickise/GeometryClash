@@ -37,7 +37,6 @@ public class CollectionLibrary : MonoBehaviour
         {
             Destroy(elem.gameObject);
         }
-
         cards.Clear();
     }
 

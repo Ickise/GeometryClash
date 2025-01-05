@@ -12,6 +12,7 @@ public class CardShow : MonoBehaviour
     [SerializeField] private TMP_Text title;
     [SerializeField] private Image sprite;
     [SerializeField] private GameObject lockImage;
+    [SerializeField] private GameObject outlineImage;
     public Image logo;
     private Image bacgroundColor;
     public bool isSelected;
@@ -23,6 +24,7 @@ public class CardShow : MonoBehaviour
         lockImage.SetActive(!data.isUnlocked);
         bacgroundColor = GetComponent<Image>();
         title.text = $"{data.name}";
+        outlineImage.SetActive(false);
         if(data.visual) sprite.sprite = data.visual;
         bacgroundColor.color = data.rarity switch
         {
