@@ -36,7 +36,7 @@ public class CardUnit : MonoBehaviour
       if (!gridManager) return;
       backgroundImg.color = Color.white;
       if (gridManager.selected == this) return;
-      if(gridManager.selected ) GridManagerV2.instance.selected.Unselection(); //à modifier
+      if(gridManager.selected ) GridManager.gridManager.selected.Selection();
       gridManager.selected = this;
    }
    
