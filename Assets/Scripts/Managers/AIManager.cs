@@ -11,7 +11,7 @@ public class AiManagerV2 : MonoBehaviour
 
     [SerializeField, Header("References")] private List<Tower> currentAiTowers;
     [SerializeField] private List<Tower> currentPlayerTowers;
-    
+
     [SerializeField] public Unit unitPrefab;
 
     [SerializeField] private ChooseAiProfile chooseAiProfile;
@@ -32,6 +32,7 @@ public class AiManagerV2 : MonoBehaviour
 
     private int menace;
     private int activeResponse;
+
     private Column choosenColumn;
 
     private AIProfileData aIProfileData;
@@ -70,9 +71,9 @@ public class AiManagerV2 : MonoBehaviour
         AdjustWeightProximityThreat();
 
         AdjustWeightEnemyNumberInColumn();
-        
+
         choosenColumn = SwitchColumn(ChooseColumn());
-        
+        Debug.Log(choosenColumn);
         ExecuteDeploymentPhase(columnsWeight[ChooseColumn()]);
     }
 
@@ -358,15 +359,16 @@ public class AiManagerV2 : MonoBehaviour
             {
                 if (randomUnit.unit.cost <= InkManager.instance.enemyInk)
                 {
-                    DeployUnit(randomUnit.unit, randomUnit.position, choosenColumn);
-                  
+                    DeployUnit(randomUnit.unit, randomUnit.position);
+
                     temporaryUnits.Remove(randomUnit);
-                   
+
                     yield return new WaitForSeconds(5f);
                 }
                 else
                 {
-                    Debug.Log($"Unité trop chère : {randomUnit.unit.name}, coût : {randomUnit.unit.cost}, encre disponible : {InkManager.instance.enemyInk}");
+                    Debug.Log(
+                        $"Unité trop chère : {randomUnit.unit.name}, coût : {randomUnit.unit.cost}, encre disponible : {InkManager.instance.enemyInk}");
                     continue;
                 }
             }
@@ -385,30 +387,31 @@ public class AiManagerV2 : MonoBehaviour
         CalculPhase();
         StopAllCoroutines();
     }
-    
-    private void DeployUnit(UnitScriptable unit, Vector2 position, Column column)
+
+    private void DeployUnit(UnitScriptable unit, Vector2 position)
     {
+        gridManager.Spawning(unit, false, PlaceUnitInColumn(position));
         Debug.Log($"Déploiement de l'unité {unit.name} à la position {position}");
-        var current = Instantiate(unitPrefab, position, Quaternion.identity);
-        
-        current.gameObject.name = unit.name;
-        current.data = unit;
-        current.isPlayer = false;
-        //utiliser spawning ici
-        switch (position.x)
+    }
+
+    private Vector2 PlaceUnitInColumn(Vector2 unitPosition)
+    {
+        Vector2 position = Vector2.zero;
+
+        switch (choosenColumn)
         {
-            case < 0.5f:
-                gridManager.IAleft.Add(current);
+            case Column.left:
+                position = new Vector2(-1 + unitPosition.x, 6 + unitPosition.y);
                 break;
-            case < 3f:
-                gridManager.IAmiddle.Add(current);
+            case Column.middle:
+                position = new Vector2(1 + unitPosition.x, 6 + unitPosition.y);
                 break;
-            default:
-                gridManager.IAright.Add(current);
+            case Column.right:
+                position = new Vector2(3 + unitPosition.x, 6 + unitPosition.y);
                 break;
         }
-        
-      //  InkManager.instance.DecreaseInk(unit.cost);
+
+        return position;
     }
 
     private IEnumerator TestCoroutine()

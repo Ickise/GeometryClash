@@ -77,8 +77,8 @@ public class GridManager : MonoBehaviour
                                                       (isEnemy && leftEffect.UnlockedForPlayer(false) ||
                                                        !isEnemy && leftEffect.UnlockedForPlayer())),
             Column.middle => middleEffect is not null && (middleEffect.IsUnlocked() &&
-                                                        (isEnemy && middleEffect.UnlockedForPlayer(false) ||
-                                                         !isEnemy && middleEffect.UnlockedForPlayer())),
+                                                          (isEnemy && middleEffect.UnlockedForPlayer(false) ||
+                                                           !isEnemy && middleEffect.UnlockedForPlayer())),
             Column.right => rightEffect is not null && (rightEffect.IsUnlocked() &&
                                                         (isEnemy && rightEffect.UnlockedForPlayer(false) ||
                                                          !isEnemy && rightEffect.UnlockedForPlayer())),
@@ -167,6 +167,7 @@ public class GridManager : MonoBehaviour
             if (Inputs.manager.touch.phase == TouchPhase.Ended) SpawnSelected();
         }
         else if (Inputs.manager.touch.phase == TouchPhase.Ended) selected = null;
+
         if (cooldown > 0)
             cooldown -= Time.deltaTime;
         if (Inputs.manager.touch.phase == TouchPhase.Moved) SelectSquad();
@@ -220,6 +221,7 @@ public class GridManager : MonoBehaviour
                     throw new ArgumentOutOfRangeException();
             }
         }
+
         squad.Clear();
     }
 
@@ -230,28 +232,34 @@ public class GridManager : MonoBehaviour
         Spawning(selected.data);
     }
 
-    private void Spawning(UnitScriptable unit, bool isPlayer = true)
+    public void Spawning(UnitScriptable unit, bool isPlayer = true, Vector2 position = default)
     {
-        var current = Instantiate(UnitPrefab, highLight.transform.position, Quaternion.identity);
+        var current = isPlayer
+            ? Instantiate(UnitPrefab, highLight.transform.position, Quaternion.identity)
+            : Instantiate(UnitPrefab, position, Quaternion.identity);
         current.gameObject.name = unit.name;
         current.data = unit;
         current.isPlayer = isPlayer;
         ApplyEffectOnUnit(current, GetMousePosition(), 1);
         InkManager.instance.DecreaseInk(unit.cost);
         cooldown = 0.5f;
-        var currentPos = highLight.transform.position.x;
+        var currentPos = isPlayer ? highLight.transform.position.x : position.x;
         switch (currentPos)
         {
             case < 0.5f:
-                left.Add(current);
+                if (current.isPlayer) left.Add(current);
+                else IAleft.Add(current);
                 break;
             case < 3f:
-                middle.Add(current);
+                if (current.isPlayer) middle.Add(current);
+                else IAmiddle.Add(current);
                 break;
             default:
-                right.Add(current);
+                if (current.isPlayer) right.Add(current);
+                else IAright.Add(current);
                 break;
         }
+
         selected = null;
     }
 
