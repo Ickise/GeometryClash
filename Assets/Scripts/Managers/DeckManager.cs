@@ -20,6 +20,8 @@ public class DeckManager : MonoBehaviour
     [SerializeField] private TMP_Text infoText;
     [SerializeField] private Image infoImage;
     [SerializeField] private Image infoPanel;
+    [SerializeField] private Image infoLogo;
+    [SerializeField] private TMP_Text infoType;
     
     public static DeckManager Deck { get; private set; }
     private void Awake()
@@ -81,7 +83,12 @@ public class DeckManager : MonoBehaviour
             rarity.legendary =>new  Color32(255, 189, 54,255),
             _ =>  infoPanel.color
         };
-        infoText.text = $"Name : {card.data.name} \n Type : {card.data.type}\n Cost :{card.data.cost}$ \n Abilities : {card.data.ability}";
+        infoLogo.sprite = card.data.visual;
+        infoLogo.sprite = card.logo.sprite;
+        infoLogo.color = infoPanel.color;
+        var output = card.data.type.ToString().Substring(0, 1).ToUpper() + card.data.type.ToString().Substring(1).ToLower();
+        infoType.text = output;
+        infoText.text = $"Name : {card.data.name} \n Cost :{card.data.cost}$  \n Life : {card.data.life} \n Speed : {card.data.moveSpeed} \n Attack : {card.data.attack} \n Attack Range : {card.data.AttackArea} \n Attack Distance : {card.data.attackDistance} \n  Attack Speed : {card.data.attackSpeed}\n Abilities : {card.data.ability + " " + card.data.note} ";
     }
 
     public void HideCardInfo()

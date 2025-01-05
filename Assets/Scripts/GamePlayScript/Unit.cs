@@ -41,7 +41,7 @@ public class Unit : MonoBehaviour, IDamageable
     private void Update()
     {
       var step = squadSpeed * Time.deltaTime;
-      if (currentTarget && canGo)
+      if (currentTarget && canGo && target == null)
             transform.position = Vector2.MoveTowards(transform.position,
                 new Vector2(transform.position.x, currentTarget.position.y), step);
       if (timer > 0)

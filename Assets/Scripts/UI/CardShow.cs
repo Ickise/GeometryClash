@@ -12,6 +12,7 @@ public class CardShow : MonoBehaviour
     [SerializeField] private TMP_Text title;
     [SerializeField] private Image sprite;
     [SerializeField] private GameObject lockImage;
+    public Image logo;
     private Image bacgroundColor;
     public bool isSelected;
     float pressTime;
@@ -21,7 +22,7 @@ public class CardShow : MonoBehaviour
     {
         lockImage.SetActive(!data.isUnlocked);
         bacgroundColor = GetComponent<Image>();
-        title.text = $"{data.name}\n Cost : {data.cost}";
+        title.text = $"{data.name}";
         if(data.visual) sprite.sprite = data.visual;
         bacgroundColor.color = data.rarity switch
         {
@@ -31,6 +32,7 @@ public class CardShow : MonoBehaviour
             rarity.legendary =>new  Color32(255, 189, 54,255),
             _ => bacgroundColor.color
         };
+        logo.color = bacgroundColor.color;
         GetComponent<Button>().interactable = data.isUnlocked;
     }
     public void Select()

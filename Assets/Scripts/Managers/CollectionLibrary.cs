@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.UI;
 using Object = UnityEngine.Object;
 using Random = UnityEngine.Random;
 
@@ -14,7 +15,10 @@ public class CollectionLibrary : MonoBehaviour
     private List<CardShow> cards = new();
     [SerializeField] private CardShow cardShow;
     [SerializeField] private Transform layout;
-
+    
+    [Header("Type Image")]
+    [SerializeField] private List<TypeImage> typeImage ; 
+    
     private void Awake()
     {
         CreateCards();
@@ -44,6 +48,7 @@ public class CollectionLibrary : MonoBehaviour
             var current = Instantiate(cardShow, layout);
             current.data = elem;
             current.name = elem.name;
+            current.logo.sprite = typeImage.Find((x) => x.type == elem.type).sprite;
             cards.Add(current);
         }
     }
@@ -88,6 +93,14 @@ public class CollectionLibrary : MonoBehaviour
     {
         ChangeOrderByData(TypeOfSort.rarity);
     }
+    public void SortByAttack()
+    {
+        ChangeOrderByData(TypeOfSort.attack);
+    }
+    public void SortByType()
+    {
+        ChangeOrderByData(TypeOfSort.type);
+    }
 
 
     private void ChangeOrderByData(TypeOfSort typeOfSort)
@@ -104,6 +117,12 @@ public class CollectionLibrary : MonoBehaviour
             case TypeOfSort.life:
                 allUnits.Sort((a, b) => a.life.CompareTo(b.life));
                 break;
+            case TypeOfSort.type:
+                allUnits.Sort((a, b) => a.type.CompareTo(b.type));
+                break;
+            case TypeOfSort.attack:
+                allUnits.Sort((a, b) => a.attack.CompareTo(b.attack));
+                break;
             default:
                 throw new ArgumentOutOfRangeException(nameof(typeOfSort), typeOfSort, null);
         }
@@ -116,4 +135,13 @@ public enum TypeOfSort
     name,
     rarity,
     life,
+    type,
+    attack,
+}
+
+[Serializable]
+struct TypeImage
+{
+    public Sprite sprite;
+    public Type type;
 }
