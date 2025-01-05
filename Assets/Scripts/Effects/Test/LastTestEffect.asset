@@ -12,3 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c58036245d4ac964995b0f7c57079ab2, type: 3}
   m_Name: LastTestEffect
   m_EditorClassIdentifier: 
+  isConditional: 1

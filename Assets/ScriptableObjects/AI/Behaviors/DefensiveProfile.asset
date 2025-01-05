@@ -12,16 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef9e7b33abf62bb4684cb7ace85c09e0, type: 3}
   m_Name: DefensiveProfile
   m_EditorClassIdentifier: 
-  aiDeckProfile: {fileID: 0}
+  aiDeckProfile: {fileID: 11400000, guid: e9d7520ee7f71a04dbbef92c6bf3a808, type: 2}
   aiLeaguePointProfile: 0
-  aiHealthProfile: 0
-  leastAiWallHealthValue: 30
-  leastPlayerWallHealthValue: 10
-  columnWithUnitsValue: 20
-  effectConditionalNoGetValue: 10
-  effectConditionalGetByEnemyValue: 10
-  effectConditionalGetByAiValue: 5
-  minPromityMenace: 1
-  maxPromityMenace: 30
   aiNameProfile: Defensive
   aiBehaviorProfile: 2
+  aIWallLifeModifier: 30
+  playerWallLifeModifier: 10
+  enemyInColumnModifier: 20
+  conditionalEffectUncompleteModifier: 10
+  aIConditionalEffectCompleteModifier: 10
+  playerConditionalEffectCompleteModifier: 5
+  minProximityThreatModifier: 1
+  maxProximityThreatModifier: 30

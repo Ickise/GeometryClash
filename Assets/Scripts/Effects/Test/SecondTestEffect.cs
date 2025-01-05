@@ -4,6 +4,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "SecondTestEffect", menuName = "ScriptableObject/IEffect/SecondTest")]
 public class SecondTestEffect : ScriptableObject, IEffect
 {
+    [SerializeField] private bool isConditional; 
 
     public void ApplyEffect(List<Unit> units)
     {
@@ -12,16 +13,7 @@ public class SecondTestEffect : ScriptableObject, IEffect
 
     public bool IsConditional()
     {
-        return false;
-    }
-    public bool IsComplete(Character player, AI ai)
-    {
-        if (!IsConditional())
-        {
-            return false;
-        }
-
-        return true;
+        return isConditional;
     }
 
     public bool UnlockedForPlayer(bool isPlayer = true)
