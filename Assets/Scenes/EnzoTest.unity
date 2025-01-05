@@ -1477,7 +1477,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxY: 6
   totalColumns: 3
-  additionalValue: 10
   currentAiTowers:
   - {fileID: 436312960}
   - {fileID: 1739824050}
@@ -1486,6 +1485,7 @@ MonoBehaviour:
   - {fileID: 164683077}
   - {fileID: 2065018993}
   - {fileID: 1720385277}
+  chooseAiProfile: {fileID: 11400000, guid: 9bff4d7a6df7f064d9bb52ed6fca417a, type: 2}
   columnsWeight: []
 --- !u!1 &300673405
 GameObject:

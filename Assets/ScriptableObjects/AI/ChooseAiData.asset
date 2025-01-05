@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4c2e5ddd8b23ae4db03d156d5cb3ac0, type: 3}
+  m_Name: ChooseAiData
+  m_EditorClassIdentifier: 
+  aITable:
+  - aiProfileData: {fileID: 11400000, guid: 4211469a5fb1c5b4690df49650f7ad32, type: 2}
+    weight: 100
+  - aiProfileData: {fileID: 11400000, guid: a6209c8704898c74e9997c0b8f141ea2, type: 2}
+    weight: 100
+  - aiProfileData: {fileID: 11400000, guid: b6dffa3223276484eabde96c31de1737, type: 2}
+    weight: 100
+  totalWeightAiTable: 0
