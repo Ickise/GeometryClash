@@ -29,11 +29,12 @@ public class Unit : MonoBehaviour, IDamageable
         life = data.life;
         if(data.visual) sprite.sprite = data.visual;
         sprite.color = isPlayer ? Color.blue : Color.red;
+        canGo = false;
     }
 
-    public  void ResetTarget()
+    public  void ResetTarget(bool resetCanGo = true)
     {
-        canGo = true;
+        canGo = resetCanGo;
         currentTarget = isPlayer ? GridManager.gridManager.enemyTower[0].transform : GridManager.gridManager.playerTower[0].transform; // à modifier
         squadSpeed = squad.Sum(unit => unit.data.moveSpeed) / squad.Count;
     }

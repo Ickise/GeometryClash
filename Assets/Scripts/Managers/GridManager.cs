@@ -140,8 +140,8 @@ public class GridManager : MonoBehaviour
 
     private void SelectSquad()
     {
+        if (isDragingItem || selected) return;
         var current = Inputs.manager.touch.startScreenPosition.x;
-        if (isDragingItem) return;
         if (current < Screen.width / 3f)
         {
             if (left.Count < 1) return;
@@ -161,7 +161,7 @@ public class GridManager : MonoBehaviour
 
     private void Update()
     {
-        //isDragingItem = selected;
+        isDragingItem = selected;
 
 
         CheckEffects();
@@ -201,6 +201,7 @@ public class GridManager : MonoBehaviour
 
     private void SendSquad(List<Unit> squad)
     {
+        if (isDragingItem || selected) return;
         foreach (var unit in squad)
         {
             unit.squad = new List<Unit>(squad);
@@ -259,6 +260,7 @@ public class GridManager : MonoBehaviour
                 break;
         }
 
+        
         selected = null;
     }
 
