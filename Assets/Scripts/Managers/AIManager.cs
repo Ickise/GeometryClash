@@ -7,8 +7,12 @@ public class AiManagerV2 : MonoBehaviour
     [SerializeField, Header("Settings")] private int maxY = 6;
     [SerializeField] private int totalColumns = 3;
 
+    [SerializeField] private float decisionTime = 3f;
+
     [SerializeField, Header("References")] private List<Tower> currentAiTowers;
     [SerializeField] private List<Tower> currentPlayerTowers;
+    
+    [SerializeField] public Unit unitPrefab;
 
     [SerializeField] private ChooseAiProfile chooseAiProfile;
 
@@ -28,6 +32,7 @@ public class AiManagerV2 : MonoBehaviour
 
     private int menace;
     private int activeResponse;
+    private Column choosenColumn;
 
     private AIProfileData aIProfileData;
 
@@ -50,6 +55,11 @@ public class AiManagerV2 : MonoBehaviour
         InitializeColumnsWeight();
         InitializeTowersTransforms();
 
+        CalculPhase();
+    }
+
+    private void CalculPhase()
+    {
         AdjustWeightLowLifeTower(true);
         AdjustWeightLowLifeTower(false);
 
@@ -60,8 +70,10 @@ public class AiManagerV2 : MonoBehaviour
         AdjustWeightProximityThreat();
 
         AdjustWeightEnemyNumberInColumn();
-
-        ChooseColumn();
+        
+        choosenColumn = SwitchColumn(ChooseColumn());
+        
+        ExecuteDeploymentPhase(columnsWeight[ChooseColumn()]);
     }
 
     private void InitializeColumnsWeight()
@@ -140,7 +152,7 @@ public class AiManagerV2 : MonoBehaviour
             }
         }
 
-        Debug.Log($"La tour avec le moins de PV est celle de la colonne numéro {minIndex}");
+        //  Debug.Log($"La tour avec le moins de PV est celle de la colonne numéro {minIndex}");
         return minIndex;
     }
 
@@ -184,7 +196,7 @@ public class AiManagerV2 : MonoBehaviour
 
             if (!containsEnemies)
             {
-                Debug.Log($"La colonne {i} ne contient pas d'ennemis");
+                //  Debug.Log($"La colonne {i} ne contient pas d'ennemis");
                 return;
             }
 
@@ -210,26 +222,26 @@ public class AiManagerV2 : MonoBehaviour
         {
             if (!IsConditionalEffect(i))
             {
-                Debug.Log($"La colonne {columnEffects[i]} n'a pas un effet conditionnel");
+                //  Debug.Log($"La colonne {columnEffects[i]} n'a pas un effet conditionnel");
                 return;
             }
 
             if (!gridManager.EffectInCol(SwitchColumn(i), true) && !gridManager.EffectInCol(SwitchColumn(i)))
             {
-                Debug.Log(
-                    $"La colonne {columnEffects[i]} a gagné des points puisque son effet est conditionnel mais pas débloqué par joueur et IA");
+                // Debug.Log(
+                //       $"La colonne {columnEffects[i]} a gagné des points puisque son effet est conditionnel mais pas débloqué par joueur et IA");
                 AddColumnsWeightValue(aIProfileData.conditionalEffectUncompleteModifier, i);
             }
             else if (gridManager.EffectInCol(SwitchColumn(i), true))
             {
-                Debug.Log(
-                    $"La colonne {columnEffects[i]} a gagné des points puisque son effet est condtionnel et complété par l'IA");
+                //   Debug.Log(
+                //       $"La colonne {columnEffects[i]} a gagné des points puisque son effet est condtionnel et complété par l'IA");
                 AddColumnsWeightValue(aIProfileData.aIConditionalEffectCompleteModifier, i);
             }
             else if (gridManager.EffectInCol(SwitchColumn(i)))
             {
-                Debug.Log(
-                    $"La colonne {columnEffects[i]} a perdu des points puisque son effet est condtionnel mais complété par le joueur");
+                //   Debug.Log(
+                //       $"La colonne {columnEffects[i]} a perdu des points puisque son effet est condtionnel mais complété par le joueur");
                 RemoveColumnsWeightValue(aIProfileData.playerConditionalEffectCompleteModifier, i);
             }
         }
@@ -242,7 +254,7 @@ public class AiManagerV2 : MonoBehaviour
             proximityThreat = Mathf.Clamp(gridManager.DistanceSquad(SwitchColumn(i)),
                 aIProfileData.minProximityThreatModifier, aIProfileData.maxProximityThreatModifier);
             AddColumnsWeightValue(proximityThreat, i);
-            Debug.Log($"Menace de proximité valant {proximityThreat} de la colonne {i}");
+            //   Debug.Log($"Menace de proximité valant {proximityThreat} de la colonne {i}");
         }
     }
 
@@ -255,8 +267,8 @@ public class AiManagerV2 : MonoBehaviour
 
             int result = menace - activeResponse;
 
-            Debug.Log(
-                $"La colonne {i} a ajouté {result} à son poids puisqu'elle affronte {menace} unités ennemies et a {activeResponse} unités");
+            //  Debug.Log(
+            //     $"La colonne {i} a ajouté {result} à son poids puisqu'elle affronte {menace} unités ennemies et a {activeResponse} unités");
             AddColumnsWeightValue(result, i);
         }
     }
@@ -285,13 +297,123 @@ public class AiManagerV2 : MonoBehaviour
             }
         }
 
-        Debug.Log($"La colonne choisit est la numéro {index} avec un poids de {biggestWeight}");
+        //   Debug.Log($"La colonne choisit est la numéro {index} avec un poids de {biggestWeight}");
         return index;
+    }
+
+    private DeckPattern ChoosePattern(float value, DeckData deckData)
+    {
+        if (deckData.patterns == null || deckData.patterns.Count == 0)
+        {
+            Debug.LogError("Il n'y a pas de pattern dans le deck vérifier le Scriptable Object");
+            return null;
+        }
+
+        int index = Mathf.Clamp(Mathf.FloorToInt(value / 10f), 0, deckData.patterns.Count - 1);
+        return deckData.patterns[index];
+    }
+
+    private PatternUnit ChooseRandomUnitFromTemporaryList(List<PatternUnit> temporaryUnits)
+    {
+        if (temporaryUnits == null || temporaryUnits.Count == 0)
+        {
+            Debug.LogError("Liste temporaire vide ou non valide");
+            return null;
+        }
+
+        int randomIndex = Random.Range(0, temporaryUnits.Count);
+        return temporaryUnits[randomIndex];
+    }
+
+    private void ExecuteDeploymentPhase(float calculatedValue)
+    {
+        DeckPattern selectedPattern = ChoosePattern(calculatedValue, deckData);
+
+        if (selectedPattern == null)
+        {
+            Debug.LogError("Aucun pattern valide trouvé.");
+            return;
+        }
+
+        StartCoroutine(DeployRandomUnitsFromPattern(selectedPattern));
+    }
+
+    private IEnumerator DeployRandomUnitsFromPattern(DeckPattern pattern)
+    {
+        Debug.Log("Début du déploiement d'unité");
+
+        List<PatternUnit> temporaryUnits = new List<PatternUnit>(pattern.unitsInPattern);
+
+        if (temporaryUnits == null || temporaryUnits.Count == 0)
+        {
+            Debug.LogError("Pattern non valide ou vide");
+            yield break;
+        }
+
+        while (temporaryUnits.Count > 0)
+        {
+            PatternUnit randomUnit = ChooseRandomUnitFromTemporaryList(temporaryUnits);
+
+            if (randomUnit != null)
+            {
+                if (randomUnit.unit.cost <= InkManager.instance.enemyInk)
+                {
+                    DeployUnit(randomUnit.unit, randomUnit.position, choosenColumn);
+                  
+                    temporaryUnits.Remove(randomUnit);
+                   
+                    yield return new WaitForSeconds(5f);
+                }
+                else
+                {
+                    Debug.Log($"Unité trop chère : {randomUnit.unit.name}, coût : {randomUnit.unit.cost}, encre disponible : {InkManager.instance.enemyInk}");
+                    continue;
+                }
+            }
+            else
+            {
+                Debug.LogWarning("Aucune unité à déployer.");
+                yield break;
+            }
+        }
+
+        Debug.Log("Toutes les unités du pattern ont été déployées.");
+
+        yield return new WaitForSeconds(decisionTime);
+
+        InitializeColumnsWeight();
+        CalculPhase();
+        StopAllCoroutines();
+    }
+    
+    private void DeployUnit(UnitScriptable unit, Vector2 position, Column column)
+    {
+        Debug.Log($"Déploiement de l'unité {unit.name} à la position {position}");
+        var current = Instantiate(unitPrefab, position, Quaternion.identity);
+        
+        current.gameObject.name = unit.name;
+        current.data = unit;
+        current.isPlayer = false;
+        //utiliser spawning ici
+        switch (position.x)
+        {
+            case < 0.5f:
+                gridManager.IAleft.Add(current);
+                break;
+            case < 3f:
+                gridManager.IAmiddle.Add(current);
+                break;
+            default:
+                gridManager.IAright.Add(current);
+                break;
+        }
+        
+      //  InkManager.instance.DecreaseInk(unit.cost);
     }
 
     private IEnumerator TestCoroutine()
     {
-        yield return new WaitForSeconds(16f);
+        yield return new WaitForSeconds(5f);
         Initialize();
     }
 }

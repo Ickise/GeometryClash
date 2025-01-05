@@ -19,3 +19,16 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 7bd36a188a6b2124a9a39045c0ac43a2, type: 2}
   - {fileID: 11400000, guid: 346e90cdf706d3245a96b0af89cdceea, type: 2}
   level: 2
+  patterns:
+  - patternName: FirstPattern
+    unitsInPattern:
+    - unit: {fileID: 11400000, guid: 9041b2c17253a7646af1af2a81be35e4, type: 2}
+      position: {x: 0, y: 6}
+  - patternName: SecondPattern
+    unitsInPattern:
+    - unit: {fileID: 11400000, guid: 9041b2c17253a7646af1af2a81be35e4, type: 2}
+      position: {x: 0, y: 6}
+    - unit: {fileID: 11400000, guid: 750801c75ff353348933528fb2328ed1, type: 2}
+      position: {x: 0, y: 7}
+    - unit: {fileID: 11400000, guid: 7bd36a188a6b2124a9a39045c0ac43a2, type: 2}
+      position: {x: 1, y: 6}
