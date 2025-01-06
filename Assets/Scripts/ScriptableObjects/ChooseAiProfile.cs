@@ -71,7 +71,6 @@ public class ChooseAiProfile : ScriptableObject
 
         DeckData aiDecks = selectedProfile.aiDeckProfile;
 
-        Debug.Log($"Le deck choisit pour cette partie est {aiDecks.name}");
         return aiDecks;
     }
 }

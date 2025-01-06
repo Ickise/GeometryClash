@@ -39,7 +39,6 @@ public class AiManagerV2 : MonoBehaviour
 
     private DeckData deckData;
 
-    //isEnemy true = IA
     private void Start()
     {
         StartCoroutine(TestCoroutine());
@@ -341,8 +340,6 @@ public class AiManagerV2 : MonoBehaviour
 
     private IEnumerator DeployRandomUnitsFromPattern(DeckPattern pattern)
     {
-        Debug.Log("Début du déploiement d'unité");
-
         List<PatternUnit> temporaryUnits = new List<PatternUnit>(pattern.unitsInPattern);
 
         if (temporaryUnits == null || temporaryUnits.Count == 0)
@@ -353,6 +350,15 @@ public class AiManagerV2 : MonoBehaviour
 
         while (temporaryUnits.Count > 0)
         {
+            List<PatternUnit> deployableUnits = temporaryUnits
+                .FindAll(unit => unit.unit.cost <= InkManager.instance.enemyInk);
+
+            if (deployableUnits.Count == 0)
+            {
+                Debug.LogWarning("Aucune unité déployable avec l'encre disponible.");
+                yield return new WaitForSeconds(decisionTime);
+            }
+
             PatternUnit randomUnit = ChooseRandomUnitFromTemporaryList(temporaryUnits);
 
             if (randomUnit != null)
@@ -362,14 +368,7 @@ public class AiManagerV2 : MonoBehaviour
                     DeployUnit(randomUnit.unit, randomUnit.position);
 
                     temporaryUnits.Remove(randomUnit);
-
-                    yield return new WaitForSeconds(5f);
-                }
-                else
-                {
-                    Debug.Log(
-                        $"Unité trop chère : {randomUnit.unit.name}, coût : {randomUnit.unit.cost}, encre disponible : {InkManager.instance.enemyInk}");
-                    continue;
+                    yield return new WaitForSeconds(decisionTime);
                 }
             }
             else
@@ -382,16 +381,28 @@ public class AiManagerV2 : MonoBehaviour
         Debug.Log("Toutes les unités du pattern ont été déployées.");
 
         yield return new WaitForSeconds(decisionTime);
+        
+        switch (choosenColumn)
+        {
+            case Column.left:
+                gridManager.SendSquad(gridManager.IAleft);
+                break;
+            case Column.middle:
+                gridManager.SendSquad(gridManager.IAmiddle);
+                break;
+            case Column.right:
+                gridManager.SendSquad(gridManager.IAright);
+                break;
+        }
+        yield return new WaitForSeconds(decisionTime);
 
         InitializeColumnsWeight();
         CalculPhase();
-        StopAllCoroutines();
     }
 
     private void DeployUnit(UnitScriptable unit, Vector2 position)
     {
         gridManager.Spawning(unit, false, PlaceUnitInColumn(position));
-        Debug.Log($"Déploiement de l'unité {unit.name} à la position {position}");
     }
 
     private Vector2 PlaceUnitInColumn(Vector2 unitPosition)
