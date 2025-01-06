@@ -47,8 +47,9 @@ public class CollectionLibrary : MonoBehaviour
         cards.Clear();
     }
 
-    private void CreateCards()
+    public void CreateCards()
     {
+        DestroyCards();
         foreach (var elem in allUnits)
         {
             var current = Instantiate(cardShow, layout);
@@ -112,7 +113,6 @@ public class CollectionLibrary : MonoBehaviour
 
     private void ChangeOrderByData(TypeOfSort typeOfSort)
     {
-        DestroyCards();
         switch (typeOfSort)
         {
             case TypeOfSort.name:
@@ -138,7 +138,6 @@ public class CollectionLibrary : MonoBehaviour
 
     public void Unlock(UnitScriptable data)
     {
-        DestroyCards();
         data.isUnlocked = true;
         CreateCards();
     }

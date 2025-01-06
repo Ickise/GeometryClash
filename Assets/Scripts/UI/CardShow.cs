@@ -10,7 +10,9 @@ public class CardShow : MonoBehaviour
 {
     public UnitScriptable data;
     [SerializeField] private TMP_Text title;
+    [SerializeField] private TMP_Text level;
     [SerializeField] private Image sprite;
+    [SerializeField] private Image notif;
     [SerializeField] private GameObject lockImage;
     [SerializeField] private GameObject outlineImage;
     public Image logo;
@@ -30,6 +32,8 @@ public class CardShow : MonoBehaviour
         lockImage.SetActive(!data.isUnlocked && !inChest);
         bacgroundColor = GetComponent<Image>();
         title.text = $"{data.name}";
+        level.text = data.currentLevel.ToString();
+        notif.color = data.number>= data.needForLevel ? Color.red : Color.clear;
         outlineImage.SetActive(false);
         if(data.visual) sprite.sprite = data.visual;
         bacgroundColor.color = data.rarity switch
@@ -69,4 +73,5 @@ public class CardShow : MonoBehaviour
         }
         else pressTime = 0;
     }
+    
 }

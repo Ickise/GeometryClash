@@ -39,6 +39,7 @@ public class NewCardShow : MonoBehaviour
         if (!datas[index].isUnlocked) datas[index].isUnlocked = true;
         datas[index].number += number[index];
         card.SetInfo();
+        CollectionLibrary.manager.CreateCards();
         index++;
     }
     

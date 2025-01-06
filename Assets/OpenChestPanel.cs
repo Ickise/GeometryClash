@@ -18,6 +18,7 @@ public class OpenChestPanel : MonoBehaviour
     [SerializeField] private ItemChest itemPrefab;
     [SerializeField] public rarity level = rarity.normal;
     [SerializeField] public NewCardShow show;
+    private List<ItemChest> cards = new List<ItemChest>();
     void Start()
     {
         panel.SetActive(false);
@@ -68,6 +69,8 @@ public class OpenChestPanel : MonoBehaviour
     {
         Set();
         layout.gameObject.SetActive(false);
+        foreach (var c in cards) Destroy(c.gameObject);
+        cards.Clear();
         panel.SetActive(false);
     }
 
@@ -92,6 +95,7 @@ public class OpenChestPanel : MonoBehaviour
             num.Add(copies);
             current.data = CollectionLibrary.manager.allUnits[Random.Range(0, CollectionLibrary.manager.allUnits.Count)];
             units.Add(current.data);
+            cards.Add(current);
         }
         show.datas = units;
         show.number = num;
