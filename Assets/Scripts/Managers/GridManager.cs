@@ -14,6 +14,7 @@ public class GridManager : MonoBehaviour
     public Vector3Int currentTile;
     [SerializeField] public Vector2 previousMousePos;
     [SerializeField] public GameObject highLight;
+    [SerializeField] public GameObject placementPreview;
     [SerializeField] public Unit UnitPrefab;
     [SerializeField] public UnitScriptable testUnit;
     public CardUnit selected;
@@ -51,6 +52,7 @@ public class GridManager : MonoBehaviour
         else gridManager = this;
         grid = GetComponent<Grid>();
         highLight = Instantiate(highLight);
+        placementPreview = Instantiate(placementPreview);
     }
 
     private void Start()
@@ -131,9 +133,9 @@ public class GridManager : MonoBehaviour
 
     Vector3Int GetMousePosition()
     {
-        var mouseWorldPos = Camera.main.ScreenToWorldPoint(InputManager.manager.GetCurrentPos());
-        currentTile = grid.WorldToCell(mouseWorldPos);
-        return grid.WorldToCell(mouseWorldPos);
+        Ray ray = Camera.main.ScreenPointToRay(Inputs.manager.touch.screenPosition);
+        Vector3 worldPoint = ray.GetPoint(-ray.origin.z / ray.direction.z);
+        return grid.WorldToCell(worldPoint);
     }
 
     private void SelectSquad()
@@ -161,16 +163,33 @@ public class GridManager : MonoBehaviour
     {
         isDragingItem = selected;
         CheckEffects();
-        if (selected && playerTileMap.GetTile(GetMousePosition()))
+        if (selected)
         {
-            highLight.transform.position = GetMousePosition();
-            if (Inputs.manager.touch.phase == TouchPhase.Ended) SpawnSelected();
+            PlacementPreview();
+            if(playerTileMap.GetTile(GetMousePosition()))
+            {
+                highLight.transform.position = new Vector3(GetMousePosition().x , GetMousePosition().y , -2);
+                if (Inputs.manager.touch.phase == TouchPhase.Ended) SpawnSelected();
+            }
         }
-        else if (Inputs.manager.touch.phase == TouchPhase.Ended) selected = null;
+        else if (Inputs.manager.touch.phase == TouchPhase.Ended)
+        {
+            selected = null;
+            placementPreview.transform.position = new Vector3(100, 100, 100);
+            highLight.transform.position = new Vector3(100, 100, 100);
+        }
 
         if (cooldown > 0)
             cooldown -= Time.deltaTime;
         if (Inputs.manager.touch.phase == TouchPhase.Moved) SelectSquad();
+    }
+
+    private void PlacementPreview()
+    {
+        placementPreview.transform.position = Camera.main.ScreenToWorldPoint(InputManager.manager.GetCurrentPos());
+        var vector3 = placementPreview.transform.position;
+        vector3.z = -1;
+        placementPreview.transform.position = vector3;
     }
 
     private void CheckEffects()
@@ -194,9 +213,9 @@ public class GridManager : MonoBehaviour
         }
     }
 
-    private void SendSquad(List<Unit> squad)
+    public void SendSquad(List<Unit> squad)
     {
-        if (isDragingItem || selected) return;
+        if ((isDragingItem || selected) && squad[0].isPlayer) return;
         foreach (var unit in squad)
         {
             unit.squad = new List<Unit>(squad);
@@ -270,7 +289,7 @@ public class GridManager : MonoBehaviour
                 break;
         }
         highLight.transform.position = new Vector3(0, 0, 0);
-        selected = null;
+        if(isPlayer) selected = null;
     }
 
     public void ApplyEffectOnUnit(Unit unit, Vector3Int position, int columnIndex)

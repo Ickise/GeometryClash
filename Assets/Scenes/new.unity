@@ -1646,13 +1646,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67bde48b4704f4c4081ea734c581ebdc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  left: []
-  middle: []
-  right: []
   playerTileMap: {fileID: 1106570832}
   currentTile: {x: 0, y: 0, z: 0}
   previousMousePos: {x: 0, y: 0}
-  highLight: {fileID: 6421327242677721126, guid: e5117fa9adb759a46b5510c2bb3ed1ae, type: 3}
+  highLight: {fileID: 6421327242677721126, guid: 6cf34030bd9c86446b5e505e472fa3d1, type: 3}
+  placementPreview: {fileID: 6421327242677721126, guid: e5117fa9adb759a46b5510c2bb3ed1ae, type: 3}
   UnitPrefab: {fileID: 2363646898330805814, guid: 7ff70fb0e86779241aa9727d1768fd55, type: 3}
   testUnit: {fileID: 11400000, guid: cbefff5aee5c3ac42a317b0a58696cf8, type: 2}
   selected: {fileID: 0}
@@ -1665,6 +1663,12 @@ MonoBehaviour:
   - {fileID: 164683077}
   - {fileID: 2065018993}
   - {fileID: 1720385277}
+  left: []
+  middle: []
+  right: []
+  IAleft: []
+  IAmiddle: []
+  IAright: []
 --- !u!156049354 &357740491
 Grid:
   m_ObjectHideFlags: 0
@@ -3319,16 +3323,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 787a599ca9fc388438226e4ead57fafe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  effectActivationTimes:
+  - 20
+  - 40
+  - 40
   availableEffects:
   - {fileID: 11400000, guid: cb5375cd11376ed4e8efc0b2bf8364a6, type: 2}
   - {fileID: 11400000, guid: ea4848c68c28db24aa79ec60a058a118, type: 2}
   - {fileID: 11400000, guid: 7a8aa2ea7aeb93c40aa4ac304edc3569, type: 2}
   _effectUI: {fileID: 1655666127}
-  columnEffectsIsRevealed: 
-  effectActivationTimes:
-  - 20
-  - 40
-  - 40
 --- !u!4 &794204285
 Transform:
   m_ObjectHideFlags: 0
@@ -5457,11 +5460,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 708be34de3fc85942a622cafbd8311f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  data: {fileID: 11400000, guid: a6209c8704898c74e9997c0b8f141ea2, type: 2}
+  maxY: 6
+  totalColumns: 3
+  decisionTime: 3
+  currentAiTowers: []
+  currentPlayerTowers: []
   unitPrefab: {fileID: 2363646898330805814, guid: 7ff70fb0e86779241aa9727d1768fd55, type: 3}
-  grid: {fileID: 357740491}
-  enemyTileMap: {fileID: 169047012}
-  decisionInterval: 5
+  chooseAiProfile: {fileID: 0}
+  columnsWeight: []
 --- !u!114 &1379669504
 MonoBehaviour:
   m_ObjectHideFlags: 0
