@@ -5,10 +5,6 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "DeckData", menuName = "ScriptableObjects/Deck/DeckData")]
 public class DeckData : ScriptableObject
 {
-    //peut être ajouté quelque part ici le fait que tel pattern est choisi pour telle valeur
-
-    public List<UnitScriptable> units;
-
     public int level;
 
     public List<DeckPattern> patterns;

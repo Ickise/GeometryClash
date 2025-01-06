@@ -12,12 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7bdaac45728142a4983ecb585cf3dfe2, type: 3}
   m_Name: OffensivDeck
   m_EditorClassIdentifier: 
-  units:
-  - {fileID: 11400000, guid: 9041b2c17253a7646af1af2a81be35e4, type: 2}
-  - {fileID: 11400000, guid: 2a27341e273328c4497d0ec29fa54efa, type: 2}
-  - {fileID: 11400000, guid: d6cd38f6572ce444981ad3a0c1b8aa2d, type: 2}
-  - {fileID: 11400000, guid: 7bd36a188a6b2124a9a39045c0ac43a2, type: 2}
-  - {fileID: 11400000, guid: 346e90cdf706d3245a96b0af89cdceea, type: 2}
   level: 3
   patterns:
   - patternName: 0-10

@@ -172,9 +172,9 @@ public class GridManager : MonoBehaviour
         else if (selected)
         {
             PlacementPreview();
-            if(playerTileMap.GetTile(GetMousePosition()))
+            if (playerTileMap.GetTile(GetMousePosition()))
             {
-                highLight.transform.position = new Vector3(GetMousePosition().x , GetMousePosition().y , -2);
+                highLight.transform.position = new Vector3(GetMousePosition().x, GetMousePosition().y, -2);
                 if (Inputs.manager.touch.phase == TouchPhase.Ended) SpawnSelected();
             }
         }
@@ -252,12 +252,11 @@ public class GridManager : MonoBehaviour
     }
 
 
-
     bool CanBePlacedHere(Vector3 posToCheck)
     {
         return !(left.Find(x => x.transform.position == posToCheck) ||
-                middle.Find(x => x.transform.position == posToCheck) ||
-                right.Find(x => x.transform.position == posToCheck));
+                 middle.Find(x => x.transform.position == posToCheck) ||
+                 right.Find(x => x.transform.position == posToCheck));
     }
 
     public void Spawning(UnitScriptable unit, bool isPlayer = true, Vector2 position = default)
@@ -272,7 +271,7 @@ public class GridManager : MonoBehaviour
         current.gameObject.name = unit.name;
         current.data = unit;
         current.isPlayer = isPlayer;
-        ApplyEffectOnUnit(current, GetMousePosition(), 1);
+        //ApplyEffectOnUnit(current, GetMousePosition(), 1);
         switch (currentPos)
         {
             case < 0.5f:
@@ -288,9 +287,10 @@ public class GridManager : MonoBehaviour
                 else IAright.Add(current);
                 break;
         }
+
         highLight.transform.position = new Vector3(100, 100, 100);
         placementPreview.transform.position = new Vector3(100, 100, 100);
-        if(isPlayer) selected = null;
+        if (isPlayer) selected = null;
     }
 
     public void ApplyEffectOnUnit(Unit unit, Vector3Int position, int columnIndex)

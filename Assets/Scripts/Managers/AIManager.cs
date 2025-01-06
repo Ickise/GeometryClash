@@ -36,6 +36,7 @@ public class AiManagerV2 : MonoBehaviour
 
     private EffectManager effectManager;
     private GridManager gridManager;
+    private InkManager inkManager;
 
     private float proximityThreat = 0f;
     private float decisionTimeToDeployment = 0f;
@@ -59,6 +60,7 @@ public class AiManagerV2 : MonoBehaviour
     {
         effectManager = EffectManager.instance;
         gridManager = GridManager.gridManager;
+        inkManager = InkManager.instance;
 
         aIProfileData = chooseAiProfile.GetDrop();
         deckData = chooseAiProfile.GetDeck(aIProfileData);
@@ -404,11 +406,9 @@ public class AiManagerV2 : MonoBehaviour
             {
                 yield return
                     new WaitUntil(() =>
-                        randomUnit.unit.cost <= InkManager.instance.enemyInk);
-
-                DeployUnit(randomUnit.unit, randomUnit.position);
+                        randomUnit.unit.cost <= inkManager.enemyInk);
+                DeployUnit(randomUnit.unit, randomUnit.position); //Erreur ici 
                 temporaryUnits.Remove(randomUnit);
-
                 yield return new WaitForSeconds(0.3f);
             }
             else
