@@ -7,17 +7,11 @@ public class AiManagerV2 : MonoBehaviour
     [SerializeField, Header("Settings")] private int maxY = 6;
     [SerializeField] private int totalColumns = 3;
 
-    [SerializeField, Tooltip("Temps de décision pour choisir une autre unité lorsque l'IA n'a pas assez d'encre")]
-    private float decisionTimeToChangeUnit = 3f;
-
     [SerializeField, Tooltip("Temps de décision pour envoyer l'escouade")]
     private float decisionTimeToDeployment = 3f;
 
     [SerializeField, Tooltip("Temps de décision pour relancer le phase de choix de la colonne")]
     private float decisionTimeToChooseNewColumn = 3f;
-
-    [SerializeField, Tooltip("Temps de décision entre chaque placement d'unité")]
-    private float decisionTimeToPlaceUnit = 3f;
 
     [SerializeField, Header("References")] private List<Tower> currentAiTowers;
     [SerializeField] private List<Tower> currentPlayerTowers;
@@ -350,38 +344,24 @@ public class AiManagerV2 : MonoBehaviour
     {
         List<PatternUnit> temporaryUnits = new List<PatternUnit>(pattern.unitsInPattern);
 
-        if (temporaryUnits == null || temporaryUnits.Count == 0)
-        {
-            Debug.LogError("Pattern non valide ou vide");
-            yield break;
-        }
-
         while (temporaryUnits.Count > 0)
         {
-            List<PatternUnit> deployableUnits = temporaryUnits
-                .FindAll(unit => unit.unit.cost <= InkManager.instance.enemyInk);
-
-            if (deployableUnits.Count == 0)
-            {
-                Debug.LogWarning("Aucune unité déployable avec l'encre disponible.");
-                yield return new WaitForSeconds(decisionTimeToChangeUnit);
-            }
-
             PatternUnit randomUnit = ChooseRandomUnitFromTemporaryList(temporaryUnits);
 
             if (randomUnit != null)
             {
-                if (randomUnit.unit.cost <= InkManager.instance.enemyInk)
-                {
-                    DeployUnit(randomUnit.unit, randomUnit.position);
+                yield return
+                    new WaitUntil(() =>
+                        randomUnit.unit.cost <= InkManager.instance.enemyInk);
 
-                    temporaryUnits.Remove(randomUnit);
-                    yield return new WaitForSeconds(decisionTimeToPlaceUnit);
-                }
+                DeployUnit(randomUnit.unit, randomUnit.position);
+                temporaryUnits.Remove(randomUnit);
+
+                yield return new WaitForSeconds(0.1f);
             }
             else
             {
-                Debug.LogWarning("Aucune unité à déployer.");
+                Debug.LogWarning("Aucune unité valide sélectionnée pour déploiement.");
                 yield break;
             }
         }
