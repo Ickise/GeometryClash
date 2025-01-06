@@ -7,12 +7,20 @@ public class AiManagerV2 : MonoBehaviour
     [SerializeField, Header("Settings")] private int maxY = 6;
     [SerializeField] private int totalColumns = 3;
 
-    [SerializeField] private float decisionTime = 3f;
+    [SerializeField, Tooltip("Temps de décision pour choisir une autre unité lorsque l'IA n'a pas assez d'encre")]
+    private float decisionTimeToChangeUnit = 3f;
+
+    [SerializeField, Tooltip("Temps de décision pour envoyer l'escouade")]
+    private float decisionTimeToDeployment = 3f;
+
+    [SerializeField, Tooltip("Temps de décision pour relancer le phase de choix de la colonne")]
+    private float decisionTimeToChooseNewColumn = 3f;
+
+    [SerializeField, Tooltip("Temps de décision entre chaque placement d'unité")]
+    private float decisionTimeToPlaceUnit = 3f;
 
     [SerializeField, Header("References")] private List<Tower> currentAiTowers;
     [SerializeField] private List<Tower> currentPlayerTowers;
-
-    [SerializeField] public Unit unitPrefab;
 
     [SerializeField] private ChooseAiProfile chooseAiProfile;
 
@@ -356,7 +364,7 @@ public class AiManagerV2 : MonoBehaviour
             if (deployableUnits.Count == 0)
             {
                 Debug.LogWarning("Aucune unité déployable avec l'encre disponible.");
-                yield return new WaitForSeconds(decisionTime);
+                yield return new WaitForSeconds(decisionTimeToChangeUnit);
             }
 
             PatternUnit randomUnit = ChooseRandomUnitFromTemporaryList(temporaryUnits);
@@ -368,7 +376,7 @@ public class AiManagerV2 : MonoBehaviour
                     DeployUnit(randomUnit.unit, randomUnit.position);
 
                     temporaryUnits.Remove(randomUnit);
-                    yield return new WaitForSeconds(decisionTime);
+                    yield return new WaitForSeconds(decisionTimeToPlaceUnit);
                 }
             }
             else
@@ -380,8 +388,8 @@ public class AiManagerV2 : MonoBehaviour
 
         Debug.Log("Toutes les unités du pattern ont été déployées.");
 
-        yield return new WaitForSeconds(decisionTime);
-        
+        yield return new WaitForSeconds(decisionTimeToDeployment);
+
         switch (choosenColumn)
         {
             case Column.left:
@@ -394,7 +402,8 @@ public class AiManagerV2 : MonoBehaviour
                 gridManager.SendSquad(gridManager.IAright);
                 break;
         }
-        yield return new WaitForSeconds(decisionTime);
+
+        yield return new WaitForSeconds(decisionTimeToChooseNewColumn);
 
         InitializeColumnsWeight();
         CalculPhase();
