@@ -4,14 +4,19 @@ using UnityEngine;
 
 public class AiManagerV2 : MonoBehaviour
 {
-    [SerializeField, Header("Settings")] private int maxY = 6;
-    [SerializeField] private int totalColumns = 3;
+    [SerializeField, Header("Settings")] private int totalColumns = 3;
 
-    [SerializeField, Tooltip("Temps de décision pour envoyer l'escouade")]
-    private float decisionTimeToDeployment = 3f;
+    [SerializeField, Tooltip("Temps de décision minimum pour envoyer l'escouade")]
+    private float minDecisionTimeToDeployment = 0.1f;
 
-    [SerializeField, Tooltip("Temps de décision pour relancer le phase de choix de la colonne")]
-    private float decisionTimeToChooseNewColumn = 3f;
+    [SerializeField, Tooltip("Temps de décision maximum pour envoyer l'escouade")]
+    private float maxDecisionTimeToDeployment = 3f;
+
+    [SerializeField, Tooltip("Temps de décision minimum pour relancer le phase de choix de la colonne")]
+    private float minDecisionTimeToChooseNewColumn = 0.1f;
+
+    [SerializeField, Tooltip("Temps de décision maximum pour relancer le phase de choix de la colonne")]
+    private float maxDecisionTimeToChooseNewColumn = 3f;
 
     [SerializeField, Header("References")] private List<Tower> currentAiTowers;
     [SerializeField] private List<Tower> currentPlayerTowers;
@@ -31,6 +36,8 @@ public class AiManagerV2 : MonoBehaviour
     private GridManager gridManager;
 
     private float proximityThreat = 0f;
+    private float decisionTimeToDeployment = 0f;
+    private float decisionTimeToChooseNewColumn = 0f;
 
     private int menace;
     private int activeResponse;
@@ -43,7 +50,7 @@ public class AiManagerV2 : MonoBehaviour
 
     private void Start()
     {
-        StartCoroutine(TestCoroutine());
+        StartCoroutine(StartPhases());
     }
 
     private void Initialize()
@@ -75,6 +82,11 @@ public class AiManagerV2 : MonoBehaviour
 
         choosenColumn = SwitchColumn(ChooseColumn());
         Debug.Log(choosenColumn);
+
+        decisionTimeToDeployment = Random.Range(minDecisionTimeToDeployment, maxDecisionTimeToDeployment);
+
+        decisionTimeToChooseNewColumn =
+            Random.Range(minDecisionTimeToChooseNewColumn, maxDecisionTimeToChooseNewColumn);
         ExecuteDeploymentPhase(columnsWeight[ChooseColumn()]);
     }
 
@@ -319,10 +331,10 @@ public class AiManagerV2 : MonoBehaviour
     {
         if (temporaryUnits == null || temporaryUnits.Count == 0)
         {
-            Debug.LogError("Liste temporaire vide ou non valide");
+            Debug.LogWarning("La liste des unités est vide ou nulle.");
             return null;
         }
-
+        
         int randomIndex = Random.Range(0, temporaryUnits.Count);
         return temporaryUnits[randomIndex];
     }
@@ -347,7 +359,7 @@ public class AiManagerV2 : MonoBehaviour
         while (temporaryUnits.Count > 0)
         {
             PatternUnit randomUnit = ChooseRandomUnitFromTemporaryList(temporaryUnits);
-
+            
             if (randomUnit != null)
             {
                 yield return
@@ -357,7 +369,7 @@ public class AiManagerV2 : MonoBehaviour
                 DeployUnit(randomUnit.unit, randomUnit.position);
                 temporaryUnits.Remove(randomUnit);
 
-                yield return new WaitForSeconds(0.1f);
+                yield return new WaitForSeconds(0.3f);
             }
             else
             {
@@ -367,9 +379,21 @@ public class AiManagerV2 : MonoBehaviour
         }
 
         Debug.Log("Toutes les unités du pattern ont été déployées.");
-
         yield return new WaitForSeconds(decisionTimeToDeployment);
+        SendSquadInColumn();
+        yield return new WaitForSeconds(decisionTimeToChooseNewColumn);
 
+        InitializeColumnsWeight();
+        CalculPhase();
+    }
+
+    private void DeployUnit(UnitScriptable unit, Vector2 position)
+    {
+        gridManager.Spawning(unit, false, PlaceUnitInColumn(position));
+    }
+
+    private void SendSquadInColumn()
+    {
         switch (choosenColumn)
         {
             case Column.left:
@@ -382,16 +406,6 @@ public class AiManagerV2 : MonoBehaviour
                 gridManager.SendSquad(gridManager.IAright);
                 break;
         }
-
-        yield return new WaitForSeconds(decisionTimeToChooseNewColumn);
-
-        InitializeColumnsWeight();
-        CalculPhase();
-    }
-
-    private void DeployUnit(UnitScriptable unit, Vector2 position)
-    {
-        gridManager.Spawning(unit, false, PlaceUnitInColumn(position));
     }
 
     private Vector2 PlaceUnitInColumn(Vector2 unitPosition)
@@ -414,9 +428,9 @@ public class AiManagerV2 : MonoBehaviour
         return position;
     }
 
-    private IEnumerator TestCoroutine()
+    private IEnumerator StartPhases()
     {
-        yield return new WaitForSeconds(5f);
+        yield return new WaitForSeconds(0.5f);
         Initialize();
     }
 }

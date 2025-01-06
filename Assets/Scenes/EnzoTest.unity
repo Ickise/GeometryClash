@@ -1475,12 +1475,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 708be34de3fc85942a622cafbd8311f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxY: 6
   totalColumns: 3
-  decisionTimeToChangeUnit: 3
-  decisionTimeToDeployment: 3
-  decisionTimeToChooseNewColumn: 3
-  decisionTimeToPlaceUnit: 3
+  minDecisionTimeToDeployment: 0.1
+  maxDecisionTimeToDeployment: 2
+  minDecisionTimeToChooseNewColumn: 0.1
+  maxDecisionTimeToChooseNewColumn: 2
   currentAiTowers:
   - {fileID: 436312960}
   - {fileID: 1739824050}
