@@ -18,10 +18,11 @@ public int shots;
 public float RechargeTime;
 public Ability ability;
 public rarity rarity;
-public int level;
+public int currentLevel;
+public int maxLevel;
 public Sprite visual;
 public bool isUnlocked;
 public bool alwaysUnlocked;
 public string note;
-public string note2;
+public string noteDev;
 }

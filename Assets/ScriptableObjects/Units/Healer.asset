@@ -25,9 +25,10 @@ MonoBehaviour:
   RechargeTime: 2.5
   ability: 3
   rarity: 3
-  level: 3
+  currentLevel: 1
+  maxLevel: 3
   visual: {fileID: 21300000, guid: c2a6b3485e1e21242b85caee553255eb, type: 3}
-  isUnlocked: 1
-  alwaysUnlocked: 1
-  note: 
-  note2: 
+  isUnlocked: 0
+  alwaysUnlocked: 0
+  note: 1 Heal available for 30 Life for a Unit in Squad, recharges in 3 seconds
+  noteDev: 

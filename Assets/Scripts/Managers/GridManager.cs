@@ -163,7 +163,7 @@ public class GridManager : MonoBehaviour
     {
         isDragingItem = selected;
         CheckEffects();
-        if (selected && Inputs.manager.touch.phase == TouchPhase.Ended)
+        if (selected && Inputs.manager.touch.phase == TouchPhase.Ended && !playerTileMap.GetTile(GetMousePosition()))
         {
             selected = null;
             placementPreview.transform.position = new Vector3(100, 100, 100);

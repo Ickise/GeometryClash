@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Unit : MonoBehaviour, IDamageable
 {
@@ -20,6 +21,7 @@ public class Unit : MonoBehaviour, IDamageable
     public Column col;
     public List<Unit> squad;
     private IDamageable target;
+    [SerializeField] private Slider lifeSlider;
 
 
     private void Start()
@@ -30,6 +32,9 @@ public class Unit : MonoBehaviour, IDamageable
         if(data.visual) sprite.sprite = data.visual;
         sprite.color = isPlayer ? Color.blue : Color.red;
         canGo = false;
+        lifeSlider.maxValue = life;
+        lifeSlider.value = life;
+        UpdateLifeUI();
     }
 
     public  void ResetTarget(bool resetCanGo = true)
@@ -82,8 +87,9 @@ public class Unit : MonoBehaviour, IDamageable
 
     public void TakeDamage(float damage)
     {
-        life -= damage;
         if(data.ability != Ability.Shield && squad.Any(x => x.data.ability == Ability.Shield)) squad.Find(x => x.data.ability == Ability.Shield).TakeDamage(damage);
+        life -= damage;
+        UpdateLifeUI();
         if (life <= 0) Death();
         switch (data.ability)
         {
@@ -101,10 +107,16 @@ public class Unit : MonoBehaviour, IDamageable
             default:
                 throw new ArgumentOutOfRangeException();
         }
+        
+    }
 
-        var color = sprite.color;
-        color.a = life / data.life;
-        sprite.color = color;
+    private void UpdateLifeUI()
+    {
+        lifeSlider.gameObject.SetActive(!(life >= data.life));
+        lifeSlider.value = life;
+        if(life >= data.life- data.life*0.1f) lifeSlider.fillRect.gameObject.GetComponent<Image>().color = Color.green;
+        else if(life >= data.life/2) lifeSlider.fillRect.gameObject.GetComponent<Image>().color = Color.yellow;
+        else lifeSlider.fillRect.gameObject.GetComponent<Image>().color = Color.red;
     }
 
     void Death()

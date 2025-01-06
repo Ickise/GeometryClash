@@ -17,11 +17,19 @@ public class CollectionLibrary : MonoBehaviour
     [SerializeField] private Transform layout;
     
     [Header("Type Image")]
-    [SerializeField] private List<TypeImage> typeImage ; 
+    [SerializeField] private List<TypeImage> typeImage ;
+
+    public static CollectionLibrary manager;
     
     private void Awake()
     {
+        if (manager == null) manager = this;
         CreateCards();
+        SortByRarity();
+    }
+
+    private void Start()
+    {
         if(!PlayerInfo.instance) return;
         PlayerInfo.instance.deck.Clear();
         for (var i = 0; i < 6; i++)
@@ -29,7 +37,6 @@ public class CollectionLibrary : MonoBehaviour
             if(PlayerPrefs.HasKey($"Card{i}")) PlayerInfo.instance.deck.Add(allUnits.Find(x => x.name == PlayerPrefs.GetString($"Card{i}")));
         }
     }
-    
 
     private void DestroyCards()
     {
@@ -45,6 +52,7 @@ public class CollectionLibrary : MonoBehaviour
         foreach (var elem in allUnits)
         {
             var current = Instantiate(cardShow, layout);
+            if (elem.alwaysUnlocked) elem.isUnlocked = true;
             current.data = elem;
             current.name = elem.name;
             current.logo.sprite = typeImage.Find((x) => x.type == elem.type).sprite;
@@ -70,7 +78,7 @@ public class CollectionLibrary : MonoBehaviour
     [ContextMenu("AddTest")]
     private void AddTest()
     {
-        DeckManager.Deck.AddUnit(allUnits[Random.Range(0, allUnits.Count)]);
+        Unlock(cards[cards.Count-2].data);
     }
 
 
@@ -125,6 +133,13 @@ public class CollectionLibrary : MonoBehaviour
             default:
                 throw new ArgumentOutOfRangeException(nameof(typeOfSort), typeOfSort, null);
         }
+        CreateCards();
+    }
+
+    public void Unlock(UnitScriptable data)
+    {
+        DestroyCards();
+        data.isUnlocked = true;
         CreateCards();
     }
 }
