@@ -25,9 +25,10 @@ MonoBehaviour:
   RechargeTime: -1
   ability: 0
   rarity: 0
-  level: 3
+  currentLevel: 1
+  maxLevel: 3
   visual: {fileID: 21300000, guid: a794e368f8456cd4ab233b32620d9e89, type: 3}
-  isUnlocked: 1
+  isUnlocked: 0
   alwaysUnlocked: 1
   note: X
-  note2: 
+  noteDev: 

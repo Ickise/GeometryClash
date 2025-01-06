@@ -10,24 +10,25 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 529d07b2fff17644e80168b5bfb2e98b, type: 3}
-  m_Name: HybridPiercing
+  m_Name: Tank
   m_EditorClassIdentifier: 
-  name: HybridPiercing
-  type: 0
-  cost: 6
-  life: 120
-  attack: 23
-  attackSpeed: 2.5
-  attackDistance: 2
+  name: Tank
+  type: 1
+  cost: 5
+  life: 140
+  attack: 13
+  attackSpeed: 1.7
+  attackDistance: 1
   AttackArea: {x: 1, y: 1}
-  moveSpeed: 16
+  moveSpeed: 11
   shots: -1
   RechargeTime: -1
   ability: 0
-  rarity: 2
-  level: 3
+  rarity: 0
+  currentLevel: 1
+  maxLevel: 3
   visual: {fileID: 0}
-  isUnlocked: 1
+  isUnlocked: 0
   alwaysUnlocked: 1
   note: X
-  note2: 
+  noteDev: 
