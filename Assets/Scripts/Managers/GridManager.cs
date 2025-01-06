@@ -232,8 +232,21 @@ public class GridManager : MonoBehaviour
         Spawning(selected.data);
     }
 
+
+
+    bool CanBePlacedHere(Vector3 posToCheck)
+    {
+        return !(left.Find(x => x.transform.position == posToCheck) ||
+                middle.Find(x => x.transform.position == posToCheck) ||
+                right.Find(x => x.transform.position == posToCheck));
+    }
+
     public void Spawning(UnitScriptable unit, bool isPlayer = true, Vector2 position = default)
     {
+        InkManager.instance.DecreaseInk(unit.cost);
+        cooldown = 0.5f;
+        var currentPos = isPlayer ? highLight.transform.position.x : position.x;
+        if (!CanBePlacedHere(highLight.transform.position)) return;
         var current = isPlayer
             ? Instantiate(UnitPrefab, highLight.transform.position, Quaternion.identity)
             : Instantiate(UnitPrefab, position, Quaternion.identity);
@@ -241,9 +254,6 @@ public class GridManager : MonoBehaviour
         current.data = unit;
         current.isPlayer = isPlayer;
         ApplyEffectOnUnit(current, GetMousePosition(), 1);
-        InkManager.instance.DecreaseInk(unit.cost);
-        cooldown = 0.5f;
-        var currentPos = isPlayer ? highLight.transform.position.x : position.x;
         switch (currentPos)
         {
             case < 0.5f:
@@ -259,7 +269,7 @@ public class GridManager : MonoBehaviour
                 else IAright.Add(current);
                 break;
         }
-
+        highLight.transform.position = new Vector3(0, 0, 0);
         selected = null;
     }
 
