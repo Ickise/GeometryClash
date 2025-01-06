@@ -11,7 +11,7 @@ using Random = UnityEngine.Random;
 
 public class CollectionLibrary : MonoBehaviour
 {
-    [SerializeField]private List<UnitScriptable> allUnits = new();
+    [SerializeField]internal List<UnitScriptable> allUnits = new();
     private List<CardShow> cards = new();
     [SerializeField] private CardShow cardShow;
     [SerializeField] private Transform layout;

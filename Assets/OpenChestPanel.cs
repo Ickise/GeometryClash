@@ -5,6 +5,7 @@ using DG.Tweening;
 using UnityEngine;
 using UnityEngine.PlayerLoop;
 using UnityEngine.UI;
+using Random = UnityEngine.Random;
 
 public class OpenChestPanel : MonoBehaviour
 {
@@ -12,7 +13,11 @@ public class OpenChestPanel : MonoBehaviour
     [SerializeField] private Image background;
     [SerializeField] private Image logo;
     [SerializeField] private Button btn;
+    [SerializeField] private Transform layout;
     private bool opening;
+    [SerializeField] private ItemChest itemPrefab;
+    [SerializeField] public rarity level = rarity.normal;
+    [SerializeField] public NewCardShow show;
     void Start()
     {
         panel.SetActive(false);
@@ -22,6 +27,8 @@ public class OpenChestPanel : MonoBehaviour
     public void Set()
     {
         btn.gameObject.SetActive(false);
+        layout.gameObject.SetActive(false);
+        show.gameObject.SetActive(false);
         logo.color = Color.black;
         background.transform.DOScale(1, 0);
     }
@@ -41,7 +48,13 @@ public class OpenChestPanel : MonoBehaviour
         logo.DOColor(Color.white, 3);
         yield return new WaitForSeconds(2);
         background.transform.DOScale(0, 1);
+        yield return new WaitForSeconds(1.25f);
         opening = false;
+        panel.SetActive(true);
+        ItemSelection();
+        layout.gameObject.SetActive(true);
+        show.gameObject.SetActive(true);
+        show.Set();
         btn.gameObject.SetActive(true);
     }
 
@@ -54,6 +67,33 @@ public class OpenChestPanel : MonoBehaviour
     void ChagePanel()
     {
         Set();
+        layout.gameObject.SetActive(false);
         panel.SetActive(false);
+    }
+
+    private void ItemSelection()
+    {
+        var units =new List<UnitScriptable>();
+        var num =new List<int>();
+        var max = level switch
+        {
+            rarity.normal => 2,
+            rarity.rare => 4,
+            rarity.epic => 6,
+            rarity.legendary => 10,
+            _ => 0
+        };
+        var element = Random.Range(1, max);
+        for (var i = 0; i <= element; i++)
+        {
+            var copies = Random.Range(1, 3);
+            var current = Instantiate(itemPrefab, layout);
+            current.number = copies;
+            num.Add(copies);
+            current.data = CollectionLibrary.manager.allUnits[Random.Range(0, CollectionLibrary.manager.allUnits.Count)];
+            units.Add(current.data);
+        }
+        show.datas = units;
+        show.number = num;
     }
 }

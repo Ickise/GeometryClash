@@ -18,10 +18,16 @@ public class CardShow : MonoBehaviour
     public bool isSelected;
     float pressTime;
     private bool timerGO;
+    public bool inChest;
     [HideInInspector]public bool showingInfo;
     void Start()
     {
-        lockImage.SetActive(!data.isUnlocked);
+        SetInfo();
+    }
+
+    public void SetInfo()
+    {
+        lockImage.SetActive(!data.isUnlocked && !inChest);
         bacgroundColor = GetComponent<Image>();
         title.text = $"{data.name}";
         outlineImage.SetActive(false);
@@ -35,12 +41,13 @@ public class CardShow : MonoBehaviour
             _ => bacgroundColor.color
         };
         logo.color = bacgroundColor.color;
-        GetComponent<Button>().interactable = data.isUnlocked;
+        GetComponent<Button>().interactable = data.isUnlocked || inChest;
     }
+
     public void Select()
     {
         timerGO = false;
-        if(showingInfo) return;
+        if(showingInfo || inChest) return;
         if(!DeckManager.Deck || !data.isUnlocked)return;
         if (!isSelected) DeckManager.Deck.AddUnit(data);
         else DeckManager.Deck.RemoveUnit(data);
