@@ -1,6 +1,8 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class AiManagerV2 : MonoBehaviour
 {
@@ -87,7 +89,7 @@ public class AiManagerV2 : MonoBehaviour
 
         decisionTimeToChooseNewColumn =
             Random.Range(minDecisionTimeToChooseNewColumn, maxDecisionTimeToChooseNewColumn);
-        ExecuteDeploymentPhase(columnsWeight[ChooseColumn()]);
+        ExecuteDeploymentPhase();
     }
 
     private void InitializeColumnsWeight()
@@ -287,16 +289,6 @@ public class AiManagerV2 : MonoBehaviour
         }
     }
 
-    private void AddColumnsWeightValue(float value, int index)
-    {
-        columnsWeight[index] += value;
-    }
-
-    private void RemoveColumnsWeightValue(float value, int index)
-    {
-        columnsWeight[index] -= value;
-    }
-
     private int ChooseColumn()
     {
         int index = 0;
@@ -315,17 +307,65 @@ public class AiManagerV2 : MonoBehaviour
         return index;
     }
 
-    private DeckPattern ChoosePattern(float value, DeckData deckData)
+    private DeckPattern ChoosePattern(DeckData deckData, float weight)
     {
         if (deckData.patterns == null || deckData.patterns.Count == 0)
         {
-            Debug.LogError("Il n'y a pas de pattern dans le deck vérifier le Scriptable Object");
+            Debug.LogError("Il n'y a pas de pattern dans le deck. Vérifiez le ScriptableObject.");
             return null;
         }
 
-        int index = Random.Range(0, deckData.patterns.Count); //Mathf.Clamp(Mathf.FloorToInt(value / 10f), 0, deckData.patterns.Count - 1)
-        return deckData.patterns[index];
+        List<DeckPattern> patterns = deckData.patterns;
+        Dictionary<DeckPattern, float> patternWeights = new Dictionary<DeckPattern, float>();
+
+        foreach (DeckPattern pattern in patterns)
+        {
+            float mainRangeChance = 60f;
+            float neighborRangeChance = 10f;
+            float otherRangeChance = 5f;
+
+            if (weight >= pattern.weightRange.x && weight <= pattern.weightRange.y)
+            {
+                patternWeights[pattern] = mainRangeChance;
+            }
+            else if (Math.Abs(weight - pattern.weightRange.x) <= 10 || Math.Abs(weight - pattern.weightRange.y) <= 10)
+            {
+                patternWeights[pattern] = neighborRangeChance;
+            }
+            else
+            {
+                patternWeights[pattern] = otherRangeChance;
+            }
+        }
+
+        float totalWeight = 0;
+        foreach (var weightValue in patternWeights.Values)
+        {
+            totalWeight += weightValue;
+        }
+
+        float randomValue = Random.Range(0, totalWeight);
+
+        // Debug.Log($"le total weight {totalWeight}");
+        // Debug.Log($"la random value {randomValue}");
+
+        float cumulativeWeight = 0;
+
+        foreach (var entry in patternWeights)
+        {
+            cumulativeWeight += entry.Value;
+            //  Debug.Log($"la cumulative weight {cumulativeWeight}");
+
+            if (randomValue <= cumulativeWeight)
+            {
+                Debug.Log(entry.Key.patternName);
+                return entry.Key;
+            }
+        }
+
+        return null;
     }
+
 
     private PatternUnit ChooseRandomUnitFromTemporaryList(List<PatternUnit> temporaryUnits)
     {
@@ -334,14 +374,14 @@ public class AiManagerV2 : MonoBehaviour
             Debug.LogWarning("La liste des unités est vide ou nulle.");
             return null;
         }
-        
+
         int randomIndex = Random.Range(0, temporaryUnits.Count);
         return temporaryUnits[randomIndex];
     }
 
-    private void ExecuteDeploymentPhase(float calculatedValue)
+    private void ExecuteDeploymentPhase()
     {
-        DeckPattern selectedPattern = ChoosePattern(calculatedValue, deckData);
+        DeckPattern selectedPattern = ChoosePattern(deckData, columnsWeight[ChooseColumn()]);
 
         if (selectedPattern == null)
         {
@@ -359,7 +399,7 @@ public class AiManagerV2 : MonoBehaviour
         while (temporaryUnits.Count > 0)
         {
             PatternUnit randomUnit = ChooseRandomUnitFromTemporaryList(temporaryUnits);
-            
+
             if (randomUnit != null)
             {
                 yield return
@@ -426,6 +466,16 @@ public class AiManagerV2 : MonoBehaviour
         }
 
         return position;
+    }
+
+    private void AddColumnsWeightValue(float value, int index)
+    {
+        columnsWeight[index] += value;
+    }
+
+    private void RemoveColumnsWeightValue(float value, int index)
+    {
+        columnsWeight[index] -= value;
     }
 
     private IEnumerator StartPhases()

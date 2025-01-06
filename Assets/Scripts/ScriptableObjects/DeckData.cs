@@ -19,6 +19,8 @@ public class DeckPattern
 {
     public string patternName;
     public List<PatternUnit> unitsInPattern;
+    
+    public Vector2 weightRange;
 }
 
 [Serializable]
