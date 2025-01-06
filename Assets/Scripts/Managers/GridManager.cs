@@ -133,9 +133,9 @@ public class GridManager : MonoBehaviour
 
     Vector3Int GetMousePosition()
     {
-        Ray ray = Camera.main.ScreenPointToRay(Inputs.manager.touch.screenPosition);
-        Vector3 worldPoint = ray.GetPoint(-ray.origin.z / ray.direction.z);
-        return grid.WorldToCell(worldPoint);
+        Vector3 worldPoint = Camera.main.ScreenToWorldPoint(Inputs.manager.touch.screenPosition);
+        Vector3Int v = Vector3Int.FloorToInt(worldPoint);
+        return grid.WorldToCell(v);
     }
 
     private void SelectSquad()
@@ -163,7 +163,13 @@ public class GridManager : MonoBehaviour
     {
         isDragingItem = selected;
         CheckEffects();
-        if (selected)
+        if (selected && Inputs.manager.touch.phase == TouchPhase.Ended)
+        {
+            selected = null;
+            placementPreview.transform.position = new Vector3(100, 100, 100);
+            highLight.transform.position = new Vector3(100, 100, 100);
+        }
+        else if (selected)
         {
             PlacementPreview();
             if(playerTileMap.GetTile(GetMousePosition()))
@@ -171,12 +177,6 @@ public class GridManager : MonoBehaviour
                 highLight.transform.position = new Vector3(GetMousePosition().x , GetMousePosition().y , -2);
                 if (Inputs.manager.touch.phase == TouchPhase.Ended) SpawnSelected();
             }
-        }
-        else if (Inputs.manager.touch.phase == TouchPhase.Ended)
-        {
-            selected = null;
-            placementPreview.transform.position = new Vector3(100, 100, 100);
-            highLight.transform.position = new Vector3(100, 100, 100);
         }
 
         if (cooldown > 0)
@@ -288,7 +288,8 @@ public class GridManager : MonoBehaviour
                 else IAright.Add(current);
                 break;
         }
-        highLight.transform.position = new Vector3(0, 0, 0);
+        highLight.transform.position = new Vector3(100, 100, 100);
+        placementPreview.transform.position = new Vector3(100, 100, 100);
         if(isPlayer) selected = null;
     }
 
