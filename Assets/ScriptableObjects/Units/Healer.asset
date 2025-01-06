@@ -26,6 +26,8 @@ MonoBehaviour:
   ability: 3
   rarity: 3
   currentLevel: 1
+  number: 0
+  needForLevel: 10
   maxLevel: 3
   visual: {fileID: 21300000, guid: c2a6b3485e1e21242b85caee553255eb, type: 3}
   isUnlocked: 0

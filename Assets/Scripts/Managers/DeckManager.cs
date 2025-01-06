@@ -22,6 +22,10 @@ public class DeckManager : MonoBehaviour
     [SerializeField] private Image infoPanel;
     [SerializeField] private Image infoLogo;
     [SerializeField] private TMP_Text infoType;
+    [SerializeField] private TMP_Text cardLevelText;
+    [SerializeField] private TMP_Text cardLevelSliderText;
+    [SerializeField] private Button levelUpBtn;
+    [SerializeField] private Slider levelUpSlider;
     
     public static DeckManager Deck { get; private set; }
     private void Awake()
@@ -89,11 +93,33 @@ public class DeckManager : MonoBehaviour
         var output = card.data.type.ToString().Substring(0, 1).ToUpper() + card.data.type.ToString().Substring(1).ToLower();
         infoType.text = output;
         infoText.text = $"Name : {card.data.name} \n Cost :{card.data.cost}$  \n Life : {card.data.life} \n Speed : {card.data.moveSpeed} \n Attack : {card.data.attack} \n Attack Range : {card.data.AttackArea} \n Attack Distance : {card.data.attackDistance} \n  Attack Speed : {card.data.attackSpeed}\n Abilities : {card.data.ability + " " + card.data.note} ";
+        var max = card.data.currentLevel == card.data.maxLevel;
+        levelUpBtn.gameObject.SetActive(!max);
+        levelUpSlider.gameObject.SetActive(!max);
+        cardLevelSliderText.gameObject.SetActive(!max);
+        levelUpBtn.interactable = card.data.number >= card.data.needForLevel;
+        levelUpBtn.GetComponentInChildren<TMP_Text>().text = "Level Up fro 500G";
+        levelUpSlider.value = card.data.number >= card.data.needForLevel
+            ? levelUpSlider.maxValue
+            : (float)card.data.number / card.data.needForLevel;
+        cardLevelSliderText.text = $"{card.data.number} / {card.data.needForLevel}";
+        cardLevelText.text = card.data.currentLevel.ToString(); 
     }
 
     public void HideCardInfo()
     {
         selectedCard.showingInfo = false;
         selectedCard = null;
+    }
+    
+    public void LevelUp()
+    {
+        var data = selectedCard.data;
+        if (data.number < data.needForLevel || data.currentLevel >= data.maxLevel) return;
+        data.currentLevel++;
+        data.number -= data.needForLevel;
+        data.needForLevel *= 2;
+        CollectionLibrary.manager.CreateCards();
+        ShowCardInfo(selectedCard);
     }
 }

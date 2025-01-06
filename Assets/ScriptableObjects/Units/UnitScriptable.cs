@@ -19,6 +19,8 @@ public float RechargeTime;
 public Ability ability;
 public rarity rarity;
 public int currentLevel;
+public int number;
+public int needForLevel;
 public int maxLevel;
 public Sprite visual;
 public bool isUnlocked;

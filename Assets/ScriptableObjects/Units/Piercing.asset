@@ -26,9 +26,11 @@ MonoBehaviour:
   ability: 0
   rarity: 2
   currentLevel: 1
+  number: 0
+  needForLevel: 10
   maxLevel: 3
   visual: {fileID: 0}
   isUnlocked: 0
   alwaysUnlocked: 0
-  note: X
+  note: 
   noteDev: 

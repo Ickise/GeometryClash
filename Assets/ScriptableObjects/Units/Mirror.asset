@@ -26,9 +26,11 @@ MonoBehaviour:
   ability: 2
   rarity: 3
   currentLevel: 1
+  number: 0
+  needForLevel: 10
   maxLevel: 3
   visual: {fileID: 21300000, guid: 4c12b5f5d85e2e241a8a79c889fd77fc, type: 3}
-  isUnlocked: 1
+  isUnlocked: 0
   alwaysUnlocked: 0
   note: All units damaging this unit take 30% damage from their own attack as well
   noteDev: 
