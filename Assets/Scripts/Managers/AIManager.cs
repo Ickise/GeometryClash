@@ -323,7 +323,7 @@ public class AiManagerV2 : MonoBehaviour
             return null;
         }
 
-        int index = Mathf.Clamp(Mathf.FloorToInt(value / 10f), 0, deckData.patterns.Count - 1);
+        int index = Random.Range(0, deckData.patterns.Count); //Mathf.Clamp(Mathf.FloorToInt(value / 10f), 0, deckData.patterns.Count - 1)
         return deckData.patterns[index];
     }
 
