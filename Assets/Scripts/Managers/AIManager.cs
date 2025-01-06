@@ -32,8 +32,6 @@ public class AiManagerV2 : MonoBehaviour
 
     private List<Transform> currentAiTowersTransforms;
 
-    private List<IEffect> columnEffects;
-
     private EffectManager effectManager;
     private GridManager gridManager;
     private InkManager inkManager;
@@ -187,6 +185,7 @@ public class AiManagerV2 : MonoBehaviour
         }
 
         AddColumnsWeightValue(addValue, towerIndex);
+       // Debug.Log($"Add value aIWallLifeModifier ou playerWallLifeModifier {addValue} + {towerIndex}");
     }
 
     private bool ColumnIsRevealed(int columnIndex)
@@ -219,26 +218,15 @@ public class AiManagerV2 : MonoBehaviour
             }
 
             AddColumnsWeightValue(aIProfileData.enemyInColumnModifier, i);
+           // Debug.Log($"Add value aIProfileData.enemyInColumnModifier {aIProfileData.enemyInColumnModifier} + {i}");
         }
-    }
-
-    private bool IsConditionalEffect(int columnIndex)
-    {
-        columnEffects = effectManager.columnEffects;
-
-        if (!columnEffects[columnIndex].IsConditional())
-        {
-            return false;
-        }
-
-        return true;
     }
 
     private void AdjustWeightConditionalEffectComplete()
     {
         for (int i = 0; i < totalColumns; i++)
         {
-            if (!IsConditionalEffect(i))
+            if (!effectManager.columnEffects[i].IsConditional())
             {
                 //  Debug.Log($"La colonne {columnEffects[i]} n'a pas un effet conditionnel");
                 return;
@@ -249,18 +237,24 @@ public class AiManagerV2 : MonoBehaviour
                 // Debug.Log(
                 //       $"La colonne {columnEffects[i]} a gagné des points puisque son effet est conditionnel mais pas débloqué par joueur et IA");
                 AddColumnsWeightValue(aIProfileData.conditionalEffectUncompleteModifier, i);
+               // Debug.Log(
+                  //  $"Add value aIProfileData.conditionalEffectUncompleteModifier {aIProfileData.conditionalEffectUncompleteModifier} + {i}");
             }
             else if (gridManager.EffectInCol(SwitchColumn(i), true))
             {
                 //   Debug.Log(
                 //       $"La colonne {columnEffects[i]} a gagné des points puisque son effet est condtionnel et complété par l'IA");
                 AddColumnsWeightValue(aIProfileData.aIConditionalEffectCompleteModifier, i);
+              //  Debug.Log(
+                   // $"Add value aIProfileData.aIConditionalEffectCompleteModifier {aIProfileData.aIConditionalEffectCompleteModifier} + {i}");
             }
             else if (gridManager.EffectInCol(SwitchColumn(i)))
             {
                 //   Debug.Log(
                 //       $"La colonne {columnEffects[i]} a perdu des points puisque son effet est condtionnel mais complété par le joueur");
                 RemoveColumnsWeightValue(aIProfileData.playerConditionalEffectCompleteModifier, i);
+               // Debug.Log(
+               //     $"Remove value aIProfileData.playerConditionalEffectCompleteModifier {aIProfileData.playerConditionalEffectCompleteModifier} + {i}");
             }
         }
     }
@@ -272,6 +266,7 @@ public class AiManagerV2 : MonoBehaviour
             proximityThreat = Mathf.Clamp(gridManager.DistanceSquad(SwitchColumn(i)),
                 aIProfileData.minProximityThreatModifier, aIProfileData.maxProximityThreatModifier);
             AddColumnsWeightValue(proximityThreat, i);
+            //Debug.Log($"Add value proximityThreat {proximityThreat} + {i}");
             //   Debug.Log($"Menace de proximité valant {proximityThreat} de la colonne {i}");
         }
     }
@@ -288,6 +283,7 @@ public class AiManagerV2 : MonoBehaviour
             //  Debug.Log(
             //     $"La colonne {i} a ajouté {result} à son poids puisqu'elle affronte {menace} unités ennemies et a {activeResponse} unités");
             AddColumnsWeightValue(result, i);
+//            Debug.Log($"Add value menace - activeResponse {result} + {i}");
         }
     }
 
@@ -348,19 +344,15 @@ public class AiManagerV2 : MonoBehaviour
 
         float randomValue = Random.Range(0, totalWeight);
 
-        // Debug.Log($"le total weight {totalWeight}");
-        // Debug.Log($"la random value {randomValue}");
-
         float cumulativeWeight = 0;
 
         foreach (var entry in patternWeights)
         {
             cumulativeWeight += entry.Value;
-            //  Debug.Log($"la cumulative weight {cumulativeWeight}");
 
             if (randomValue <= cumulativeWeight)
             {
-                Debug.Log(entry.Key.patternName);
+              //  Debug.Log(entry.Key.patternName);
                 return entry.Key;
             }
         }
@@ -407,7 +399,7 @@ public class AiManagerV2 : MonoBehaviour
                 yield return
                     new WaitUntil(() =>
                         randomUnit.unit.cost <= inkManager.enemyInk);
-                DeployUnit(randomUnit.unit, randomUnit.position); //Erreur ici 
+                DeployUnit(randomUnit.unit, randomUnit.position);
                 temporaryUnits.Remove(randomUnit);
                 yield return new WaitForSeconds(0.3f);
             }
