@@ -994,6 +994,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 530304378}
   - {fileID: 794204285}
   - {fileID: 1942633304}
   - {fileID: 1335561400}
@@ -2494,6 +2495,65 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!1 &530304377
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 530304378}
+  - component: {fileID: 530304379}
+  m_Layer: 0
+  m_Name: AiManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &530304378
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 530304377}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 194575471}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &530304379
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 530304377}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 708be34de3fc85942a622cafbd8311f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  totalColumns: 3
+  minDecisionTimeToDeployment: 0.1
+  maxDecisionTimeToDeployment: 2
+  minDecisionTimeToChooseNewColumn: 0.1
+  maxDecisionTimeToChooseNewColumn: 2
+  currentAiTowers:
+  - {fileID: 436312960}
+  - {fileID: 1739824050}
+  - {fileID: 1751303715}
+  currentPlayerTowers:
+  - {fileID: 164683077}
+  - {fileID: 2065018993}
+  - {fileID: 1720385277}
+  chooseAiProfile: {fileID: 11400000, guid: 9bff4d7a6df7f064d9bb52ed6fca417a, type: 2}
+  columnsWeight: []
 --- !u!1 &554763721
 GameObject:
   m_ObjectHideFlags: 0
@@ -3305,7 +3365,7 @@ GameObject:
   - component: {fileID: 794204285}
   - component: {fileID: 794204284}
   m_Layer: 0
-  m_Name: EffectManger
+  m_Name: EffectManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3318,7 +3378,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 794204283}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 787a599ca9fc388438226e4ead57fafe, type: 3}
   m_Name: 
@@ -5353,7 +5413,6 @@ GameObject:
   - component: {fileID: 1379669500}
   - component: {fileID: 1379669501}
   - component: {fileID: 1379669502}
-  - component: {fileID: 1379669503}
   - component: {fileID: 1379669504}
   m_Layer: 0
   m_Name: GameManager
@@ -5448,26 +5507,6 @@ MonoBehaviour:
   playerLogo: {fileID: 2028765716}
   endPanel: {fileID: 1993419827}
   winTxt: {fileID: 1535421163}
---- !u!114 &1379669503
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1379669497}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 708be34de3fc85942a622cafbd8311f6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  maxY: 6
-  totalColumns: 3
-  decisionTime: 3
-  currentAiTowers: []
-  currentPlayerTowers: []
-  unitPrefab: {fileID: 2363646898330805814, guid: 7ff70fb0e86779241aa9727d1768fd55, type: 3}
-  chooseAiProfile: {fileID: 0}
-  columnsWeight: []
 --- !u!114 &1379669504
 MonoBehaviour:
   m_ObjectHideFlags: 0
