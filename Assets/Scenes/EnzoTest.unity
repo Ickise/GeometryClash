@@ -3384,12 +3384,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   effectActivationTimes:
-  - 5
+  - 1
   - 5
   - 5
   availableEffects:
-  - {fileID: 11400000, guid: cb5375cd11376ed4e8efc0b2bf8364a6, type: 2}
-  - {fileID: 11400000, guid: ea4848c68c28db24aa79ec60a058a118, type: 2}
+  - {fileID: 11400000, guid: 7a8aa2ea7aeb93c40aa4ac304edc3569, type: 2}
+  - {fileID: 11400000, guid: 7a8aa2ea7aeb93c40aa4ac304edc3569, type: 2}
   - {fileID: 11400000, guid: 7a8aa2ea7aeb93c40aa4ac304edc3569, type: 2}
   _effectUI: {fileID: 1655666127}
 --- !u!4 &794204285

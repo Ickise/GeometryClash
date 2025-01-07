@@ -10,6 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 436aea1087801b14a93c4e414e29fc8a, type: 3}
-  m_Name: FirstTestEffect
+  m_Name: UnitCostReductionEffect
   m_EditorClassIdentifier: 
-  isConditional: 1
+  isConditional: 0
+  discount: 20

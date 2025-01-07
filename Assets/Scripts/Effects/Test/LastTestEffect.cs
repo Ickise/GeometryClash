@@ -4,16 +4,16 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "LastTestEffect", menuName = "ScriptableObject/IEffect/LastTest")]
 public class LastTestEffect : ScriptableObject, IEffect
 {
-    [SerializeField] private bool isConditional; 
+    [SerializeField] private bool isConditional;
 
-    public void ApplyEffect(List<Unit> units)
+
+    public void ApplyEffect(Unit unit, bool isPlayer)
     {
-        throw new System.NotImplementedException();
     }
 
     public bool IsConditional()
     {
-        return true;
+        return isConditional;
     }
 
     public bool UnlockedForPlayer(bool isPlayer = true)

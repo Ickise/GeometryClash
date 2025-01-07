@@ -194,23 +194,23 @@ public class GridManager : MonoBehaviour
 
     private void CheckEffects()
     {
-        if (leftEffect is not null && !leftEffect.IsUnlocked())
-        {
-            if (leftEffect.UnlockedForPlayer()) leftEffect.ApplyEffect(playerUnitLeft);
-            if (leftEffect.UnlockedForPlayer(false)) leftEffect.ApplyEffect(iaUnitLeft);
-        }
+        /* if (leftEffect is not null && !leftEffect.IsUnlocked())
+         {
+             if (leftEffect.UnlockedForPlayer()) leftEffect.ApplyEffect(playerUnitLeft);
+             if (leftEffect.UnlockedForPlayer(false)) leftEffect.ApplyEffect(iaUnitLeft);
+         }
 
-        if (middleEffect is not null && !middleEffect.IsUnlocked())
-        {
-            if (middleEffect.UnlockedForPlayer()) middleEffect.ApplyEffect(playerUnitLeft);
-            if (middleEffect.UnlockedForPlayer(false)) middleEffect.ApplyEffect(iaUnitLeft);
-        }
+         if (middleEffect is not null && !middleEffect.IsUnlocked())
+         {
+             if (middleEffect.UnlockedForPlayer()) middleEffect.ApplyEffect(playerUnitLeft);
+             if (middleEffect.UnlockedForPlayer(false)) middleEffect.ApplyEffect(iaUnitLeft);
+         }
 
-        if (rightEffect is not null && !rightEffect.IsUnlocked())
-        {
-            if (rightEffect.UnlockedForPlayer(true)) rightEffect.ApplyEffect(playerUnitLeft);
-            if (rightEffect.UnlockedForPlayer(false)) rightEffect.ApplyEffect(iaUnitLeft);
-        }
+         if (rightEffect is not null && !rightEffect.IsUnlocked())
+         {
+             if (rightEffect.UnlockedForPlayer(true)) rightEffect.ApplyEffect(playerUnitLeft);
+             if (rightEffect.UnlockedForPlayer(false)) rightEffect.ApplyEffect(iaUnitLeft);
+         }*/
     }
 
     public void SendSquad(List<Unit> squad)
@@ -261,7 +261,7 @@ public class GridManager : MonoBehaviour
 
     public void Spawning(UnitScriptable unit, bool isPlayer = true, Vector2 position = default)
     {
-        InkManager.instance.DecreaseInk(unit.cost);
+        InkManager.instance.DecreaseInk(unit.cost, isPlayer);
         cooldown = 0.5f;
         var currentPos = isPlayer ? highLight.transform.position.x : position.x;
         if (!CanBePlacedHere(highLight.transform.position)) return;
@@ -271,7 +271,8 @@ public class GridManager : MonoBehaviour
         current.gameObject.name = unit.name;
         current.data = unit;
         current.isPlayer = isPlayer;
-        //ApplyEffectOnUnit(current, GetMousePosition(), 1);
+        EffectManager.instance.ApplyEffectOnUnit(current, isPlayer,
+            EffectManager.instance.columnEffects[0]); //à modifier
         switch (currentPos)
         {
             case < 0.5f:
@@ -291,11 +292,5 @@ public class GridManager : MonoBehaviour
         highLight.transform.position = new Vector3(100, 100, 100);
         placementPreview.transform.position = new Vector3(100, 100, 100);
         if (isPlayer) selected = null;
-    }
-
-    public void ApplyEffectOnUnit(Unit unit, Vector3Int position, int columnIndex)
-    {
-        //int bigColumnIndex = bigColumnMap[position.x, position.y];
-        //    EventManager.instance.TriggerUnitPlaced(position, unit, columnIndex); //ici grâce à ça je sais quelle unité doit recevoir l'effet
     }
 }
