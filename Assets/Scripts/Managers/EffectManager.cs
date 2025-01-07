@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -22,8 +23,6 @@ public class EffectManager : MonoBehaviour
 
     private List<bool> columnEffectsIsRevealed;
 
-    private EventManager eventManager;
-
     private void Awake()
     {
         PreInitialize();
@@ -43,9 +42,6 @@ public class EffectManager : MonoBehaviour
 
     private void Start()
     {
-        eventManager = EventManager.instance;
-        eventManager.OnUnitPlaced += OnUnitPlaced;
-
         UpdateIsRevealedList();
 
         ConvertAvailableEffects(); //cast des ScriptableObjects en IEffect
@@ -55,11 +51,6 @@ public class EffectManager : MonoBehaviour
         AssignEffectsToColumns(); //enfin, l'assignation des 3 effets aux 3 colonnes
 
         StartCoroutine(ActivateEffectsAtIntervals());
-    }
-
-    private void OnDestroy()
-    {
-        eventManager.OnUnitPlaced -= OnUnitPlaced; //désinscription à l'événement
     }
 
     private void UpdateIsRevealedList()
@@ -116,15 +107,7 @@ public class EffectManager : MonoBehaviour
             _effectUI.UpdateEffectNames(selectedEffects[i].GetType().Name, i);
         }
     }
-
-    private void OnUnitPlaced(Vector2 position, Unit unit, int columnIndex)
-    {
-        //  int bigColumnIndex = position.x / 2; //calcul de la "grande colonne"
-        //  bigColumnIndex = Mathf.Clamp(bigColumnIndex, 0, 2); //empêche d'accéder à un index hors-limites
-
-        //  columnEffects[bigColumnIndex].ApplyEffect(player, ai);
-    }
-
+    
     private void Shuffle<T>(List<T> list)
     {
         //algorithme de Fisher-Yates shuffle qui permet de mélanger et que j'ai fait moi-même dans un ancien projet

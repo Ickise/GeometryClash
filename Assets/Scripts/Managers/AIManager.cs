@@ -226,12 +226,6 @@ public class AiManagerV2 : MonoBehaviour
     {
         for (int i = 0; i < totalColumns; i++)
         {
-            if (!effectManager.columnEffects[i].IsConditional())
-            {
-                //  Debug.Log($"La colonne {columnEffects[i]} n'a pas un effet conditionnel");
-                return;
-            }
-
             if (!gridManager.EffectInCol(SwitchColumn(i), true) && !gridManager.EffectInCol(SwitchColumn(i)))
             {
                 // Debug.Log(

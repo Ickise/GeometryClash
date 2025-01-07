@@ -31,7 +31,6 @@ public class GridManager : MonoBehaviour
     public List<Unit> IAmiddle = new();
     public List<Unit> IAright = new();
 
-
     private List<Unit> playerUnitLeft = new();
     private List<Unit> playerUnitMiddle = new();
     private List<Unit> playerUnitRight = new();
@@ -43,8 +42,7 @@ public class GridManager : MonoBehaviour
     private IEffect leftEffect;
     private IEffect middleEffect;
     private IEffect rightEffect;
-
-
+    
     private void Awake()
     {
         if (gridManager != null)
