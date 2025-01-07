@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.PlayerLoop;
@@ -14,6 +15,8 @@ public class Tower : MonoBehaviour, IDamageable
    [SerializeField] private float coolDown = 2;
    [SerializeField] private float timer = 2;
    [SerializeField] public bool isPlayer = false;
+
+   private bool dead;
    //[SerializeField] private InputAction action;
 
 
@@ -31,7 +34,8 @@ public class Tower : MonoBehaviour, IDamageable
       if(currentLife <= 0)
       {
          GameManager.manager.CheckTowers();
-         Handheld.Vibrate();
+         if(!dead) Handheld.Vibrate();
+         dead = true;
       }
    }
 

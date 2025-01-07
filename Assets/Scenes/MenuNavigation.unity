@@ -5172,8 +5172,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b0bfe007c13ada84fa65a88ffd70e9e8, type: 2}
   - {fileID: 11400000, guid: 899bbf35ec268054e828b430b54fa6d8, type: 2}
   - {fileID: 11400000, guid: f982738a2ad19154e9f5ae56695ad89e, type: 2}
-  - {fileID: 11400000, guid: b41a2dd48515dc64d950bac26c3ab2b0, type: 2}
   - {fileID: 11400000, guid: 8c65cf71e29f58143a69a846734e4545, type: 2}
+  - {fileID: 11400000, guid: b41a2dd48515dc64d950bac26c3ab2b0, type: 2}
   cardShow: {fileID: 7558162278910811609, guid: afc23d071ffc53b478e6e171f957fc0e, type: 3}
   layout: {fileID: 308310413}
   typeImage:

@@ -93,7 +93,7 @@ public class Unit : MonoBehaviour, IDamageable
     {
         if(data.ability != Ability.Shield && squad.Any(x => x.data.ability == Ability.Shield)) squad.Find(x => x.data.ability == Ability.Shield).TakeDamage(damage);
         life -= damage;
-        transform.DOShakePosition(0.1f);
+        //transform.DOShakePosition(0.1f);
         UpdateLifeUI();
         if (life <= 0) Death();
         switch (data.ability)
