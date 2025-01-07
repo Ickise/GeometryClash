@@ -162,6 +162,7 @@ public class GridManager : MonoBehaviour
     private void Update()
     {
         isDragingItem = selected;
+        GetMousePosition();
         CheckEffects();
         if (selected && Inputs.manager.touch.phase == TouchPhase.Ended && !playerTileMap.GetTile(GetMousePosition()))
         {
@@ -179,8 +180,7 @@ public class GridManager : MonoBehaviour
             }
         }
 
-        if (cooldown > 0)
-            cooldown -= Time.deltaTime;
+        if (cooldown > 0) cooldown -= Time.deltaTime;
         if (Inputs.manager.touch.phase == TouchPhase.Moved) SelectSquad();
     }
 
@@ -246,7 +246,7 @@ public class GridManager : MonoBehaviour
 
     public void SpawnSelected()
     {
-        if (!selected) return;
+        if (!selected || !selected.data) return;
         isDragingItem = false;
         Spawning(selected.data);
     }
@@ -261,19 +261,19 @@ public class GridManager : MonoBehaviour
 
     public void Spawning(UnitScriptable unit, bool isPlayer = true, Vector2 position = default)
     {
+        print("spawn");
         InkManager.instance.DecreaseInk(unit.cost, isPlayer);
         cooldown = 0.5f;
-        var currentPos = isPlayer ? highLight.transform.position.x : position.x;
-        if (!CanBePlacedHere(highLight.transform.position)) return;
+        Vector2 currentPos = isPlayer ? highLight.transform.position : position;
+        if (!CanBePlacedHere(currentPos)) return;
         var current = isPlayer
             ? Instantiate(UnitPrefab, highLight.transform.position, Quaternion.identity)
             : Instantiate(UnitPrefab, position, Quaternion.identity);
         current.gameObject.name = unit.name;
         current.data = unit;
         current.isPlayer = isPlayer;
-        EffectManager.instance.ApplyEffectOnUnit(current, isPlayer,
-            EffectManager.instance.columnEffects[0]); //à modifier
-        switch (currentPos)
+        //EffectManager.instance.ApplyEffectOnUnit(current, isPlayer, EffectManager.instance.columnEffects[0]); //à modifier
+        switch (currentPos.x)
         {
             case < 0.5f:
                 if (current.isPlayer) left.Add(current);
@@ -289,8 +289,8 @@ public class GridManager : MonoBehaviour
                 break;
         }
 
-        highLight.transform.position = new Vector3(100, 100, 100);
-        placementPreview.transform.position = new Vector3(100, 100, 100);
+        if (isPlayer)highLight.transform.position = new Vector3(100, 100, 100);
+        if (isPlayer)placementPreview.transform.position = new Vector3(100, 100, 100);
         if (isPlayer) selected = null;
     }
 }
