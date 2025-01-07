@@ -10,6 +10,7 @@ public class ShopElement : MonoBehaviour
     [SerializeField] private TMP_Text rarityText;
     [SerializeField] private TMP_Text priceTxt;
     private ShopElementScriptable info;
+    private bool oneTime;
     public void SetInfo(ShopElementScriptable data)
     {
         info = data;
@@ -27,11 +28,15 @@ public class ShopElement : MonoBehaviour
 
 
         if (!info.isChest) PlayerInfo.instance.AddMoney(info.addRessource);
-        else ShopMenuManager.manager.chestPanel.SetActive(true);
+        else
+        {
+            ShopMenuManager.manager.chestPanel.SetActive(true);
+            ShopMenuManager.manager.chestOpen.level = info.rarity;
+        }
         
-        ShopMenuManager.manager.RemoveObject(info);
+        if (oneTime) ShopMenuManager.manager.RemoveObject(info);
         if(!info.trueMoney)PlayerInfo.instance.AddMoney(-info.price);
         if(UIManager.manager) UIManager.manager.UpdateMoney();
-        Destroy(gameObject);
+        if (oneTime) Destroy(gameObject);
     }
 }

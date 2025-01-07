@@ -18,6 +18,7 @@ public class DeckManager : MonoBehaviour
     
     [Header("Info UI")]
     [SerializeField] private TMP_Text infoText;
+    [SerializeField] private Image longInputImage ;
     [SerializeField] private Image infoImage;
     [SerializeField] private Image infoPanel;
     [SerializeField] private Image infoLogo;
@@ -39,6 +40,12 @@ public class DeckManager : MonoBehaviour
         if(!PlayerInfo.instance) return;
         foreach (var unit in PlayerInfo.instance.deck)
             AddUnit(unit);
+        UpdateImage(3);
+    }
+
+    public bool IfSelected(UnitScriptable data)
+    {
+        return (units.Contains(data));
     }
     public void AddUnit(UnitScriptable unit)
     {
@@ -51,10 +58,11 @@ public class DeckManager : MonoBehaviour
         if (units.Count < maxCount) return;
         confirmationButton.interactable = true;
         text.gameObject.SetActive(false);
+        UpdateImage(3);
     }
     public void RemoveUnit(UnitScriptable data)
     {
-        print("removing "  + data.name);
+        UpdateImage(3);
         if(!units.Contains(data)) return;
         var num = units.IndexOf(data);
         print(num);
@@ -72,6 +80,7 @@ public class DeckManager : MonoBehaviour
         {
             PlayerPrefs.SetString($"Card{i}", PlayerInfo.instance.deck[i].name);
         }
+        UpdateImage(3);
     }
 
     public void ShowCardInfo(CardShow card)
@@ -81,10 +90,10 @@ public class DeckManager : MonoBehaviour
         infoImage.sprite = card.data.visual;
         infoPanel.color = card.data.rarity switch
         {
-            rarity.normal => new  Color32(150, 150, 150,255),
-            rarity.rare => new  Color32(54, 230, 255,255),
-            rarity.epic => new  Color32(214, 96, 255,255),
-            rarity.legendary =>new  Color32(255, 189, 54,255),
+            rarity.normal => card.data.isUnlocked ? new  Color32(150, 150, 150,255) : new  Color32(100, 100, 100,255),
+            rarity.rare => card.data.isUnlocked ? new  Color32(54, 230, 255,255) : new  Color32(116, 170, 173,255),
+            rarity.epic => card.data.isUnlocked ? new  Color32(214, 96, 255,255) : new  Color32(165, 128, 175,255) ,
+            rarity.legendary =>card.data.isUnlocked ? new  Color32(255, 189, 54,255): new  Color32(177, 158, 114,255) ,
             _ =>  infoPanel.color
         };
         infoLogo.sprite = card.data.visual;
@@ -94,14 +103,12 @@ public class DeckManager : MonoBehaviour
         infoType.text = output;
         infoText.text = $"Name : {card.data.name} \n Cost :{card.data.cost}$  \n Life : {card.data.life} \n Speed : {card.data.moveSpeed} \n Attack : {card.data.attack} \n Attack Range : {card.data.AttackArea} \n Attack Distance : {card.data.attackDistance} \n  Attack Speed : {card.data.attackSpeed}\n Abilities : {card.data.ability + " " + card.data.note} ";
         var max = card.data.currentLevel == card.data.maxLevel;
-        levelUpBtn.gameObject.SetActive(!max);
+        levelUpBtn.gameObject.SetActive(!max && card.data.number >= card.data.needForLevel);
         levelUpSlider.gameObject.SetActive(!max);
         cardLevelSliderText.gameObject.SetActive(!max);
         levelUpBtn.interactable = card.data.number >= card.data.needForLevel;
-        levelUpBtn.GetComponentInChildren<TMP_Text>().text = "Level Up fro 500G";
-        levelUpSlider.value = card.data.number >= card.data.needForLevel
-            ? levelUpSlider.maxValue
-            : (float)card.data.number / card.data.needForLevel;
+        levelUpBtn.GetComponentInChildren<TMP_Text>().text = $"Level Up for {(card.data.currentLevel + 1)* 1000}G";
+        levelUpSlider.value = card.data.number >= card.data.needForLevel ? levelUpSlider.maxValue : (float)card.data.number / card.data.needForLevel;
         cardLevelSliderText.text = $"{card.data.number} / {card.data.needForLevel}";
         cardLevelText.text = card.data.currentLevel.ToString(); 
     }
@@ -115,11 +122,24 @@ public class DeckManager : MonoBehaviour
     public void LevelUp()
     {
         var data = selectedCard.data;
+        if (PlayerInfo.instance.money < (data.currentLevel + 1) * 1000) return;
+        PlayerInfo.instance.AddMoney(-(data.currentLevel + 1)* 1000);
         if (data.number < data.needForLevel || data.currentLevel >= data.maxLevel) return;
         data.currentLevel++;
         data.number -= data.needForLevel;
         data.needForLevel *= 2;
         CollectionLibrary.manager.CreateCards();
         ShowCardInfo(selectedCard);
+    }
+
+    public void UpdateImage(float value)
+    {
+        longInputImage.gameObject.transform.position = Inputs.manager.touch.screenPosition;
+        longInputImage.fillAmount = value switch
+        {
+            >= 1 => 0,
+            > 0.1f and < 1 => value,
+            _ => 0
+        };
     }
 }

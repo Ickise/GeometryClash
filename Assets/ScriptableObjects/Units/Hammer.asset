@@ -25,12 +25,12 @@ MonoBehaviour:
   RechargeTime: -1
   ability: 0
   rarity: 1
-  currentLevel: 1
-  number: 0
-  needForLevel: 10
+  currentLevel: 3
+  number: 30
+  needForLevel: 40
   maxLevel: 3
   visual: {fileID: 0}
-  isUnlocked: 0
+  isUnlocked: 1
   alwaysUnlocked: 0
   note: 
   noteDev: 

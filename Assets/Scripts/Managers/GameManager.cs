@@ -47,16 +47,8 @@ public class GameManager : MonoBehaviour
 
    public void CheckTowers()
    {
-      foreach (var tower in GridManager.gridManager.enemyTower)
-      {
-         if(tower.currentLife > 0) break;
-         GameOver(true);
-      }
-      foreach (var tower in GridManager.gridManager.playerTower)
-      {
-         if(tower.currentLife > 0) break;
-         GameOver(false);
-      }
+      if(!GridManager.gridManager.enemyTower.Find(x => x.currentLife > 0))GameOver(true);
+      else if(!GridManager.gridManager.enemyTower.Find(x => x.currentLife > 0))GameOver(false);
    }
    private void GameOver(bool win = false)
    {

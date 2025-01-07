@@ -28,7 +28,11 @@ public class Tower : MonoBehaviour, IDamageable
    {
       currentLife -= damage;
       lifeSlider.value = currentLife/maxLife ;
-      if(currentLife <= 0) GameManager.manager.CheckTowers();
+      if(currentLife <= 0)
+      {
+         GameManager.manager.CheckTowers();
+         Handheld.Vibrate();
+      }
    }
 
    private void Update()

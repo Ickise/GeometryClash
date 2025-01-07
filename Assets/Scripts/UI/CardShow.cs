@@ -14,7 +14,7 @@ public class CardShow : MonoBehaviour
     [SerializeField] private Image sprite;
     [SerializeField] private Image notif;
     [SerializeField] private GameObject lockImage;
-    [SerializeField] private GameObject outlineImage;
+    public GameObject outlineImage;
     public Image logo;
     private Image bacgroundColor;
     public bool isSelected;
@@ -33,7 +33,7 @@ public class CardShow : MonoBehaviour
         bacgroundColor = GetComponent<Image>();
         title.text = $"{data.name}";
         level.text = data.currentLevel.ToString();
-        notif.color = data.number>= data.needForLevel ? Color.red : Color.clear;
+        notif.color = data.number>= data.needForLevel && data.currentLevel < data.maxLevel ? Color.red : Color.clear;
         outlineImage.SetActive(false);
         if(data.visual) sprite.sprite = data.visual;
         bacgroundColor.color = data.rarity switch
@@ -67,11 +67,15 @@ public class CardShow : MonoBehaviour
         if(timerGO)
         {
             pressTime += Time.deltaTime;
+            DeckManager.Deck.UpdateImage(pressTime);
             if (!(pressTime > 1)) return;
             DeckManager.Deck.ShowCardInfo(this);
             showingInfo = true;
         }
-        else pressTime = 0;
+        else
+        {
+            pressTime = 0;
+        }
     }
     
 }

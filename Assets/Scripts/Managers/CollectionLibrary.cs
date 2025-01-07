@@ -24,14 +24,14 @@ public class CollectionLibrary : MonoBehaviour
     private void Awake()
     {
         if (manager == null) manager = this;
-        CreateCards();
-        SortByRarity();
     }
 
     private void Start()
     {
         if(!PlayerInfo.instance) return;
         PlayerInfo.instance.deck.Clear();
+        CreateCards();
+        SortByRarity();
         for (var i = 0; i < 6; i++)
         {
             if(PlayerPrefs.HasKey($"Card{i}")) PlayerInfo.instance.deck.Add(allUnits.Find(x => x.name == PlayerPrefs.GetString($"Card{i}")));
@@ -57,6 +57,7 @@ public class CollectionLibrary : MonoBehaviour
             current.data = elem;
             current.name = elem.name;
             current.logo.sprite = typeImage.Find((x) => x.type == elem.type).sprite;
+            current.outlineImage.SetActive(DeckManager.Deck && DeckManager.Deck.IfSelected(elem));
             cards.Add(current);
         }
     }

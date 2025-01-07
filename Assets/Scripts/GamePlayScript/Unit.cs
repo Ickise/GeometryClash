@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,7 +11,6 @@ public class Unit : MonoBehaviour, IDamageable
     [HideInInspector] public UnitScriptable data;
     private Transform currentTarget;
     private SpriteRenderer sprite;
-    [SerializeField] private float coolDown = 2;
     private float timer;
     private float life;
     public bool isPlayer;
@@ -22,6 +22,7 @@ public class Unit : MonoBehaviour, IDamageable
     public List<Unit> squad;
     private IDamageable target;
     [SerializeField] private Slider lifeSlider;
+    [SerializeField] private Image coolDownImage;
 
 
     private void Start()
@@ -51,7 +52,10 @@ public class Unit : MonoBehaviour, IDamageable
             transform.position = Vector2.MoveTowards(transform.position,
                 new Vector2(transform.position.x, currentTarget.position.y), step);
       if (timer > 0)
-            timer -= Time.deltaTime;
+      {
+          timer -= Time.deltaTime;
+          coolDownImage.fillAmount = timer / data.attackSpeed;
+      }
       else if (target != null) Attacking(target);
       if (regenerationTimer > 0)
           regenerationTimer -= Time.deltaTime;
@@ -89,6 +93,7 @@ public class Unit : MonoBehaviour, IDamageable
     {
         if(data.ability != Ability.Shield && squad.Any(x => x.data.ability == Ability.Shield)) squad.Find(x => x.data.ability == Ability.Shield).TakeDamage(damage);
         life -= damage;
+        transform.DOShakePosition(0.1f);
         UpdateLifeUI();
         if (life <= 0) Death();
         switch (data.ability)
