@@ -1,14 +1,16 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "SecondTestEffect", menuName = "ScriptableObject/IEffect/SecondTest")]
-public class SecondTestEffect : ScriptableObject, IEffect
+public class BoostInkProductionEffect : ScriptableObject, IEffect
 {
-    [SerializeField] private bool isConditional; 
+    [SerializeField] private bool isConditional;
+
+    [SerializeField] private int boostValue;
     
     public void ApplyEffect(Unit unit, bool isPlayer)
     {
-        throw new System.NotImplementedException();
+       InkManager.instance.IncreaseInk(boostValue, isPlayer);
+       InkManager.instance.IncreaseInk(boostValue, !isPlayer);
     }
 
     public bool IsConditional()

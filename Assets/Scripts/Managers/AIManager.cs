@@ -27,8 +27,8 @@ public class AiManagerV2 : MonoBehaviour
 
     [SerializeField, Header("Debug")] private List<float> columnsWeight;
 
-    private List<float> currentAiTowersLife;
-    private List<float> currentPlayerTowersLife;
+    [SerializeField]  private List<float> currentAiTowersLife;
+    [SerializeField]  private List<float> currentPlayerTowersLife;
 
     private List<Transform> currentAiTowersTransforms;
 

@@ -1490,6 +1490,8 @@ MonoBehaviour:
   - {fileID: 1720385277}
   chooseAiProfile: {fileID: 11400000, guid: 9bff4d7a6df7f064d9bb52ed6fca417a, type: 2}
   columnsWeight: []
+  currentAiTowersLife: []
+  currentPlayerTowersLife: []
 --- !u!1 &300673405
 GameObject:
   m_ObjectHideFlags: 0
