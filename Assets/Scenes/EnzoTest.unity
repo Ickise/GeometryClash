@@ -1475,9 +1475,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 708be34de3fc85942a622cafbd8311f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxY: 6
   totalColumns: 3
-  decisionTime: 3
+  minDecisionTimeToDeployment: 0.1
+  maxDecisionTimeToDeployment: 2
+  minDecisionTimeToChooseNewColumn: 0.1
+  maxDecisionTimeToChooseNewColumn: 2
   currentAiTowers:
   - {fileID: 436312960}
   - {fileID: 1739824050}
@@ -1486,7 +1488,6 @@ MonoBehaviour:
   - {fileID: 164683077}
   - {fileID: 2065018993}
   - {fileID: 1720385277}
-  unitPrefab: {fileID: 2363646898330805814, guid: 7ff70fb0e86779241aa9727d1768fd55, type: 3}
   chooseAiProfile: {fileID: 11400000, guid: 9bff4d7a6df7f064d9bb52ed6fca417a, type: 2}
   columnsWeight: []
 --- !u!1 &300673405
@@ -1709,6 +1710,7 @@ MonoBehaviour:
   currentTile: {x: 0, y: 0, z: 0}
   previousMousePos: {x: 0, y: 0}
   highLight: {fileID: 6421327242677721126, guid: e5117fa9adb759a46b5510c2bb3ed1ae, type: 3}
+  placementPreview: {fileID: 6421327242677721126, guid: e5117fa9adb759a46b5510c2bb3ed1ae, type: 3}
   UnitPrefab: {fileID: 2363646898330805814, guid: 7ff70fb0e86779241aa9727d1768fd55, type: 3}
   testUnit: {fileID: 11400000, guid: cbefff5aee5c3ac42a317b0a58696cf8, type: 2}
   selected: {fileID: 0}
@@ -5435,8 +5437,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9041b2c17253a7646af1af2a81be35e4, type: 2}
   - {fileID: 11400000, guid: 2a27341e273328c4497d0ec29fa54efa, type: 2}
   - {fileID: 11400000, guid: d6cd38f6572ce444981ad3a0c1b8aa2d, type: 2}
-  - {fileID: 11400000, guid: 7bd36a188a6b2124a9a39045c0ac43a2, type: 2}
-  - {fileID: 11400000, guid: 346e90cdf706d3245a96b0af89cdceea, type: 2}
+  - {fileID: 11400000, guid: b53de9a16ea7d6d458de2baa010e599b, type: 2}
+  - {fileID: 11400000, guid: e72b79175edb11441ab714193cdb6d08, type: 2}
   currentShop: []
   shopTransform: {fileID: 966421981}
   cardPrefab: {fileID: 4670199729493797464, guid: b4a0b4d935d42a2489344d7100f64022, type: 3}

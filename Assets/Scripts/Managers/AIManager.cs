@@ -1,18 +1,27 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class AiManagerV2 : MonoBehaviour
 {
-    [SerializeField, Header("Settings")] private int maxY = 6;
-    [SerializeField] private int totalColumns = 3;
+    [SerializeField, Header("Settings")] private int totalColumns = 3;
 
-    [SerializeField] private float decisionTime = 3f;
+    [SerializeField, Tooltip("Temps de décision minimum pour envoyer l'escouade")]
+    private float minDecisionTimeToDeployment = 0.1f;
+
+    [SerializeField, Tooltip("Temps de décision maximum pour envoyer l'escouade")]
+    private float maxDecisionTimeToDeployment = 3f;
+
+    [SerializeField, Tooltip("Temps de décision minimum pour relancer le phase de choix de la colonne")]
+    private float minDecisionTimeToChooseNewColumn = 0.1f;
+
+    [SerializeField, Tooltip("Temps de décision maximum pour relancer le phase de choix de la colonne")]
+    private float maxDecisionTimeToChooseNewColumn = 3f;
 
     [SerializeField, Header("References")] private List<Tower> currentAiTowers;
     [SerializeField] private List<Tower> currentPlayerTowers;
-
-    [SerializeField] public Unit unitPrefab;
 
     [SerializeField] private ChooseAiProfile chooseAiProfile;
 
@@ -23,12 +32,13 @@ public class AiManagerV2 : MonoBehaviour
 
     private List<Transform> currentAiTowersTransforms;
 
-    private List<IEffect> columnEffects;
-
     private EffectManager effectManager;
     private GridManager gridManager;
+    private InkManager inkManager;
 
     private float proximityThreat = 0f;
+    private float decisionTimeToDeployment = 0f;
+    private float decisionTimeToChooseNewColumn = 0f;
 
     private int menace;
     private int activeResponse;
@@ -41,13 +51,14 @@ public class AiManagerV2 : MonoBehaviour
 
     private void Start()
     {
-        StartCoroutine(TestCoroutine());
+        StartCoroutine(StartPhases());
     }
 
     private void Initialize()
     {
         effectManager = EffectManager.instance;
         gridManager = GridManager.gridManager;
+        inkManager = InkManager.instance;
 
         aIProfileData = chooseAiProfile.GetDrop();
         deckData = chooseAiProfile.GetDeck(aIProfileData);
@@ -73,7 +84,12 @@ public class AiManagerV2 : MonoBehaviour
 
         choosenColumn = SwitchColumn(ChooseColumn());
         Debug.Log(choosenColumn);
-        ExecuteDeploymentPhase(columnsWeight[ChooseColumn()]);
+
+        decisionTimeToDeployment = Random.Range(minDecisionTimeToDeployment, maxDecisionTimeToDeployment);
+
+        decisionTimeToChooseNewColumn =
+            Random.Range(minDecisionTimeToChooseNewColumn, maxDecisionTimeToChooseNewColumn);
+        ExecuteDeploymentPhase();
     }
 
     private void InitializeColumnsWeight()
@@ -169,6 +185,7 @@ public class AiManagerV2 : MonoBehaviour
         }
 
         AddColumnsWeightValue(addValue, towerIndex);
+       // Debug.Log($"Add value aIWallLifeModifier ou playerWallLifeModifier {addValue} + {towerIndex}");
     }
 
     private bool ColumnIsRevealed(int columnIndex)
@@ -201,26 +218,15 @@ public class AiManagerV2 : MonoBehaviour
             }
 
             AddColumnsWeightValue(aIProfileData.enemyInColumnModifier, i);
+           // Debug.Log($"Add value aIProfileData.enemyInColumnModifier {aIProfileData.enemyInColumnModifier} + {i}");
         }
-    }
-
-    private bool IsConditionalEffect(int columnIndex)
-    {
-        columnEffects = effectManager.columnEffects;
-
-        if (!columnEffects[columnIndex].IsConditional())
-        {
-            return false;
-        }
-
-        return true;
     }
 
     private void AdjustWeightConditionalEffectComplete()
     {
         for (int i = 0; i < totalColumns; i++)
         {
-            if (!IsConditionalEffect(i))
+            if (!effectManager.columnEffects[i].IsConditional())
             {
                 //  Debug.Log($"La colonne {columnEffects[i]} n'a pas un effet conditionnel");
                 return;
@@ -231,18 +237,24 @@ public class AiManagerV2 : MonoBehaviour
                 // Debug.Log(
                 //       $"La colonne {columnEffects[i]} a gagné des points puisque son effet est conditionnel mais pas débloqué par joueur et IA");
                 AddColumnsWeightValue(aIProfileData.conditionalEffectUncompleteModifier, i);
+               // Debug.Log(
+                  //  $"Add value aIProfileData.conditionalEffectUncompleteModifier {aIProfileData.conditionalEffectUncompleteModifier} + {i}");
             }
             else if (gridManager.EffectInCol(SwitchColumn(i), true))
             {
                 //   Debug.Log(
                 //       $"La colonne {columnEffects[i]} a gagné des points puisque son effet est condtionnel et complété par l'IA");
                 AddColumnsWeightValue(aIProfileData.aIConditionalEffectCompleteModifier, i);
+              //  Debug.Log(
+                   // $"Add value aIProfileData.aIConditionalEffectCompleteModifier {aIProfileData.aIConditionalEffectCompleteModifier} + {i}");
             }
             else if (gridManager.EffectInCol(SwitchColumn(i)))
             {
                 //   Debug.Log(
                 //       $"La colonne {columnEffects[i]} a perdu des points puisque son effet est condtionnel mais complété par le joueur");
                 RemoveColumnsWeightValue(aIProfileData.playerConditionalEffectCompleteModifier, i);
+               // Debug.Log(
+               //     $"Remove value aIProfileData.playerConditionalEffectCompleteModifier {aIProfileData.playerConditionalEffectCompleteModifier} + {i}");
             }
         }
     }
@@ -254,6 +266,7 @@ public class AiManagerV2 : MonoBehaviour
             proximityThreat = Mathf.Clamp(gridManager.DistanceSquad(SwitchColumn(i)),
                 aIProfileData.minProximityThreatModifier, aIProfileData.maxProximityThreatModifier);
             AddColumnsWeightValue(proximityThreat, i);
+            //Debug.Log($"Add value proximityThreat {proximityThreat} + {i}");
             //   Debug.Log($"Menace de proximité valant {proximityThreat} de la colonne {i}");
         }
     }
@@ -270,17 +283,8 @@ public class AiManagerV2 : MonoBehaviour
             //  Debug.Log(
             //     $"La colonne {i} a ajouté {result} à son poids puisqu'elle affronte {menace} unités ennemies et a {activeResponse} unités");
             AddColumnsWeightValue(result, i);
+//            Debug.Log($"Add value menace - activeResponse {result} + {i}");
         }
-    }
-
-    private void AddColumnsWeightValue(float value, int index)
-    {
-        columnsWeight[index] += value;
-    }
-
-    private void RemoveColumnsWeightValue(float value, int index)
-    {
-        columnsWeight[index] -= value;
     }
 
     private int ChooseColumn()
@@ -301,23 +305,67 @@ public class AiManagerV2 : MonoBehaviour
         return index;
     }
 
-    private DeckPattern ChoosePattern(float value, DeckData deckData)
+    private DeckPattern ChoosePattern(DeckData deckData, float weight)
     {
         if (deckData.patterns == null || deckData.patterns.Count == 0)
         {
-            Debug.LogError("Il n'y a pas de pattern dans le deck vérifier le Scriptable Object");
+            Debug.LogError("Il n'y a pas de pattern dans le deck. Vérifiez le ScriptableObject.");
             return null;
         }
 
-        int index = Mathf.Clamp(Mathf.FloorToInt(value / 10f), 0, deckData.patterns.Count - 1);
-        return deckData.patterns[index];
+        List<DeckPattern> patterns = deckData.patterns;
+        Dictionary<DeckPattern, float> patternWeights = new Dictionary<DeckPattern, float>();
+
+        foreach (DeckPattern pattern in patterns)
+        {
+            float mainRangeChance = 60f;
+            float neighborRangeChance = 10f;
+            float otherRangeChance = 5f;
+
+            if (weight >= pattern.weightRange.x && weight <= pattern.weightRange.y)
+            {
+                patternWeights[pattern] = mainRangeChance;
+            }
+            else if (Math.Abs(weight - pattern.weightRange.x) <= 10 || Math.Abs(weight - pattern.weightRange.y) <= 10)
+            {
+                patternWeights[pattern] = neighborRangeChance;
+            }
+            else
+            {
+                patternWeights[pattern] = otherRangeChance;
+            }
+        }
+
+        float totalWeight = 0;
+        foreach (var weightValue in patternWeights.Values)
+        {
+            totalWeight += weightValue;
+        }
+
+        float randomValue = Random.Range(0, totalWeight);
+
+        float cumulativeWeight = 0;
+
+        foreach (var entry in patternWeights)
+        {
+            cumulativeWeight += entry.Value;
+
+            if (randomValue <= cumulativeWeight)
+            {
+              //  Debug.Log(entry.Key.patternName);
+                return entry.Key;
+            }
+        }
+
+        return null;
     }
+
 
     private PatternUnit ChooseRandomUnitFromTemporaryList(List<PatternUnit> temporaryUnits)
     {
         if (temporaryUnits == null || temporaryUnits.Count == 0)
         {
-            Debug.LogError("Liste temporaire vide ou non valide");
+            Debug.LogWarning("La liste des unités est vide ou nulle.");
             return null;
         }
 
@@ -325,9 +373,9 @@ public class AiManagerV2 : MonoBehaviour
         return temporaryUnits[randomIndex];
     }
 
-    private void ExecuteDeploymentPhase(float calculatedValue)
+    private void ExecuteDeploymentPhase()
     {
-        DeckPattern selectedPattern = ChoosePattern(calculatedValue, deckData);
+        DeckPattern selectedPattern = ChoosePattern(deckData, columnsWeight[ChooseColumn()]);
 
         if (selectedPattern == null)
         {
@@ -342,46 +390,42 @@ public class AiManagerV2 : MonoBehaviour
     {
         List<PatternUnit> temporaryUnits = new List<PatternUnit>(pattern.unitsInPattern);
 
-        if (temporaryUnits == null || temporaryUnits.Count == 0)
-        {
-            Debug.LogError("Pattern non valide ou vide");
-            yield break;
-        }
-
         while (temporaryUnits.Count > 0)
         {
-            List<PatternUnit> deployableUnits = temporaryUnits
-                .FindAll(unit => unit.unit.cost <= InkManager.instance.enemyInk);
-
-            if (deployableUnits.Count == 0)
-            {
-                Debug.LogWarning("Aucune unité déployable avec l'encre disponible.");
-                yield return new WaitForSeconds(decisionTime);
-            }
-
             PatternUnit randomUnit = ChooseRandomUnitFromTemporaryList(temporaryUnits);
 
             if (randomUnit != null)
             {
-                if (randomUnit.unit.cost <= InkManager.instance.enemyInk)
-                {
-                    DeployUnit(randomUnit.unit, randomUnit.position);
-
-                    temporaryUnits.Remove(randomUnit);
-                    yield return new WaitForSeconds(decisionTime);
-                }
+                yield return
+                    new WaitUntil(() =>
+                        randomUnit.unit.cost <= inkManager.enemyInk);
+                DeployUnit(randomUnit.unit, randomUnit.position);
+                temporaryUnits.Remove(randomUnit);
+                yield return new WaitForSeconds(0.3f);
             }
             else
             {
-                Debug.LogWarning("Aucune unité à déployer.");
+                Debug.LogWarning("Aucune unité valide sélectionnée pour déploiement.");
                 yield break;
             }
         }
 
         Debug.Log("Toutes les unités du pattern ont été déployées.");
+        yield return new WaitForSeconds(decisionTimeToDeployment);
+        SendSquadInColumn();
+        yield return new WaitForSeconds(decisionTimeToChooseNewColumn);
 
-        yield return new WaitForSeconds(decisionTime);
-        
+        InitializeColumnsWeight();
+        CalculPhase();
+    }
+
+    private void DeployUnit(UnitScriptable unit, Vector2 position)
+    {
+        gridManager.Spawning(unit, false, PlaceUnitInColumn(position));
+    }
+
+    private void SendSquadInColumn()
+    {
         switch (choosenColumn)
         {
             case Column.left:
@@ -394,15 +438,6 @@ public class AiManagerV2 : MonoBehaviour
                 gridManager.SendSquad(gridManager.IAright);
                 break;
         }
-        yield return new WaitForSeconds(decisionTime);
-
-        InitializeColumnsWeight();
-        CalculPhase();
-    }
-
-    private void DeployUnit(UnitScriptable unit, Vector2 position)
-    {
-        gridManager.Spawning(unit, false, PlaceUnitInColumn(position));
     }
 
     private Vector2 PlaceUnitInColumn(Vector2 unitPosition)
@@ -425,9 +460,19 @@ public class AiManagerV2 : MonoBehaviour
         return position;
     }
 
-    private IEnumerator TestCoroutine()
+    private void AddColumnsWeightValue(float value, int index)
     {
-        yield return new WaitForSeconds(5f);
+        columnsWeight[index] += value;
+    }
+
+    private void RemoveColumnsWeightValue(float value, int index)
+    {
+        columnsWeight[index] -= value;
+    }
+
+    private IEnumerator StartPhases()
+    {
+        yield return new WaitForSeconds(0.5f);
         Initialize();
     }
 }

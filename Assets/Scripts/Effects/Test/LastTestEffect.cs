@@ -13,7 +13,7 @@ public class LastTestEffect : ScriptableObject, IEffect
 
     public bool IsConditional()
     {
-        return isConditional;
+        return true;
     }
 
     public bool UnlockedForPlayer(bool isPlayer = true)
