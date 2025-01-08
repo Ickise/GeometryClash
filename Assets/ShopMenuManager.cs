@@ -21,8 +21,31 @@ public class ShopMenuManager : MonoBehaviour
 
     void Start()
     {
-        
         Instantiate();
+        if (PlayerInfo.instance.newRank)
+        {
+            chestPanel.SetActive(true);
+            chestOpen.level = rarity.legendary;
+        }
+        if (PlayerInfo.instance.newLevel)
+        {
+            if(PlayerInfo.instance.currentLevel % 10 != 0)
+            {
+                chestPanel.SetActive(true);
+                chestOpen.level = rarity.legendary;
+            }
+            else if(PlayerInfo.instance.currentLevel % 5 != 0)
+            {
+                chestPanel.SetActive(true);
+                chestOpen.level = rarity.epic;
+            }
+            else
+            {
+                chestPanel.SetActive(true);
+                chestOpen.level = rarity.normal;
+            }
+        }
+        
     }
 
     // Update is called once per frame
@@ -40,4 +63,7 @@ public class ShopMenuManager : MonoBehaviour
         if(!toBuy.Contains(elem)) return;
         toBuy.Remove(elem);
     }
+    
+    
+    
 }

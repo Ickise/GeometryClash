@@ -36,7 +36,7 @@ public class NameSetter : MonoBehaviour
       UIManager.manager.SetName();
       SetInfoUI();
       PlayerInfo.instance.deck = null;
-      PlayerInfo.instance.currentExeperience = 0;
+      PlayerInfo.instance.currentExperience = 0;
       PlayerInfo.instance.currentLevel = 1;
       PlayerInfo.instance.experienceToNextLevel = 10;
       UIManager.manager.SetLevel();
