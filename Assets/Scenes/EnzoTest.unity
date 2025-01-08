@@ -1224,6 +1224,8 @@ MonoBehaviour:
   backgroundSpriteRenderer: {fileID: 209593212}
   logoSpriteRenderer: {fileID: 57239473}
   lockImage: {fileID: 409167556}
+  line: {fileID: 0}
+  lineCollider2D: {fileID: 0}
   index: 2
   testingIsPlayer: 0
 --- !u!1 &226227688
@@ -1700,6 +1702,8 @@ MonoBehaviour:
   backgroundSpriteRenderer: {fileID: 300673407}
   logoSpriteRenderer: {fileID: 1587870886}
   lockImage: {fileID: 1284646442}
+  line: {fileID: 0}
+  lineCollider2D: {fileID: 0}
   index: 0
   testingIsPlayer: 0
 --- !u!1 &318621755
@@ -4137,6 +4141,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 861011354}
   m_CullTransparentMesh: 1
+--- !u!1 &876129825
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 876129826}
+  m_Layer: 0
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &876129826
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 876129825}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 3.39, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &900317264
 GameObject:
   m_ObjectHideFlags: 0
@@ -7998,6 +8033,8 @@ MonoBehaviour:
   backgroundSpriteRenderer: {fileID: 1866887523}
   logoSpriteRenderer: {fileID: 633400393}
   lockImage: {fileID: 848517145}
+  line: {fileID: 0}
+  lineCollider2D: {fileID: 0}
   index: 1
   testingIsPlayer: 0
 --- !u!1 &1942633302
@@ -9107,3 +9144,4 @@ SceneRoots:
   - {fileID: 1770205520}
   - {fileID: 1600674005}
   - {fileID: 357740492}
+  - {fileID: 876129826}
