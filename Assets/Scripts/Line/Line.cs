@@ -4,7 +4,8 @@ public class Line : MonoBehaviour
 {
     [SerializeField] private SpriteRenderer backgroundSpriteRenderer;
     [SerializeField] private SpriteRenderer logoSpriteRenderer;
-    [SerializeField] private SpriteRenderer lockImage;
+    
+    [SerializeField] private GameObject lockImage;
 
     [SerializeField] private int index;
 
@@ -42,7 +43,7 @@ public class Line : MonoBehaviour
     {
         if (isRevealed)
         {
-            lockImage.sprite = null;
+            lockImage.SetActive(false);
         }
     }
 }

@@ -1223,7 +1223,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   backgroundSpriteRenderer: {fileID: 209593212}
   logoSpriteRenderer: {fileID: 57239473}
-  lockImage: {fileID: 409167558}
+  lockImage: {fileID: 409167556}
   index: 2
   testingIsPlayer: 0
 --- !u!1 &226227688
@@ -1699,7 +1699,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   backgroundSpriteRenderer: {fileID: 300673407}
   logoSpriteRenderer: {fileID: 1587870886}
-  lockImage: {fileID: 1284646444}
+  lockImage: {fileID: 1284646442}
   index: 0
   testingIsPlayer: 0
 --- !u!1 &318621755
@@ -7997,7 +7997,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   backgroundSpriteRenderer: {fileID: 1866887523}
   logoSpriteRenderer: {fileID: 633400393}
-  lockImage: {fileID: 848517147}
+  lockImage: {fileID: 848517145}
   index: 1
   testingIsPlayer: 0
 --- !u!1 &1942633302
