@@ -9,9 +9,16 @@ public class UIManager : MonoBehaviour
 {
     [SerializeField] private TMP_Text moneyTxt;
     [SerializeField] private TMP_Text playerName;
+    
+    
     [SerializeField] private Slider xpSlider;
     [SerializeField] private TMP_Text xpText;
     [SerializeField] private TMP_Text levelText;
+    
+    
+    [SerializeField] private Image rankXP;
+    [SerializeField] private TMP_Text rankXPText;
+    [SerializeField] private TMP_Text rankText;
 
     public static UIManager manager;
     private void Awake()
@@ -34,14 +41,19 @@ public class UIManager : MonoBehaviour
     public void SetName()
     {
         playerName.text = PlayerInfo.instance.playerName;
+        
     }
 
     public void SetLevel()
     {
         var instance = PlayerInfo.instance;
         xpSlider.maxValue = instance.experienceToNextLevel;
-        xpSlider.value = instance.currentExeperience;
-        xpText.text = $"{instance.currentExeperience} / {instance.experienceToNextLevel}";
+        xpSlider.value = instance.currentExperience;
+        xpText.text = $"{instance.currentExperience} / {instance.experienceToNextLevel}";
         levelText.text = $"{instance.currentLevel}";
+        
+        rankXP.fillAmount = (float)instance.currentRankExperience/instance.experienceToNextRank;
+        rankXPText.text = $"{instance.currentRankExperience} / {instance.experienceToNextRank}";
+        rankText.text = $"{instance.currentRank}";
     }
 }
