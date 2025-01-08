@@ -131,7 +131,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7835154}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Fill Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -169,7 +169,7 @@ GameObject:
   - component: {fileID: 95226551}
   - component: {fileID: 95226553}
   - component: {fileID: 95226552}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Handle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -244,7 +244,7 @@ GameObject:
   - component: {fileID: 122116339}
   - component: {fileID: 122116341}
   - component: {fileID: 122116340}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -354,7 +354,7 @@ GameObject:
   - component: {fileID: 151669556}
   - component: {fileID: 151669558}
   - component: {fileID: 151669557}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Fill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -430,7 +430,7 @@ GameObject:
   - component: {fileID: 164683076}
   - component: {fileID: 164683077}
   - component: {fileID: 164683075}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: MurailPlayer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1059,7 +1059,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 196223540}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Handle Slide Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1181,7 +1181,7 @@ GameObject:
   - component: {fileID: 226227689}
   - component: {fileID: 226227691}
   - component: {fileID: 226227690}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Fill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1391,7 +1391,7 @@ GameObject:
   - component: {fileID: 255494786}
   - component: {fileID: 255494785}
   - component: {fileID: 255494784}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1577,7 +1577,7 @@ GameObject:
   - component: {fileID: 318621759}
   - component: {fileID: 318621758}
   - component: {fileID: 318621757}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1763,7 +1763,7 @@ GameObject:
   - component: {fileID: 372981529}
   - component: {fileID: 372981531}
   - component: {fileID: 372981530}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1900,7 +1900,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 377914927}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Handle Slide Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2031,7 +2031,7 @@ GameObject:
   - component: {fileID: 436312959}
   - component: {fileID: 436312960}
   - component: {fileID: 436312958}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: MurailEnemy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2181,7 +2181,7 @@ GameObject:
   - component: {fileID: 468750084}
   - component: {fileID: 468750086}
   - component: {fileID: 468750085}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Fill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2464,7 +2464,7 @@ GameObject:
   m_Component:
   - component: {fileID: 503202196}
   - component: {fileID: 503202197}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: LifeSlider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2957,7 +2957,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 699782315}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Handle Slide Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2993,7 +2993,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 708636576}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Fill Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3032,7 +3032,7 @@ GameObject:
   - component: {fileID: 717150581}
   - component: {fileID: 717150580}
   - component: {fileID: 717150579}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3465,7 +3465,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 834284751}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Fill Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3579,7 +3579,7 @@ GameObject:
   - component: {fileID: 839349835}
   - component: {fileID: 839349834}
   - component: {fileID: 839349833}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3813,7 +3813,7 @@ GameObject:
   m_Component:
   - component: {fileID: 900317265}
   - component: {fileID: 900317266}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: LifeSlider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3902,7 +3902,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 929884334}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Handle Slide Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4073,7 +4073,7 @@ GameObject:
   m_Component:
   - component: {fileID: 949708830}
   - component: {fileID: 949708829}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: LifeSlider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4591,7 +4591,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1113188214}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Handle Slide Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4798,7 +4798,7 @@ GameObject:
   - component: {fileID: 1185474358}
   - component: {fileID: 1185474360}
   - component: {fileID: 1185474359}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Handle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4873,7 +4873,7 @@ GameObject:
   - component: {fileID: 1193916629}
   - component: {fileID: 1193916631}
   - component: {fileID: 1193916630}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5082,7 +5082,7 @@ GameObject:
   - component: {fileID: 1253028063}
   - component: {fileID: 1253028065}
   - component: {fileID: 1253028064}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Fill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5157,7 +5157,7 @@ GameObject:
   - component: {fileID: 1269584492}
   - component: {fileID: 1269584493}
   - component: {fileID: 1269584494}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Handle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5232,7 +5232,7 @@ GameObject:
   - component: {fileID: 1273304120}
   - component: {fileID: 1273304121}
   - component: {fileID: 1273304122}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Handle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5306,7 +5306,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1294165124}
   - component: {fileID: 1294165125}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: LifeSlider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5629,7 +5629,7 @@ GameObject:
   - component: {fileID: 1521184768}
   - component: {fileID: 1521184770}
   - component: {fileID: 1521184769}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5836,7 +5836,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1539029747}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Fill Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5875,7 +5875,7 @@ GameObject:
   - component: {fileID: 1545543358}
   - component: {fileID: 1545543357}
   - component: {fileID: 1545543356}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5975,7 +5975,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1564270725}
   - component: {fileID: 1564270726}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: LifeSlider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6064,7 +6064,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1579522788}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Handle Slide Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6268,7 +6268,7 @@ GameObject:
   - component: {fileID: 1719697842}
   - component: {fileID: 1719697844}
   - component: {fileID: 1719697843}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6344,7 +6344,7 @@ GameObject:
   - component: {fileID: 1720385280}
   - component: {fileID: 1720385277}
   - component: {fileID: 1720385279}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: MurailPlayer (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6369,7 +6369,7 @@ MonoBehaviour:
   coolDown: 0.25
   timer: 0
   isPlayer: 1
-  col: 0
+  col: 2
 --- !u!4 &1720385278
 Transform:
   m_ObjectHideFlags: 0
@@ -6600,7 +6600,7 @@ GameObject:
   - component: {fileID: 1739824049}
   - component: {fileID: 1739824050}
   - component: {fileID: 1739824048}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: MurailEnemy (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6738,7 +6738,7 @@ MonoBehaviour:
   coolDown: 0.25
   timer: 0
   isPlayer: 0
-  col: 0
+  col: 1
 --- !u!1 &1751303714
 GameObject:
   m_ObjectHideFlags: 0
@@ -6751,7 +6751,7 @@ GameObject:
   - component: {fileID: 1751303718}
   - component: {fileID: 1751303715}
   - component: {fileID: 1751303717}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: MurailEnemy (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6776,7 +6776,7 @@ MonoBehaviour:
   coolDown: 0.25
   timer: 0
   isPlayer: 0
-  col: 0
+  col: 2
 --- !u!4 &1751303716
 Transform:
   m_ObjectHideFlags: 0
@@ -6899,7 +6899,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1765106436}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Fill Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6926,6 +6926,68 @@ RectTransform:
   m_AnchoredPosition: {x: -5, y: 0}
   m_SizeDelta: {x: -20, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &1766520025
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1766520027}
+  - component: {fileID: 1766520026}
+  m_Layer: 0
+  m_Name: PlayerInfo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1766520026
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1766520025}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6caa9d52c03ae1e4280cfa54077e316c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  deck:
+  - {fileID: 11400000, guid: b53de9a16ea7d6d458de2baa010e599b, type: 2}
+  - {fileID: 11400000, guid: 04f783f89a8e2084cb443dea67d5a038, type: 2}
+  - {fileID: 11400000, guid: 5c1bb3b2396697845a7df8c411479baf, type: 2}
+  - {fileID: 11400000, guid: d9bbe0ba87ff6ed4d98d9a080d5e44de, type: 2}
+  - {fileID: 11400000, guid: e72b79175edb11441ab714193cdb6d08, type: 2}
+  money: 420
+  currentLevel: 1
+  maxRankEver: 0
+  experienceToNextLevel: 10
+  currentExperience: 0
+  newRank: 1
+  newLevel: 1
+  currentRank: 0
+  experienceToNextRank: 0
+  currentRankExperience: 0
+  playerName: PlayerName
+  currentOpponent: {fileID: 11400000, guid: 4211469a5fb1c5b4690df49650f7ad32, type: 2}
+--- !u!4 &1766520027
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1766520025}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1770205517
 GameObject:
   m_ObjectHideFlags: 0
@@ -7161,7 +7223,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1801838252}
   - component: {fileID: 1801838251}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: LifeSlider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7252,7 +7314,7 @@ GameObject:
   - component: {fileID: 1834381461}
   - component: {fileID: 1834381463}
   - component: {fileID: 1834381462}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Handle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7380,7 +7442,7 @@ GameObject:
   - component: {fileID: 1865824446}
   - component: {fileID: 1865824448}
   - component: {fileID: 1865824447}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7583,7 +7645,7 @@ GameObject:
   - component: {fileID: 1945207904}
   - component: {fileID: 1945207906}
   - component: {fileID: 1945207905}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Handle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7913,7 +7975,7 @@ GameObject:
   - component: {fileID: 2006403594}
   - component: {fileID: 2006403596}
   - component: {fileID: 2006403595}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Fill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7988,7 +8050,7 @@ GameObject:
   - component: {fileID: 2017930475}
   - component: {fileID: 2017930477}
   - component: {fileID: 2017930476}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Fill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8137,7 +8199,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2028730573}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Fill Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8251,7 +8313,7 @@ GameObject:
   - component: {fileID: 2059207869}
   - component: {fileID: 2059207868}
   - component: {fileID: 2059207867}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8353,7 +8415,7 @@ GameObject:
   - component: {fileID: 2065018992}
   - component: {fileID: 2065018993}
   - component: {fileID: 2065018991}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: MurailPlayer (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8491,7 +8553,7 @@ MonoBehaviour:
   coolDown: 0.25
   timer: 0
   isPlayer: 1
-  col: 0
+  col: 1
 --- !u!1 &2137145157
 GameObject:
   m_ObjectHideFlags: 0
@@ -8636,3 +8698,4 @@ SceneRoots:
   - {fileID: 1770205520}
   - {fileID: 1600674005}
   - {fileID: 357740492}
+  - {fileID: 1766520027}

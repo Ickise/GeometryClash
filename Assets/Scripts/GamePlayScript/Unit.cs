@@ -42,17 +42,6 @@ public class Unit : MonoBehaviour, IDamageable
         canGo = false;
         lifeSlider.maxValue = life;
         lifeSlider.value = life;
-
-        var collide = GetComponent<BoxCollider2D>();
-        
-        var size = collide.size;
-        size.y = data.attackDistance;
-        collide.size = size;
-
-        var offset = collide.offset;
-        offset.y = (float)(0.5 * (data.attackDistance - 1));
-        collide.offset = offset;
-        
         
         powerSlider.gameObject.SetActive(data.ability != Ability.none);
         UpdateLifeUI();
@@ -65,33 +54,48 @@ public class Unit : MonoBehaviour, IDamageable
         squadSpeed = squad.Sum(unit => unit.data.moveSpeed) / squad.Count;
     }
 
+    void CheckRange()
+    {
+        var start =new Vector2(transform.position.x, transform.position.y + (isPlayer ? 1 : -1));
+        RaycastHit2D hit = Physics2D.Raycast(start, isPlayer ? Vector2.up : -Vector2.up);
+        if (hit)
+        {
+            if ((hit.collider.gameObject.GetComponent<Tower>() && hit.collider.gameObject.GetComponent<Tower>().isPlayer == isPlayer) || (hit.collider.gameObject.GetComponent<Unit>() && hit.collider.gameObject.GetComponent<Unit>().isPlayer == isPlayer)) return;
+
+            if (!hit.collider.gameObject.GetComponent(typeof(IDamageable))) return;
+            target = hit.collider.gameObject.GetComponent<IDamageable>();
+        }
+        else target = null;
+    }
+
     private void Update()
     {
-      var step = squadSpeed * Time.deltaTime;
-      if (currentTarget && canGo && target == null)
+        CheckRange();
+        var step = squadSpeed * Time.deltaTime;
+        if (currentTarget && canGo && target == null)
             transform.position = Vector2.MoveTowards(transform.position,
                 new Vector2(transform.position.x, currentTarget.position.y), step);
-      if (timer > 0)
-      {
-          timer -= Time.deltaTime;
-          coolDownImage.fillAmount = timer / data.attackSpeed;
-      }
-      else if (target != null) Attacking(target);
-      if (regenerationTimer > 0)
-      {
-          regenerationTimer -= Time.deltaTime;
-          powerSlider.value = regenerationTimer;
-      }
+        if (timer > 0)
+        {
+            timer -= Time.deltaTime;
+            coolDownImage.fillAmount = timer / data.attackSpeed;
+        }
+        else if (target != null) Attacking(target);
+        if (regenerationTimer > 0)
+        {
+            regenerationTimer -= Time.deltaTime;
+            powerSlider.value = regenerationTimer;
+        }
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (!other.gameObject.GetComponent(typeof(IDamageable))) return;
         if (other.gameObject.GetComponent<Tower>() && other.gameObject.GetComponent<Tower>().isPlayer == isPlayer) return;
+        print(other.gameObject.name);
         if (other.gameObject.GetComponent<Unit>()) 
         {
             foreach (var unit in squad) unit.canGo = false;
-            if(other.gameObject.GetComponent<Unit>().isPlayer != isPlayer) target = other.gameObject.GetComponent<Unit>();
             return;
         }
         if (squad.Contains(other.gameObject.GetComponent<Unit>()))
@@ -103,14 +107,7 @@ public class Unit : MonoBehaviour, IDamageable
         if (other.gameObject.GetComponent<Tower>() && other.gameObject.GetComponent<Tower>().isPlayer != isPlayer) attackingTower = true;
         foreach (var unit in squad) unit.canGo = false;
     }
-
-    private void OnTriggerStay2D(Collider2D other)
-    {
-        if(!other.gameObject.GetComponent(typeof(IDamageable))) return;
-        if (other.gameObject.GetComponent<Tower>() && other.gameObject.GetComponent<Tower>().isPlayer == isPlayer) return;
-        if (other.gameObject.GetComponent<Unit>() && other.gameObject.GetComponent<Unit>().isPlayer == isPlayer) return;
-        target = other.gameObject.GetComponent<IDamageable>();
-    }
+    
 
     public void TakeDamage(float damage)
     {
@@ -186,6 +183,7 @@ public class Unit : MonoBehaviour, IDamageable
         attack.damage = data.attack;
         attack.area = data.AttackArea;
         attack.target = target;
+        attack.isPlayer = isPlayer;
     }
     public Vector3 pos() => transform.position;
 }
