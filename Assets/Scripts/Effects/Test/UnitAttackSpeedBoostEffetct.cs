@@ -24,4 +24,9 @@ public class UnitAttackSpeedBoostEffect : ScriptableObject, IEffect
     {
         throw new System.NotImplementedException();
     }
+
+    public bool AffectEnemy()
+    {
+        return false;
+    }
 }

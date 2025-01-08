@@ -44,4 +44,9 @@ public class WallLostHpEffect : ScriptableObject, IEffect
     {
         throw new System.NotImplementedException();
     }
+
+    public bool AffectEnemy()
+    {
+        return true;
+    }
 }

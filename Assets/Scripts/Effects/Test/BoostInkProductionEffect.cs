@@ -21,4 +21,9 @@ public class BoostInkProductionEffect : ScriptableObject, IEffect
     {
         throw new System.NotImplementedException();
     }
+
+    public bool AffectEnemy()
+    {
+        return false;
+    }
 }

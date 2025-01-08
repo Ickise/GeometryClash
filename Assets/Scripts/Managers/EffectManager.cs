@@ -8,12 +8,12 @@ public class EffectManager : MonoBehaviour
     public static EffectManager instance;
 
     public List<IEffect> columnEffects { get; private set; } //les 3 effets assignés à chaque colonne
-    
+
     [SerializeField, Header("Settings"),
      Tooltip(
          "Il faut mettre 3 variables, la première est au bout de combien de seconde le premier effet s'active, ensuite la seconde est le nombre de seconde où le prochain effet va s'activer après le premier ")]
     private float[] effectActivationTimes = { 20, 40, 40 };
-    
+
     [SerializeField, Header("References")]
     private List<ScriptableObject> availableEffects; //liste des effets (ScriptableObjects) définis via l'inspecteur
 
@@ -38,10 +38,7 @@ public class EffectManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
-    }
 
-    private void Start()
-    {
         UpdateIsRevealedList();
 
         ConvertAvailableEffects(); //cast des ScriptableObjects en IEffect
@@ -51,6 +48,10 @@ public class EffectManager : MonoBehaviour
         AssignEffectsToColumns(); //enfin, l'assignation des 3 effets aux 3 colonnes
 
         StartCoroutine(ActivateEffectsAtIntervals());
+    }
+
+    private void Start()
+    {
     }
 
     private void UpdateIsRevealedList()
@@ -107,7 +108,7 @@ public class EffectManager : MonoBehaviour
             _effectUI.UpdateEffectNames(selectedEffects[i].GetType().Name, i);
         }
     }
-    
+
     private void Shuffle<T>(List<T> list)
     {
         //algorithme de Fisher-Yates shuffle qui permet de mélanger et que j'ai fait moi-même dans un ancien projet
@@ -156,9 +157,9 @@ public class EffectManager : MonoBehaviour
 
         return columnEffectsIsRevealed[columnIndex];
     }
-    
+
     public void ApplyEffectOnUnits(List<Unit> units, bool isPlayer, IEffect effectToApply)
     {
-        effectToApply.ApplyEffect(units,isPlayer);
+        effectToApply.ApplyEffect(units, isPlayer);
     }
 }

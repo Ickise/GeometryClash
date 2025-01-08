@@ -38,4 +38,9 @@ public class UnitCostReductionEffect : ScriptableObject, IEffect
     {
         throw new System.NotImplementedException();
     }
+
+    public bool AffectEnemy()
+    {
+        return false;
+    }
 }

@@ -20,4 +20,9 @@ public class UnitHealthBoostEffect : ScriptableObject, IEffect
     {
         throw new System.NotImplementedException();
     }
+
+    public bool AffectEnemy()
+    {
+        return false;
+    }
 }

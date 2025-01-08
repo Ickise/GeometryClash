@@ -7,4 +7,6 @@ public interface IEffect
     public bool UnlockedForPlayer(bool isPlayer = true);
 
     public bool IsUnlocked();
+
+    public bool AffectEnemy();
 }   

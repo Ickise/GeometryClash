@@ -1,21 +1,48 @@
 using UnityEngine;
-using UnityEngine.UI;
 
 public class Line : MonoBehaviour
 {
-    private Image background;
-    private Image logo;
+    [SerializeField] private SpriteRenderer backgroundSpriteRenderer;
+    [SerializeField] private SpriteRenderer logoSpriteRenderer;
+    [SerializeField] private SpriteRenderer lockImage;
 
-    private Sprite line;
-    private Sprite lockImage;
+    [SerializeField] private int index;
 
-    public void SetTarget(bool isPlayer)
+    private IEffect lineEffect;
+
+    private EffectManager effectManager;
+
+    public bool testingIsPlayer;
+
+    private void Start()
     {
-        
+        effectManager = EffectManager.instance;
+        lineEffect = effectManager.columnEffects[index];
     }
 
-    public void SetInfo(bool isUnlocked)
+    private void Update()
     {
-        
+        SetTarget(testingIsPlayer);
+
+        SetInfo(effectManager.IsColumnRevealed(index));
+    }
+
+    private void SetTarget(bool isPlayer)
+    {
+        if (!effectManager.IsColumnRevealed(index)) return;
+
+        backgroundSpriteRenderer.color = isPlayer ? Color.blue : Color.red;
+
+        logoSpriteRenderer.color = isPlayer
+            ? (lineEffect.AffectEnemy() ? Color.red : Color.blue)
+            : (lineEffect.AffectEnemy() ? Color.blue : Color.red);
+    }
+
+    private void SetInfo(bool isRevealed)
+    {
+        if (isRevealed)
+        {
+            lockImage.sprite = null;
+        }
     }
 }
