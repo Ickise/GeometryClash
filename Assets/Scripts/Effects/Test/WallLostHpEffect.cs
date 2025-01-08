@@ -1,10 +1,11 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "WallLostHpEffect", menuName = "ScriptableObjects/IEffect/WallLostHpEffect")]
 public class WallLostHpEffect : ScriptableObject, IEffect
 {
     [SerializeField] private int hpToLoose;
-    public void ApplyEffect(Unit unit, bool isPlayer)
+    public void ApplyEffect(List<Unit> units, bool isPlayer)
     {
         bool playerTurretCantTakeAnymore = false;
         bool aITurretCantTakeAnymore = false;

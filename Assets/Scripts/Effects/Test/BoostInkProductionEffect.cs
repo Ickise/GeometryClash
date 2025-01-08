@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "BoostInkProductionEffect", menuName = "ScriptableObjects/IEffect/BoostInkProductionEffect")]
@@ -5,7 +6,7 @@ public class BoostInkProductionEffect : ScriptableObject, IEffect
 {
     [SerializeField] private int boostValue;
     
-    public void ApplyEffect(Unit unit, bool isPlayer)
+    public void ApplyEffect(List<Unit> units, bool isPlayer)
     {
        InkManager.instance.IncreaseInk(boostValue, isPlayer);
        InkManager.instance.IncreaseInk(boostValue, !isPlayer);

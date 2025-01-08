@@ -157,8 +157,8 @@ public class EffectManager : MonoBehaviour
         return columnEffectsIsRevealed[columnIndex];
     }
     
-    public void ApplyEffectOnUnit(Unit unit, bool isPlayer, IEffect effectToApply)
+    public void ApplyEffectOnUnits(List<Unit> units, bool isPlayer, IEffect effectToApply)
     {
-        effectToApply.ApplyEffect(unit,isPlayer);
+        effectToApply.ApplyEffect(units,isPlayer);
     }
 }

@@ -7,14 +7,17 @@ public class UnitCostReductionEffect : ScriptableObject, IEffect
 {
     [SerializeField] private float discount;
 
-    public void ApplyEffect(Unit unit, bool isPlayer)
+    public void ApplyEffect(List<Unit> units, bool isPlayer)
     {
-        if (unit.data.type == ChooseRandomType())
+        for (int i = 0; i < units.Count; i++)
         {
-            float discountAmount = unit.data.cost * (discount / 100);
+            if (units[i].data.type == ChooseRandomType())
+            {
+                float discountAmount = units[i].data.cost * (discount / 100);
 
-            int discountPrice = (int)(unit.data.cost - discountAmount);
-            InkManager.instance.IncreaseInk(discountPrice, isPlayer);
+                int discountPrice = (int)(units[i].data.cost - discountAmount);
+                InkManager.instance.IncreaseInk(discountPrice, isPlayer);
+            }
         }
     }
 
