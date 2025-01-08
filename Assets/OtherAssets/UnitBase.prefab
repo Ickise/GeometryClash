@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 722805529358198573}
   - component: {fileID: 8012695786176208760}
   - component: {fileID: 8728403471935842480}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -84,7 +84,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6605992589259784367}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Fill Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -125,7 +125,7 @@ GameObject:
   - component: {fileID: 6852488473112414016}
   - component: {fileID: 8625241786173239649}
   - component: {fileID: 5628965663076759757}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: UnitBase
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -355,7 +355,7 @@ GameObject:
   - component: {fileID: 273109372458031122}
   - component: {fileID: 6827051020550684242}
   - component: {fileID: 1027863395439680989}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Particle System (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5243,7 +5243,7 @@ GameObject:
   - component: {fileID: 4049747025765430389}
   - component: {fileID: 3531860016271068561}
   - component: {fileID: 5085336420209338620}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Fill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5318,7 +5318,7 @@ GameObject:
   - component: {fileID: 6079040978519662961}
   - component: {fileID: 7248004589254286013}
   - component: {fileID: 304700244275135518}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Handle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5392,7 +5392,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4219283287145210363}
   - component: {fileID: 7896119642946506391}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Slider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5482,7 +5482,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7412574819088474189}
   - component: {fileID: 8752339725034000862}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: PowerSlider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5573,7 +5573,7 @@ GameObject:
   - component: {fileID: 435706847082889199}
   - component: {fileID: 539089234308667274}
   - component: {fileID: 3489833159192140513}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5648,7 +5648,7 @@ GameObject:
   - component: {fileID: 3656925681299616575}
   - component: {fileID: 2139281321585782807}
   - component: {fileID: 4420607574774738869}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Particle System
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10534,7 +10534,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 309080464884396982}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Handle Slide Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10570,7 +10570,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6804083573038957313}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Handle Slide Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10608,7 +10608,7 @@ GameObject:
   - component: {fileID: 683269354669286250}
   - component: {fileID: 2126381471156768563}
   - component: {fileID: 5134919331977329692}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Image
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10683,7 +10683,7 @@ GameObject:
   - component: {fileID: 6434574345072670117}
   - component: {fileID: 3037758051936634134}
   - component: {fileID: 5128157122351813158}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Handle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10756,7 +10756,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7141386843698713135}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Fill Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10794,7 +10794,7 @@ GameObject:
   - component: {fileID: 1352296337294347413}
   - component: {fileID: 7928139564445401028}
   - component: {fileID: 8402084761366053105}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Fill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10870,7 +10870,7 @@ GameObject:
   - component: {fileID: 4773756532028438671}
   - component: {fileID: 7289795344020359561}
   - component: {fileID: 3598595569813144619}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10973,7 +10973,7 @@ GameObject:
   - component: {fileID: 6807504944674841658}
   - component: {fileID: 7387226917948075117}
   - component: {fileID: 719817666090014123}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Particle System (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
