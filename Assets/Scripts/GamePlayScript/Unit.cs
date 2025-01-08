@@ -3,7 +3,9 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using DG.Tweening;
+using Unity.Mathematics;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 public class Unit : MonoBehaviour, IDamageable
@@ -22,7 +24,12 @@ public class Unit : MonoBehaviour, IDamageable
     public List<Unit> squad;
     private IDamageable target;
     [SerializeField] private Slider lifeSlider;
+    [SerializeField] private Slider powerSlider;
     [SerializeField] private Image coolDownImage;
+    [SerializeField] private ParticleSystem hurted;
+    [SerializeField] private ParticleSystem regenarate;
+    [SerializeField] private ParticleSystem poisoned;
+    [SerializeField] private Bullet bullet;
 
 
     private void Start()
@@ -35,6 +42,19 @@ public class Unit : MonoBehaviour, IDamageable
         canGo = false;
         lifeSlider.maxValue = life;
         lifeSlider.value = life;
+
+        var collide = GetComponent<BoxCollider2D>();
+        
+        var size = collide.size;
+        size.y = data.attackDistance;
+        collide.size = size;
+
+        var offset = collide.offset;
+        offset.y = (float)(0.5 * (data.attackDistance - 1));
+        collide.offset = offset;
+        
+        
+        powerSlider.gameObject.SetActive(data.ability != Ability.none);
         UpdateLifeUI();
     }
 
@@ -58,7 +78,10 @@ public class Unit : MonoBehaviour, IDamageable
       }
       else if (target != null) Attacking(target);
       if (regenerationTimer > 0)
+      {
           regenerationTimer -= Time.deltaTime;
+          powerSlider.value = regenerationTimer;
+      }
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -93,6 +116,7 @@ public class Unit : MonoBehaviour, IDamageable
     {
         if(data.ability != Ability.Shield && squad.Any(x => x.data.ability == Ability.Shield)) squad.Find(x => x.data.ability == Ability.Shield).TakeDamage(damage);
         life -= damage;
+        hurted.Play();
         //transform.DOShakePosition(0.1f);
         UpdateLifeUI();
         if (life <= 0) Death();
@@ -133,8 +157,14 @@ public class Unit : MonoBehaviour, IDamageable
 
     void RegenerateSquad()
     {
-        foreach (var unit in squad) unit.life += 30;
-        print("Regeneration");
+        foreach (var unit in squad) unit.Regenarate();
+    }
+
+    public void Regenarate()
+    {
+        if (life + 30 < data.life) life += 30;
+        else life = data.life;
+        regenarate.Play();
     }
 
     private void OnTriggerExit2D(Collider2D other)
@@ -145,10 +175,19 @@ public class Unit : MonoBehaviour, IDamageable
 
     private void Attacking(IDamageable target)
     {
-        print("attack");
-        target.TakeDamage(data.attack);
         timer = data.attackSpeed;
+        if(data.type == Type.ranger) Shooting();
+        else target.TakeDamage(data.attack);
     }
+
+    private void Shooting()
+    {
+        var attack = Instantiate(bullet, transform.position, quaternion.identity);
+        attack.damage = data.attack;
+        attack.area = data.AttackArea;
+        attack.target = target;
+    }
+    public Vector3 pos() => transform.position;
 }
 
 public enum Column
