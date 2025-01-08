@@ -22,7 +22,7 @@ public class Unit : MonoBehaviour, IDamageable
     private float squadSpeed;
     public Column col;
     public List<Unit> squad;
-    private IDamageable target;
+    public IDamageable target;
     [SerializeField] private Slider lifeSlider;
     [SerializeField] private Slider powerSlider;
     [SerializeField] private Image coolDownImage;
@@ -56,14 +56,17 @@ public class Unit : MonoBehaviour, IDamageable
 
     void CheckRange()
     {
-        var start =new Vector2(transform.position.x, transform.position.y + (isPlayer ? 1 : -1));
-        RaycastHit2D hit = Physics2D.Raycast(start, isPlayer ? Vector2.up : -Vector2.up);
+        var start =new Vector2(transform.position.x, transform.position.y + (isPlayer ? 0.5f : -0.5f));
+        RaycastHit2D hit = Physics2D.Raycast(start, isPlayer ? Vector2.up : -Vector2.up, data.attackDistance);
+        Debug.DrawRay(start, (isPlayer ? Vector2.up : -Vector2.up) *  data.attackDistance, Color.black);
         if (hit)
         {
             if ((hit.collider.gameObject.GetComponent<Tower>() && hit.collider.gameObject.GetComponent<Tower>().isPlayer == isPlayer) || (hit.collider.gameObject.GetComponent<Unit>() && hit.collider.gameObject.GetComponent<Unit>().isPlayer == isPlayer)) return;
 
             if (!hit.collider.gameObject.GetComponent(typeof(IDamageable))) return;
             target = hit.collider.gameObject.GetComponent<IDamageable>();
+            canGo = false;
+            attackingTower = true;
         }
         else target = null;
     }
@@ -72,14 +75,14 @@ public class Unit : MonoBehaviour, IDamageable
     {
         CheckRange();
         var step = squadSpeed * Time.deltaTime;
-        if (currentTarget && canGo && target == null)
+        if (currentTarget && canGo && squad.All(x => x.target == null))
             transform.position = Vector2.MoveTowards(transform.position,
                 new Vector2(transform.position.x, currentTarget.position.y), step);
         if (timer > 0)
         {
             timer -= Time.deltaTime;
             coolDownImage.fillAmount = timer / data.attackSpeed;
-        } else  if(target != null) Attacking(target);
+        } else if (target != null) Attacking(target);
         if (regenerationTimer > 0)
         {
             regenerationTimer -= Time.deltaTime;
@@ -168,8 +171,16 @@ public class Unit : MonoBehaviour, IDamageable
         if ((other.gameObject.GetComponent<Tower>() && other.gameObject.GetComponent<Tower>().isPlayer == isPlayer) || (other.gameObject.GetComponent<Unit>() && other.gameObject.GetComponent<Unit>().isPlayer == isPlayer)) return;
 
         if (!other.gameObject.GetComponent(typeof(IDamageable))) return;
-        if (attackingTower) return;
+        if (attackingTower || squad.Any(x => x.target != null)) return;
         foreach (var unit in squad) unit.ResetTarget();
+    }
+    
+    private void OnTriggerStay2D(Collider2D other)
+    {
+        if(!other.gameObject.GetComponent(typeof(IDamageable))) return;
+        if (other.gameObject.GetComponent<Tower>() && other.gameObject.GetComponent<Tower>().isPlayer == isPlayer) return;
+        if (other.gameObject.GetComponent<Unit>() && other.gameObject.GetComponent<Unit>().isPlayer == isPlayer) return;
+        target = other.gameObject.GetComponent<IDamageable>();
     }
 
     private void Attacking(IDamageable target)
