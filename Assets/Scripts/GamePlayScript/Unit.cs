@@ -79,12 +79,11 @@ public class Unit : MonoBehaviour, IDamageable
         {
             timer -= Time.deltaTime;
             coolDownImage.fillAmount = timer / data.attackSpeed;
-        }
-        else if (target != null) Attacking(target);
+        } else  if(target != null) Attacking(target);
         if (regenerationTimer > 0)
         {
             regenerationTimer -= Time.deltaTime;
-            powerSlider.value = regenerationTimer;
+            powerSlider.value = regenerationTimer;    
         }
     }
 
@@ -166,6 +165,9 @@ public class Unit : MonoBehaviour, IDamageable
 
     private void OnTriggerExit2D(Collider2D other)
     {
+        if ((other.gameObject.GetComponent<Tower>() && other.gameObject.GetComponent<Tower>().isPlayer == isPlayer) || (other.gameObject.GetComponent<Unit>() && other.gameObject.GetComponent<Unit>().isPlayer == isPlayer)) return;
+
+        if (!other.gameObject.GetComponent(typeof(IDamageable))) return;
         if (attackingTower) return;
         foreach (var unit in squad) unit.ResetTarget();
     }
