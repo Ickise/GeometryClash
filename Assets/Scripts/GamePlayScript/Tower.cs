@@ -15,6 +15,7 @@ public class Tower : MonoBehaviour, IDamageable
    [SerializeField] private float coolDown = 2;
    [SerializeField] private float timer = 2;
    [SerializeField] public bool isPlayer = false;
+   public Column col;
 
    private bool dead;
    //[SerializeField] private InputAction action;
@@ -26,6 +27,9 @@ public class Tower : MonoBehaviour, IDamageable
       TakeDamage(0);
       timer = coolDown;
    }
+
+
+   public Vector3 pos() => transform.position;
 
    public void TakeDamage(float damage)
    {

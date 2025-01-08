@@ -444,8 +444,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -2.5000916}
-  m_SizeDelta: {x: 156.7651, y: 4.9999}
+  m_AnchoredPosition: {x: -0.00030517578, y: -2.500122}
+  m_SizeDelta: {x: 0.00048828, y: 4.9999}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &35278073
 MonoBehaviour:
@@ -5130,7 +5130,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &600808960
 Transform:
   m_ObjectHideFlags: 0
@@ -5283,7 +5283,7 @@ MonoBehaviour:
   gold: {fileID: 1324736153}
   chest: {fileID: 1635851841}
   chestPanel: {fileID: 1414032993}
-  chestOpen: {fileID: 0}
+  chestOpen: {fileID: 600808967}
 --- !u!114 &600808967
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5353,8 +5353,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -42.965828}
-  m_SizeDelta: {x: 0, y: -100.54}
+  m_AnchoredPosition: {x: 0.00030517578, y: -42.96582}
+  m_SizeDelta: {x: 156.92, y: -100.54}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &624582561
 MonoBehaviour:
@@ -14531,8 +14531,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -104.15}
-  m_SizeDelta: {x: -200, y: 208.3}
+  m_AnchoredPosition: {x: 0, y: -116.70822}
+  m_SizeDelta: {x: 0, y: 233.4166}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1623727222
 MonoBehaviour:
@@ -14547,8 +14547,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Padding:
-    m_Left: 0
-    m_Right: 0
+    m_Left: 50
+    m_Right: 50
     m_Top: 0
     m_Bottom: 0
   m_ChildAlignment: 1
@@ -18004,6 +18004,8 @@ MonoBehaviour:
   maxRankEver: 0
   experienceToNextLevel: 10
   currentExperience: 0
+  newRank: 1
+  newLevel: 1
   currentRank: 0
   experienceToNextRank: 0
   currentRankExperience: 0

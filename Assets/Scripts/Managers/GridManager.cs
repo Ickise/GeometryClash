@@ -176,7 +176,7 @@ public class GridManager : MonoBehaviour
             if (playerTileMap.GetTile(GetMousePosition()))
             {
                 highLight.transform.position = new Vector3(GetMousePosition().x, GetMousePosition().y, -2);
-                if (Inputs.manager.touch.phase == TouchPhase.Ended) SpawnSelected();
+                if (Inputs.manager.touch.phase == TouchPhase.Ended ) SpawnSelected();
             }
         }
 
@@ -240,14 +240,12 @@ public class GridManager : MonoBehaviour
                     throw new ArgumentOutOfRangeException();
             }
         }
-
         squad.Clear();
     }
 
     public void SpawnSelected()
     {
         if (!selected || !selected.data) return;
-        isDragingItem = false;
         Spawning(selected.data);
     }
 

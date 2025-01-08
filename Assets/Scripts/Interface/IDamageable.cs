@@ -4,6 +4,7 @@ using UnityEngine;
 
 public interface IDamageable
 {
+    Vector3 pos();
     void TakeDamage(float damage);
 
 }

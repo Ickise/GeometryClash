@@ -22,28 +22,13 @@ public class ShopMenuManager : MonoBehaviour
     void Start()
     {
         Instantiate();
-        if (PlayerInfo.instance.newRank)
+        chestPanel.SetActive(PlayerInfo.instance.newRank || PlayerInfo.instance.newLevel);
+        if (PlayerInfo.instance.newRank) chestOpen.level = rarity.legendary;
+        else if (PlayerInfo.instance.newLevel)
         {
-            chestPanel.SetActive(true);
-            chestOpen.level = rarity.legendary;
-        }
-        if (PlayerInfo.instance.newLevel)
-        {
-            if(PlayerInfo.instance.currentLevel % 10 != 0)
-            {
-                chestPanel.SetActive(true);
-                chestOpen.level = rarity.legendary;
-            }
-            else if(PlayerInfo.instance.currentLevel % 5 != 0)
-            {
-                chestPanel.SetActive(true);
-                chestOpen.level = rarity.epic;
-            }
-            else
-            {
-                chestPanel.SetActive(true);
-                chestOpen.level = rarity.normal;
-            }
+            if(PlayerInfo.instance.currentLevel % 10 != 0) chestOpen.level = rarity.legendary;
+            else if(PlayerInfo.instance.currentLevel % 5 != 0) chestOpen.level = rarity.epic;
+            else chestOpen.level = rarity.normal;
         }
         
     }
