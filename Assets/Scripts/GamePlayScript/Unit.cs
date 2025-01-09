@@ -115,13 +115,13 @@ public class Unit : MonoBehaviour, IDamageable
         if (currentTarget != Vector3.zero && canGo && squad.All(x => x.target == null)) transform.position = Vector2.MoveTowards(transform.position, new Vector2(transform.position.x, currentTarget.y), step);
         if ((isPlayer && transform.position.y > GridManager.gridManager.TowerPos(isPlayer)))
         {
-            Death();
             InkManager.instance.IncreaseInk(data.cost, isPlayer);
+            Death();
         }
         else if( !isPlayer && transform.position.y < GridManager.gridManager.TowerPos(isPlayer))
         {
-            Death();
             InkManager.instance.IncreaseInk(data.cost, isPlayer);
+            Death();
         }
     }
 

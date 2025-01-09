@@ -29,7 +29,11 @@ public class GameManager : MonoBehaviour
          Destroy(this);
       else manager = this;
    }
-   
+
+   public void TimeBack()
+   {
+      Time.timeScale = 1;
+   }
    
    private void SetInfos()
    {
@@ -45,6 +49,13 @@ public class GameManager : MonoBehaviour
       if(PlayerInfo.instance&& PlayerInfo.instance.currentOpponent) SetInfos();
    }
 
+   public void EndedGame()
+   {
+      if(GridManager.gridManager.enemyTower.FindAll(x => x.currentLife > 0).Count > GridManager.gridManager.playerTower.FindAll(x => x.currentLife > 0).Count) GameOver();
+      else if(GridManager.gridManager.enemyTower.FindAll(x => x.currentLife > 0).Count < GridManager.gridManager.playerTower.FindAll(x => x.currentLife > 0).Count) GameOver(true);
+      else GameOver(GridManager.gridManager.allUnitsPlayer() > GridManager.gridManager.allUnitsIA());
+   }
+
    public void CheckTowers()
    {
       if(!GridManager.gridManager.enemyTower.Find(x => x.currentLife > 0))GameOver(true);
@@ -52,6 +63,7 @@ public class GameManager : MonoBehaviour
    }
    private void GameOver(bool win = false)
    {
+      Time.timeScale = 0;
       print(win ? "win" : "lose");
       endPanel.SetActive(true); 
       var xpPoint = win ? 100 : 10;

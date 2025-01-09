@@ -56,6 +56,9 @@ public class GridManager : MonoBehaviour
         highLight = Instantiate(highLight);
         placementPreview = Instantiate(placementPreview);
     }
+    
+    public int allUnitsPlayer()  => playerUnitLeft.Count + playerUnitMiddle.Count + playerUnitRight.Count;
+    public int allUnitsIA()  => iaUnitLeft.Count + iaUnitMiddle.Count + iaUnitRight.Count;
 
     public Vector3 GetPosTarget(bool isPlayer = true) => isPlayer ? Vector3.up*100 : Vector3.down * 100;
 
@@ -192,7 +195,7 @@ public class GridManager : MonoBehaviour
         if (Inputs.manager.touch.phase == TouchPhase.Moved) SelectSquad();
     }
     
-    public float TowerPos(bool isPlayer) => isPlayer ? enemyTower[0].transform.position.y+10 : playerTower[0].transform.position.y-10;
+    public float TowerPos(bool isPlayer) => isPlayer ? enemyTower[0].transform.position.y+4 : playerTower[0].transform.position.y-4;
 
     public void ResetPos()
     {
@@ -262,7 +265,6 @@ public class GridManager : MonoBehaviour
                     throw new ArgumentOutOfRangeException();
             }
         }
-        print(playerUnitLeft.Count);
         squad.Clear();
     }
 

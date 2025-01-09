@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 public class TimeManager : MonoBehaviour
 {
-    [SerializeField] private int initialTime;
+    [SerializeField] private int initialTime ;
     [SerializeField] private float firstTriggerTime;
     [SerializeField] private float secondTriggerTime;
     [SerializeField] private float lastTriggerTime;
@@ -18,10 +18,13 @@ public class TimeManager : MonoBehaviour
     {
         time += Time.deltaTime;
         var currentTime = (initialTime - time);
-        if (currentTime / initialTime <= 0) return;
-        timerImg.fillAmount = currentTime / initialTime;
-        int minutes = Mathf.FloorToInt(currentTime / 60f);
-        int seconds = Mathf.FloorToInt(currentTime - minutes * 60);
-        timerTxt.text = $"{minutes:0}:{seconds:00}";
+        if (currentTime / initialTime <= 0) GameManager.manager.EndedGame();
+        else
+        {
+            timerImg.fillAmount = currentTime / initialTime;
+            int minutes = Mathf.FloorToInt(currentTime / 60f);
+            int seconds = Mathf.FloorToInt(currentTime - minutes * 60);
+            timerTxt.text = $"{minutes:0}:{seconds:00}";
+        }
     }
 }

@@ -85,13 +85,13 @@ public class InkManager : MonoBehaviour
     {
         if (isPlayer)
         {
-            if (playerInk < decreaseValue) return;
-            playerInk -= decreaseValue;
+            if (playerInk < decreaseValue) playerInk = 0;
+            else playerInk -= decreaseValue;
         }
         else
         {
-            if (enemyInk < decreaseValue) return;
-            enemyInk -= decreaseValue;
+            if (enemyInk < decreaseValue) enemyInk = 0;
+            else enemyInk -= decreaseValue;
         }
     }
     
@@ -99,6 +99,7 @@ public class InkManager : MonoBehaviour
     {
         if (isPlayer)
         {
+            print(increaseValue);
             playerInkProduction += increaseValue;
         }
         else
