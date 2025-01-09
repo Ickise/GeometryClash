@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c58036245d4ac964995b0f7c57079ab2, type: 3}
-  m_Name: LastTestEffect
+  m_Script: {fileID: 11500000, guid: 62b805ec7b8215549abe960a2d75e6cd, type: 3}
+  m_Name: UnitAttackSpeedBoostEffect
   m_EditorClassIdentifier: 
-  isConditional: 1
+  boostValue: 1

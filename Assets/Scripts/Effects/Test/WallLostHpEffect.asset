@@ -9,6 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6e279975380925f46977f89f5ca40ab1, type: 3}
-  m_Name: SecondTestEffect
+  m_Script: {fileID: 11500000, guid: c58036245d4ac964995b0f7c57079ab2, type: 3}
+  m_Name: WallLostHpEffect
   m_EditorClassIdentifier: 
+  hpToLoose: 20

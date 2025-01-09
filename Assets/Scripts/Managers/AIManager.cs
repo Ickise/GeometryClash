@@ -27,8 +27,8 @@ public class AiManagerV2 : MonoBehaviour
 
     [SerializeField, Header("Debug")] private List<float> columnsWeight;
 
-    private List<float> currentAiTowersLife;
-    private List<float> currentPlayerTowersLife;
+    [SerializeField]  private List<float> currentAiTowersLife;
+    [SerializeField]  private List<float> currentPlayerTowersLife;
 
     private List<Transform> currentAiTowersTransforms;
 
@@ -226,12 +226,6 @@ public class AiManagerV2 : MonoBehaviour
     {
         for (int i = 0; i < totalColumns; i++)
         {
-            if (!effectManager.columnEffects[i].IsConditional())
-            {
-                //  Debug.Log($"La colonne {columnEffects[i]} n'a pas un effet conditionnel");
-                return;
-            }
-
             if (!gridManager.EffectInCol(SwitchColumn(i), true) && !gridManager.EffectInCol(SwitchColumn(i)))
             {
                 // Debug.Log(
@@ -447,13 +441,13 @@ public class AiManagerV2 : MonoBehaviour
         switch (choosenColumn)
         {
             case Column.left:
-                position = new Vector2(-1 + unitPosition.x, 6 + unitPosition.y+1);
+                position = new Vector2(-1 + unitPosition.x, 6 + unitPosition.y); //changer la valeur en testant
                 break;
             case Column.middle:
-                position = new Vector2(1 + unitPosition.x, 6 + unitPosition.y+1);
+                position = new Vector2(1 + unitPosition.x, 6 + unitPosition.y);
                 break;
             case Column.right:
-                position = new Vector2(3 + unitPosition.x, 6 + unitPosition.y+1);
+                position = new Vector2(3 + unitPosition.x, 6 + unitPosition.y);
                 break;
         }
 

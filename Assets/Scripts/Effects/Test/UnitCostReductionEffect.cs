@@ -2,25 +2,27 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "FirstTestEffect", menuName = "ScriptableObject/IEffect/FirstTest")]
+[CreateAssetMenu(fileName = "UnitCostReductionEffect", menuName = "ScriptableObjects/IEffect/UnitCostReductionEffect")]
 public class UnitCostReductionEffect : ScriptableObject, IEffect
 {
-    [SerializeField] private bool isConditional;
-
     [SerializeField] private float discount;
 
-    public void ApplyEffect(Unit unit, bool isPlayer)
+    public void ApplyEffect(List<Unit> units, bool isPlayer)
     {
-        if (unit.data.type == ChooseRandomType())
+        for (int i = 0; i < units.Count; i++)
         {
-            float discountAmount = unit.data.cost * (discount / 100);
+            if (units[i].data.type == ChooseRandomType())
+            {
+                float discountAmount = units[i].data.cost * (discount / 100);
 
-            int discountPrice = (int)(unit.data.cost - discountAmount);
-            //  Debug.Log($"ink avant: {InkManager.instance.enemyInk}");
-            //  Debug.Log($"original price : {unit.data.cost} and discount price with 10 reduction : {discountPrice} ink après: {InkManager.instance.enemyInk}");
-            InkManager.instance.IncreaseInk(discountPrice, isPlayer);
-            // Debug.Log($"ink après : {InkManager.instance.enemyInk}");
+                int discountPrice = (int)(units[i].data.cost - discountAmount);
+                InkManager.instance.IncreaseInk(discountPrice, isPlayer);
+            }
         }
+    }
+
+    public void RemoveEffect(List<Unit> units, bool isPlayer)
+    {
     }
 
     private Type ChooseRandomType()
@@ -31,11 +33,6 @@ public class UnitCostReductionEffect : ScriptableObject, IEffect
         return enumList[randomIndex];
     }
 
-    public bool IsConditional()
-    {
-        return isConditional;
-    }
-
     public bool UnlockedForPlayer(bool isPlayer = true)
     {
         throw new System.NotImplementedException();
@@ -44,5 +41,10 @@ public class UnitCostReductionEffect : ScriptableObject, IEffect
     public bool IsUnlocked()
     {
         throw new System.NotImplementedException();
+    }
+
+    public bool AffectEnemy()
+    {
+        return false;
     }
 }
