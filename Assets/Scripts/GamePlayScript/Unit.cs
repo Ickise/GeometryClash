@@ -11,18 +11,18 @@ using UnityEngine.UI;
 public class Unit : MonoBehaviour, IDamageable
 {
     [HideInInspector] public UnitScriptable data;
-    private Transform currentTarget;
+    private Vector3 currentTarget;
     private SpriteRenderer sprite;
     private float timer;
     private float life;
     public bool isPlayer;
     public bool canGo;
-    private bool attackingTower;
+    private Tower attackingTower;
     private float regenerationTimer;
     private float squadSpeed;
     public Column col;
     public List<Unit> squad;
-    public IDamageable target;
+    private IDamageable target;
     [SerializeField] private Slider lifeSlider;
     [SerializeField] private Slider powerSlider;
     [SerializeField] private Image coolDownImage;
@@ -30,6 +30,18 @@ public class Unit : MonoBehaviour, IDamageable
     [SerializeField] private ParticleSystem regenarate;
     [SerializeField] private ParticleSystem poisoned;
     [SerializeField] private Bullet bullet;
+    [SerializeField] private ParticleSystem shortRangeAttack;
+
+    
+    public bool CheckPlayer(bool currentPlayer)
+    {
+        return currentPlayer == isPlayer;
+    }
+
+    public bool CheckLine(Column currentCol)
+    {
+        return col == currentCol;
+    }
 
 
     private void Start()
@@ -42,7 +54,7 @@ public class Unit : MonoBehaviour, IDamageable
         canGo = false;
         lifeSlider.maxValue = life;
         lifeSlider.value = life;
-        
+        gameObject.layer = isPlayer ? LayerMask.NameToLayer("UnitsPlayer") : LayerMask.NameToLayer("UnitsIA");
         powerSlider.gameObject.SetActive(data.ability != Ability.none);
         UpdateLifeUI();
     }
@@ -50,34 +62,43 @@ public class Unit : MonoBehaviour, IDamageable
     public  void ResetTarget(bool resetCanGo = true)
     {
         canGo = resetCanGo;
-        currentTarget = isPlayer ? GridManager.gridManager.enemyTower[0].transform : GridManager.gridManager.playerTower[0].transform; // à modifier
+        currentTarget =  GridManager.gridManager.getPosTarget(); // à modifier
         squadSpeed = squad.Sum(unit => unit.data.moveSpeed) / squad.Count;
     }
 
-    void CheckRange()
+    private void CheckRange()
     {
-        var start =new Vector2(transform.position.x, transform.position.y + (isPlayer ? 0.5f : -0.5f));
-        RaycastHit2D hit = Physics2D.Raycast(start, isPlayer ? Vector2.up : -Vector2.up, data.attackDistance);
-        Debug.DrawRay(start, (isPlayer ? Vector2.up : -Vector2.up) *  data.attackDistance, Color.black);
+        var start =new Vector2(transform.position.x, transform.position.y + (isPlayer ? 0.75f : -0.75f));
+        var layer = LayerMask.NameToLayer("UnitsIA");
+        RaycastHit2D hit = Physics2D.Raycast(start, isPlayer ? Vector2.up : -Vector2.up, data.attackDistance - 0.75f); 
         if (hit)
         {
-            if ((hit.collider.gameObject.GetComponent<Tower>() && hit.collider.gameObject.GetComponent<Tower>().isPlayer == isPlayer) || (hit.collider.gameObject.GetComponent<Unit>() && hit.collider.gameObject.GetComponent<Unit>().isPlayer == isPlayer)) return;
-
-            if (!hit.collider.gameObject.GetComponent(typeof(IDamageable))) return;
+            Debug.DrawRay(start, (isPlayer ? Vector2.up : -Vector2.up) * hit.distance, Color.blue);
+            if (!hit.collider.gameObject.GetComponent(typeof(IDamageable))|| hit.collider.gameObject.GetComponent<IDamageable>().CheckPlayer(isPlayer)) return;
+            if(!hit.collider.gameObject.GetComponent<IDamageable>().CheckLine(col)) return;
+            if(hit.collider.gameObject.GetComponent<Tower>() && hit.collider.gameObject.GetComponent<Tower>().dead)
+            {
+                canGo = true;
+                target = null;
+                return;
+            }
             target = hit.collider.gameObject.GetComponent<IDamageable>();
-            canGo = false;
-            attackingTower = true;
+            foreach (var unit in squad) unit.canGo = false;
         }
-        else target = null;
+        else
+        {
+            target = null;
+            Debug.DrawRay(start, (isPlayer ? Vector2.up : -Vector2.up) *  data.attackDistance, Color.black);
+        }
     }
 
     private void Update()
     {
         CheckRange();
         var step = squadSpeed * Time.deltaTime;
-        if (currentTarget && canGo && squad.All(x => x.target == null))
+        if (currentTarget != Vector3.zero && canGo && squad.All(x => x.target == null))
             transform.position = Vector2.MoveTowards(transform.position,
-                new Vector2(transform.position.x, currentTarget.position.y), step);
+                new Vector2(transform.position.x, currentTarget.y), step);
         if (timer > 0)
         {
             timer -= Time.deltaTime;
@@ -93,28 +114,35 @@ public class Unit : MonoBehaviour, IDamageable
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (!other.gameObject.GetComponent(typeof(IDamageable))) return;
+        if(!other.GetComponent<IDamageable>().CheckLine(col)) return;
         if (other.gameObject.GetComponent<Tower>() && other.gameObject.GetComponent<Tower>().isPlayer == isPlayer) return;
-        print(other.gameObject.name);
-        if (other.gameObject.GetComponent<Unit>()) 
-        {
-            foreach (var unit in squad) unit.canGo = false;
-            return;
-        }
         if (squad.Contains(other.gameObject.GetComponent<Unit>()))
         {
             canGo = false;
             return;
         }
-        currentTarget = null;
-        if (other.gameObject.GetComponent<Tower>() && other.gameObject.GetComponent<Tower>().isPlayer != isPlayer) attackingTower = true;
+        if(other.GetComponent<Tower>() && other.GetComponent<Tower>().dead) return;
         foreach (var unit in squad) unit.canGo = false;
     }
     
 
-    public void TakeDamage(float damage)
+    public void TakeDamage(float damage, Vector2 area = new Vector2())
     {
-        if(data.ability != Ability.Shield && squad.Any(x => x.data.ability == Ability.Shield)) squad.Find(x => x.data.ability == Ability.Shield).TakeDamage(damage);
+        if(data.ability != Ability.Shield && squad.Any(x => x.data.ability == Ability.Shield))
+        {
+            squad.Find(x => x.data.ability == Ability.Shield).TakeDamage(damage);
+            return;
+        }
         life -= damage;
+        if(area.x > 1)
+        {
+            if(isPlayer) foreach (var unit in squad.Where(unit => Mathf.Approximately(transform.position.x, unit.transform.position.x) && unit.CheckLine(col))) unit.TakeDamage(damage);
+        }
+
+        if (area.y > 1)
+        {
+            foreach (var unit in squad.Where(unit => Mathf.Approximately(transform.position.y, unit.transform.position.y) && !Mathf.Approximately(transform.position.y, unit.transform.position.y) && unit.CheckLine(col))) unit.TakeDamage(damage);
+        }
         hurted.Play();
         //transform.DOShakePosition(0.1f);
         UpdateLifeUI();
@@ -171,7 +199,7 @@ public class Unit : MonoBehaviour, IDamageable
         if ((other.gameObject.GetComponent<Tower>() && other.gameObject.GetComponent<Tower>().isPlayer == isPlayer) || (other.gameObject.GetComponent<Unit>() && other.gameObject.GetComponent<Unit>().isPlayer == isPlayer)) return;
 
         if (!other.gameObject.GetComponent(typeof(IDamageable))) return;
-        if (attackingTower || squad.Any(x => x.target != null)) return;
+        if (!attackingTower.dead || squad.Any(x => x.target != null)) return;
         foreach (var unit in squad) unit.ResetTarget();
     }
     
@@ -180,14 +208,19 @@ public class Unit : MonoBehaviour, IDamageable
         if(!other.gameObject.GetComponent(typeof(IDamageable))) return;
         if (other.gameObject.GetComponent<Tower>() && other.gameObject.GetComponent<Tower>().isPlayer == isPlayer) return;
         if (other.gameObject.GetComponent<Unit>() && other.gameObject.GetComponent<Unit>().isPlayer == isPlayer) return;
-        target = other.gameObject.GetComponent<IDamageable>();
+        //target = other.gameObject.GetComponent<IDamageable>();
     }
 
     private void Attacking(IDamageable target)
     {
         timer = data.attackSpeed;
+        if(attackingTower && attackingTower.dead) return;
         if(data.type == Type.ranger) Shooting();
-        else target.TakeDamage(data.attack);
+        else
+        {
+            shortRangeAttack.Play();
+            target.TakeDamage(data.attack, data.AttackArea);
+        }
     }
 
     private void Shooting()
@@ -197,6 +230,7 @@ public class Unit : MonoBehaviour, IDamageable
         attack.area = data.AttackArea;
         attack.target = target;
         attack.isPlayer = isPlayer;
+        attack.area = data.AttackArea;
     }
     public Vector3 pos() => transform.position;
 }

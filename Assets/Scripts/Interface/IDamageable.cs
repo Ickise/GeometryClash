@@ -5,6 +5,8 @@ using UnityEngine;
 public interface IDamageable
 {
     Vector3 pos();
-    void TakeDamage(float damage);
+    bool CheckPlayer(bool currentPlayer);
+    bool CheckLine(Column currentCol);
+    void TakeDamage(float damage, Vector2 area = new Vector2());
 
 }

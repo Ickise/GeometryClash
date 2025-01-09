@@ -447,13 +447,13 @@ public class AiManagerV2 : MonoBehaviour
         switch (choosenColumn)
         {
             case Column.left:
-                position = new Vector2(-1 + unitPosition.x, 6 + unitPosition.y);
+                position = new Vector2(-1 + unitPosition.x, 6 + unitPosition.y+1);
                 break;
             case Column.middle:
-                position = new Vector2(1 + unitPosition.x, 6 + unitPosition.y);
+                position = new Vector2(1 + unitPosition.x, 6 + unitPosition.y+1);
                 break;
             case Column.right:
-                position = new Vector2(3 + unitPosition.x, 6 + unitPosition.y);
+                position = new Vector2(3 + unitPosition.x, 6 + unitPosition.y+1);
                 break;
         }
 

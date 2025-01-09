@@ -19,7 +19,7 @@ MonoBehaviour:
   attack: 40
   attackSpeed: 3.3
   attackDistance: 4
-  AttackArea: {x: 1, y: 1}
+  AttackArea: {x: 1, y: 2}
   moveSpeed: 9
   shots: 2
   RechargeTime: 4

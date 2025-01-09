@@ -17,7 +17,7 @@ public class Tower : MonoBehaviour, IDamageable
    [SerializeField] public bool isPlayer = false;
    public Column col;
 
-   private bool dead;
+   public bool dead;
    //[SerializeField] private InputAction action;
 
 
@@ -30,8 +30,18 @@ public class Tower : MonoBehaviour, IDamageable
 
 
    public Vector3 pos() => transform.position;
+   public bool CheckPlayer(bool currentPlayer)
+   {
+      return currentPlayer == isPlayer;
+   }
 
-   public void TakeDamage(float damage)
+   public bool CheckLine(Column currentCol)
+   {
+      return currentCol == col;
+   }
+
+
+   public void TakeDamage(float damage, Vector2 area = new Vector2())
    {
       currentLife -= damage;
       lifeSlider.value = currentLife/maxLife ;

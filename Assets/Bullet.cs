@@ -20,7 +20,7 @@ public class Bullet : MonoBehaviour
         float step = Time.deltaTime;
         transform.position = Vector3.MoveTowards(transform.position, target.pos(), step);
         if(transform.position != target.pos()) return;
-        target.TakeDamage(damage);
+        target.TakeDamage(damage, area);
         Destroy(gameObject);
         
     }

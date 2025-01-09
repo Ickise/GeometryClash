@@ -42,7 +42,7 @@ public class ReloadUnits : Editor
                 if (type == typeof(bool))
                     currentVariable.SetValue(newUnit, bool.Parse($"{(dataLines[i].Split(";")[y])}"));
                 if (type == typeof(Vector2))
-                    currentVariable.SetValue(newUnit, new Vector2(float.Parse($"{(dataLines[i].Split(";")[y])}", NumberStyles.Float), float.Parse($"{(dataLines[i].Split(";")[y])}", NumberStyles.Float))); 
+                    currentVariable.SetValue(newUnit, new Vector2(float.Parse($"{dataLines[i].Split(";")[y].Split("|")[0]}", NumberStyles.Float), float.Parse($"{dataLines[i].Split(";")[y].Split("|")[1]}", NumberStyles.Float))); 
                 if (type == typeof(rarity))
                     currentVariable.SetValue(newUnit, Enum.Parse(typeof(rarity),$"{(dataLines[i].Split(";")[y])}"));
                 if (type == typeof(Ability))

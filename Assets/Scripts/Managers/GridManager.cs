@@ -11,6 +11,7 @@ public class GridManager : MonoBehaviour
     private Grid grid;
     private List<Tile> tiles;
     [SerializeField] private Tilemap playerTileMap;
+    [SerializeField] private Tilemap enemyTileMap;
     public Vector3Int currentTile;
     [SerializeField] public Vector2 previousMousePos;
     [SerializeField] public GameObject highLight;
@@ -44,6 +45,7 @@ public class GridManager : MonoBehaviour
     private IEffect middleEffect;
     private IEffect rightEffect;
 
+    [SerializeField] private int unitMax = 4;
 
     private void Awake()
     {
@@ -54,6 +56,14 @@ public class GridManager : MonoBehaviour
         highLight = Instantiate(highLight);
         placementPreview = Instantiate(placementPreview);
     }
+
+    public List<Unit> GetUnitsInLine(Column col, bool isPlayer= true)
+    {
+        return left;
+    }
+
+
+    public Vector3 getPosTarget(bool isPlayer = true) => isPlayer ? Vector3.up*100 : -Vector3.up*100;
 
     private void Start()
     {
@@ -128,6 +138,12 @@ public class GridManager : MonoBehaviour
                 break;
             default:
                 throw new ArgumentOutOfRangeException();
+        }
+
+        foreach (var unitSquad in unit.squad)
+        {
+            unitSquad.squad.Remove(unit);
+            unitSquad.ResetTarget();
         }
     }
 
@@ -225,21 +241,28 @@ public class GridManager : MonoBehaviour
             switch (unit.col)
             {
                 case Column.left:
-                    if (unit.isPlayer) playerUnitLeft.Add(unit);
-                    else iaUnitLeft.Add(unit);
+                    if (unit.isPlayer)
+                        if(playerUnitLeft.Count < unitMax) playerUnitLeft.Add(unit);
+                    else
+                        if(iaUnitLeft.Count < unitMax) iaUnitLeft.Add(unit);
                     break;
                 case Column.middle:
-                    if (unit.isPlayer) playerUnitMiddle.Add(unit);
-                    else iaUnitMiddle.Add(unit);
+                    if (unit.isPlayer) 
+                        if(playerUnitMiddle.Count < unitMax) playerUnitMiddle.Add(unit);
+                    else 
+                        if(iaUnitMiddle.Count < unitMax) iaUnitMiddle.Add(unit);
                     break;
                 case Column.right:
-                    if (unit.isPlayer) playerUnitRight.Add(unit);
-                    else iaUnitRight.Add(unit);
+                    if (unit.isPlayer) 
+                        if(playerUnitRight.Count < unitMax) playerUnitRight.Add(unit);
+                    else 
+                        if(iaUnitRight.Count < unitMax) iaUnitRight.Add(unit);
                     break;
                 default:
                     throw new ArgumentOutOfRangeException();
             }
         }
+        print(playerUnitLeft.Count);
         squad.Clear();
     }
 
