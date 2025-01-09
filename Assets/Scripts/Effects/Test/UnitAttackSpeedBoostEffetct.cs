@@ -15,6 +15,14 @@ public class UnitAttackSpeedBoostEffect : ScriptableObject, IEffect
         }
     }
 
+    public void RemoveEffect(List<Unit> units, bool isPlayer)
+    {
+        for (int i = 0; i < units.Count; i++)
+        {
+            units[i].data.attackSpeed -= boostValue;
+        }
+    }
+
     public bool UnlockedForPlayer(bool isPlayer = true)
     {
         throw new System.NotImplementedException();

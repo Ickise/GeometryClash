@@ -22,6 +22,11 @@ public class WallLostHpEffect : ScriptableObject, IEffect
         }
     }
 
+    public void RemoveEffect(List<Unit> units, bool isPlayer)
+    {
+        
+    }
+
     private int GetActiveColumn()
     {
         for (int i = 0; i < EffectManager.instance.columnEffects.Count; i++)

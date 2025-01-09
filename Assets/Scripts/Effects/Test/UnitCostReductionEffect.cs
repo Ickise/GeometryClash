@@ -21,6 +21,10 @@ public class UnitCostReductionEffect : ScriptableObject, IEffect
         }
     }
 
+    public void RemoveEffect(List<Unit> units, bool isPlayer)
+    {
+    }
+
     private Type ChooseRandomType()
     {
         List<Type> enumList = new List<Type>((Type[])Enum.GetValues(typeof(Type)));

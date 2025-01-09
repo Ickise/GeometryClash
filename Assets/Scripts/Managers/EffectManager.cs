@@ -21,7 +21,9 @@ public class EffectManager : MonoBehaviour
 
     private List<IEffect> selectedEffects; //les 3 effets sélectionnés aléatoirement
 
-    private List<bool> columnEffectsIsRevealed;
+    [SerializeField] private List<bool> columnEffectsIsRevealed  = new List<bool> { false, false, false };
+
+    private GridManager gridManager;
 
     private void Awake()
     {
@@ -39,8 +41,6 @@ public class EffectManager : MonoBehaviour
             Destroy(gameObject);
         }
 
-        UpdateIsRevealedList();
-
         ConvertAvailableEffects(); //cast des ScriptableObjects en IEffect
 
         SelectRandomEffects(); //la sélection des 3 effets aléatoires
@@ -52,16 +52,7 @@ public class EffectManager : MonoBehaviour
 
     private void Start()
     {
-    }
-
-    private void UpdateIsRevealedList()
-    {
-        columnEffectsIsRevealed = new List<bool>();
-
-        for (int i = 0; i < 3; i++)
-        {
-            columnEffectsIsRevealed.Add(false);
-        }
+        gridManager = GridManager.gridManager;
     }
 
     private void ConvertAvailableEffects()
@@ -91,20 +82,15 @@ public class EffectManager : MonoBehaviour
         List<IEffect> shuffledEffects = new List<IEffect>(selectedEffects);
         Shuffle(shuffledEffects); //on mélange la liste pour prendre les trois premiers
 
-        selectedEffects = new List<IEffect>();
-        for (int i = 0; i < 3; i++)
-        {
-            selectedEffects.Add(shuffledEffects[i]);
-        }
+        selectedEffects = new List<IEffect> { shuffledEffects[0], shuffledEffects[1], shuffledEffects[2] };
     }
 
     private void AssignEffectsToColumns()
     {
-        columnEffects = new List<IEffect>();
+        columnEffects = new List<IEffect> { selectedEffects[0], selectedEffects[1], selectedEffects[2] };
 
         for (int i = 0; i < 3; i++) //1 effet par grande colonne
         {
-            columnEffects.Add(selectedEffects[i]);
             _effectUI.UpdateEffectNames(selectedEffects[i].GetType().Name, i);
         }
     }
@@ -161,5 +147,64 @@ public class EffectManager : MonoBehaviour
     public void ApplyEffectOnUnits(List<Unit> units, bool isPlayer, IEffect effectToApply)
     {
         effectToApply.ApplyEffect(units, isPlayer);
+    }
+
+    public void RemoveEffectFromUnits(List<Unit> units, bool isPlayer, IEffect effectToRemove)
+    {
+        effectToRemove.RemoveEffect(units, isPlayer);
+    }
+    
+    public List<Unit> GetPlayerUnitsInColumn(int columnIndex)
+    {
+        switch (columnIndex)
+        {
+            case 0:
+                if (gridManager.left == null)
+                {
+                    return new List<Unit>();
+                }
+                return gridManager.left;
+            case 1:
+                if (gridManager.middle == null)
+                {
+                    return new List<Unit>();
+                }
+                return gridManager.middle;
+            case 2:
+                if (gridManager.right == null)
+                {
+                    return new List<Unit>();
+                }
+                return gridManager.right;
+        }
+
+        return new List<Unit>();
+    }
+    
+    public List<Unit> GetAIUnitsInColumn(int columnIndex)
+    {
+        switch (columnIndex)
+        {
+            case 0:
+                if (gridManager.IAleft == null)
+                {
+                    return new List<Unit>();
+                }
+                return gridManager.IAleft;
+            case 1:
+                if (gridManager.IAmiddle == null)
+                {
+                    return new List<Unit>();
+                }
+                return gridManager.IAmiddle;
+            case 2:
+                if (gridManager.IAright == null)
+                {
+                    return new List<Unit>();
+                }
+                return gridManager.IAright;
+        }
+        
+        return new List<Unit>();
     }
 }

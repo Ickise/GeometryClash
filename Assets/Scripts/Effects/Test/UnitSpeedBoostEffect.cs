@@ -14,6 +14,11 @@ public class UnitSpeedBoostEffect : ScriptableObject, IEffect
         }
     }
 
+    public void RemoveEffect(List<Unit> units, bool isPlayer)
+    {
+        
+    }
+
     public bool UnlockedForPlayer(bool isPlayer = true)
     {
         throw new System.NotImplementedException();

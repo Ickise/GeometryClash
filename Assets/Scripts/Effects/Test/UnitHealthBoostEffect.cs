@@ -10,7 +10,12 @@ public class UnitHealthBoostEffect : ScriptableObject, IEffect
     {
        // unit.life += boostValue; mettre en public
     }
-    
+
+    public void RemoveEffect(List<Unit> units, bool isPlayer)
+    {
+       // unit.life += boostValue;
+    }
+
     public bool UnlockedForPlayer(bool isPlayer = true)
     {
         throw new System.NotImplementedException();

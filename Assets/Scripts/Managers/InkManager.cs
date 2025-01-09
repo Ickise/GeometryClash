@@ -10,6 +10,9 @@ public class InkManager : MonoBehaviour
      Tooltip(
          "Cette variable permet de modifier le temps qu'il faut pour générer de l'encre et update le visuel du stock d'encre, 1 = 1sec")]
     private float interval = 1f;
+    
+    [SerializeField] private int playerInkProduction = 1;
+    [SerializeField] private int enemyInkProduction = 1;
 
     [SerializeField, Tooltip("Permet de modifier le nombre d'encre en stock en début de partie")]
     private int startingInkStock;
@@ -18,7 +21,7 @@ public class InkManager : MonoBehaviour
 
     private float time;
 
-    public int enemyInk = 0;
+    [HideInInspector] public int enemyInk = 0;
 
     private void Awake()
     {
@@ -46,21 +49,19 @@ public class InkManager : MonoBehaviour
         OnInterval();
     }
 
-    //cette fonction permet qu'à chaque interval l'intérieur de la fonction se joue
     private void OnInterval()
     {
         _inkUI.UpdateRadialImage(time);
 
         if (time >= interval)
         {
-            IncreaseInk(1, true);
-            IncreaseInk(1, false);
+            IncreaseInk(playerInkProduction, true);
+            IncreaseInk(enemyInkProduction, false);
             _inkUI.UpdateInkNumber(playerInk);
             time -= interval;
         }
     }
 
-    //on pourra utiliser cette fonction un peu partout pour ajouter de l'encre
     public void IncreaseInk(int increaseValue, bool isPlayer)
     {
         if (isPlayer)
@@ -73,7 +74,6 @@ public class InkManager : MonoBehaviour
         }
     }
 
-    //on pourra utiliser cette fonction un peu partout pour enlever de l'encre
     public void DecreaseInk(int decreaseValue, bool isPlayer)
     {
         if (isPlayer)
@@ -87,11 +87,28 @@ public class InkManager : MonoBehaviour
             enemyInk -= decreaseValue;
         }
     }
-
-    //je refacto plus tard pour gagner du temps pour le proto
-    public void DecreaseEnemyInk(int decreaseValue)
+    
+    public void IncreaseInkProduction(int increaseValue, bool isPlayer)
     {
-        if (enemyInk < decreaseValue) return;
-        enemyInk -= decreaseValue;
+        if (isPlayer)
+        {
+            playerInkProduction += increaseValue;
+        }
+        else
+        {
+            enemyInkProduction += increaseValue;
+        }
+    }
+    
+    public void DecreaseInkProduction(int decreaseValue, bool isPlayer)
+    {
+        if (isPlayer)
+        {
+            playerInkProduction -= decreaseValue;
+        }
+        else
+        {
+            enemyInkProduction -= decreaseValue;
+        }
     }
 }
