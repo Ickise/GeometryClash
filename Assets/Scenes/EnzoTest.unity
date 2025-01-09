@@ -1832,7 +1832,7 @@ Transform:
   m_GameObject: {fileID: 351203940}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1.5, y: 3, z: 0}
+  m_LocalPosition: {x: 1.5, y: 2.5, z: 0}
   m_LocalScale: {x: 2, y: 4.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3761,11 +3761,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   effectActivationTimes:
   - 1
-  - 5
-  - 5
+  - 100
+  - 100
   availableEffects:
-  - {fileID: 11400000, guid: cb5375cd11376ed4e8efc0b2bf8364a6, type: 2}
-  - {fileID: 11400000, guid: f3498ea9038648444bd8b0ca7b35e6d4, type: 2}
+  - {fileID: 11400000, guid: c975faa7efa51d944abdc092cb26ff3e, type: 2}
+  - {fileID: 11400000, guid: c975faa7efa51d944abdc092cb26ff3e, type: 2}
   - {fileID: 11400000, guid: c975faa7efa51d944abdc092cb26ff3e, type: 2}
   _effectUI: {fileID: 1655666127}
   columnEffectsIsRevealed: 000000
@@ -7075,7 +7075,7 @@ Transform:
   m_GameObject: {fileID: 1720419638}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 3.5, y: 3, z: 0}
+  m_LocalPosition: {x: 3.5, y: 2.5, z: 0}
   m_LocalScale: {x: 2, y: 4.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -9138,7 +9138,7 @@ Transform:
   m_GameObject: {fileID: 2126943017}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.5, y: 3, z: 0}
+  m_LocalPosition: {x: -0.5, y: 2.5, z: 0}
   m_LocalScale: {x: 2, y: 4.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

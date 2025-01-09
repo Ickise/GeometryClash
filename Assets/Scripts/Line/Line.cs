@@ -12,25 +12,31 @@ public class Line : MonoBehaviour
 
     private IEffect lineEffect;
     private EffectManager effectManager;
-    private bool lastControl;
+    private bool? lastControl;
 
     private void Start()
     {
         effectManager = EffectManager.instance;
+        
         lineEffect = effectManager.columnEffects[index];
-        lastControl = IsPlayerPossession();
-        ApplyEffectToUnits(lastControl);
     }
 
     private void Update()
     {
         LinePosition();
-        bool currentControl = IsPlayerPossession();
+        bool? currentControl = IsPlayerPossession();
 
         if (currentControl != lastControl)
         {
-            RemoveEffectFromUnits(lastControl);
-            ApplyEffectToUnits(currentControl);
+            if (lastControl.HasValue)
+            {
+                RemoveEffectFromUnits(lastControl.Value);
+
+            }
+            if (currentControl.HasValue)
+            {
+                ApplyEffectToUnits(currentControl.Value);
+            }
             lastControl = currentControl;
         }
 
@@ -38,12 +44,22 @@ public class Line : MonoBehaviour
         SetInfo(effectManager.IsColumnRevealed(index));
     }
 
-    private void SetTarget(bool isPlayer)
+    private void SetTarget(bool? isPlayer)
     {
         if (!effectManager.IsColumnRevealed(index)) return;
 
-        backgroundSpriteRenderer.color = isPlayer ? Color.blue : Color.red;
-        logoSpriteRenderer.color = isPlayer ? (lineEffect.AffectEnemy() ? Color.red : Color.blue) : (lineEffect.AffectEnemy() ? Color.blue : Color.red);
+        if (isPlayer.HasValue)
+        {
+            backgroundSpriteRenderer.color = isPlayer.Value ? Color.blue : Color.red;
+            logoSpriteRenderer.color = isPlayer.Value
+                ? (lineEffect.AffectEnemy() ? Color.red : Color.blue)
+                : (lineEffect.AffectEnemy() ? Color.blue : Color.red);
+        }
+        else
+        {
+            backgroundSpriteRenderer.color = Color.gray;
+            logoSpriteRenderer.color = Color.gray;
+        }
     }
 
     private void SetInfo(bool isRevealed)
@@ -56,23 +72,34 @@ public class Line : MonoBehaviour
 
     private void LinePosition()
     {
-        line.transform.position = new Vector3(line.transform.position.x, Mathf.Clamp(line.transform.position.y, 1, 4.5f));
+        line.transform.position =
+            new Vector3(line.transform.position.x, Mathf.Clamp(line.transform.position.y, 1, 4.5f));
     }
 
-    private bool IsPlayerPossession()
+    private bool? IsPlayerPossession()
     {
-        return line.transform.position.y > 2.5f;
+        if (line.transform.position.y > 2.5f)
+        {
+            return true;
+        }
+        if (line.transform.position.y < 2.5f)
+        {
+            return false;
+        }
+        return null;
     }
 
     private void ApplyEffectToUnits(bool isPlayer)
     {
-        List<Unit> units = isPlayer ? effectManager.GetPlayerUnitsInColumn(index) : effectManager.GetAIUnitsInColumn(index);
+        List<Unit> units =
+            isPlayer ? effectManager.GetPlayerUnitsInColumn(index) : effectManager.GetAIUnitsInColumn(index);
         effectManager.ApplyEffectOnUnits(units, isPlayer, lineEffect);
     }
-    
+
     private void RemoveEffectFromUnits(bool isPlayer)
     {
-        List<Unit> units = isPlayer ? effectManager.GetPlayerUnitsInColumn(index) : effectManager.GetAIUnitsInColumn(index);
+        List<Unit> units =
+            isPlayer ? effectManager.GetPlayerUnitsInColumn(index) : effectManager.GetAIUnitsInColumn(index);
         effectManager.RemoveEffectFromUnits(units, isPlayer, lineEffect);
     }
 }

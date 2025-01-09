@@ -9,17 +9,41 @@ public class UnitAttackSpeedBoostEffect : ScriptableObject, IEffect
 
     public void ApplyEffect(List<Unit> units, bool isPlayer)
     {
-        for (int i = 0; i < units.Count; i++)
+        if (isPlayer)
         {
-            units[i].data.attackSpeed += boostValue;
+            for (int i = 0; i < units.Count; i++)
+            {
+                units[i].data.attackSpeed += boostValue;
+                Debug.Log(units[i].data.attackSpeed);
+            }
+        }
+        else
+        {
+            for (int i = 0; i < units.Count; i++)
+            {
+                units[i].data.attackSpeed += boostValue;
+                Debug.Log(units[i].data.attackSpeed);
+            }
         }
     }
 
     public void RemoveEffect(List<Unit> units, bool isPlayer)
     {
-        for (int i = 0; i < units.Count; i++)
+        if (isPlayer)
         {
-            units[i].data.attackSpeed -= boostValue;
+            for (int i = 0; i < units.Count; i++)
+            {
+                units[i].data.attackSpeed -= boostValue;
+                Debug.Log(units[i].data.attackSpeed);
+            }
+        }
+        else
+        {
+            for (int i = 0; i < units.Count; i++)
+            {
+                units[i].data.attackSpeed -= boostValue;
+                Debug.Log(units[i].data.attackSpeed);
+            }
         }
     }
 
