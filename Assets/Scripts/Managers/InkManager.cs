@@ -15,19 +15,26 @@ public class InkManager : MonoBehaviour
     [SerializeField] private int enemyInkProduction = 1;
 
     [SerializeField, Tooltip("Permet de modifier le nombre d'encre en stock en début de partie")]
-    private int startingInkStock;
+    private int startingInkStock = 10;
 
-    private int playerInk = 0;
+    private int playerInk = 10;
 
     private float time;
 
-    [HideInInspector] public int enemyInk = 0;
+    [HideInInspector] public int enemyInk = 10;
 
     private void Awake()
     {
         PreInitialize();
     }
 
+    public bool CheckPlayerInk(int cost)
+    {
+        var price = cost <= playerInk;
+        if (!price) GridManager.gridManager.ResetPos();
+        return price;
+    }
+    
     private void PreInitialize()
     {
         if (instance == null)

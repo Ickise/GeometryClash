@@ -11,6 +11,7 @@ public class GridManager : MonoBehaviour
     private Grid grid;
     private List<Tile> tiles;
     [SerializeField] private Tilemap playerTileMap;
+    [SerializeField] private Tilemap enemyTileMap;
     public Vector3Int currentTile;
     [SerializeField] public Vector2 previousMousePos;
     [SerializeField] public GameObject highLight;
@@ -31,6 +32,7 @@ public class GridManager : MonoBehaviour
     public List<Unit> IAmiddle = new();
     public List<Unit> IAright = new();
 
+
     private List<Unit> playerUnitLeft = new();
     private List<Unit> playerUnitMiddle = new();
     private List<Unit> playerUnitRight = new();
@@ -42,7 +44,9 @@ public class GridManager : MonoBehaviour
     private IEffect leftEffect;
     private IEffect middleEffect;
     private IEffect rightEffect;
-    
+
+    [SerializeField] private int unitMax = 4;
+
     private void Awake()
     {
         if (gridManager != null)
@@ -52,6 +56,8 @@ public class GridManager : MonoBehaviour
         highLight = Instantiate(highLight);
         placementPreview = Instantiate(placementPreview);
     }
+
+    public Vector3 GetPosTarget(bool isPlayer = true) => isPlayer ? Vector3.up*100 : Vector3.down * 100;
 
     private void Start()
     {
@@ -127,6 +133,12 @@ public class GridManager : MonoBehaviour
             default:
                 throw new ArgumentOutOfRangeException();
         }
+
+        foreach (var unitSquad in unit.squad)
+        {
+            unitSquad.squad.Remove(unit);
+            unitSquad.ResetTarget();
+        }
     }
 
     Vector3Int GetMousePosition()
@@ -156,7 +168,6 @@ public class GridManager : MonoBehaviour
             SendSquad(right);
         }
     }
-
     private void Update()
     {
         isDragingItem = selected;
@@ -165,8 +176,7 @@ public class GridManager : MonoBehaviour
         if (selected && Inputs.manager.touch.phase == TouchPhase.Ended && !playerTileMap.GetTile(GetMousePosition()))
         {
             selected = null;
-            placementPreview.transform.position = new Vector3(100, 100, 100);
-            highLight.transform.position = new Vector3(100, 100, 100);
+            ResetPos();
         }
         else if (selected)
         {
@@ -180,6 +190,14 @@ public class GridManager : MonoBehaviour
 
         if (cooldown > 0) cooldown -= Time.deltaTime;
         if (Inputs.manager.touch.phase == TouchPhase.Moved) SelectSquad();
+    }
+    
+    public float TowerPos(bool isPlayer) => isPlayer ? enemyTower[0].transform.position.y+10 : playerTower[0].transform.position.y-10;
+
+    public void ResetPos()
+    {
+        placementPreview.transform.position = new Vector3(100, 100, 100);
+        highLight.transform.position = new Vector3(100, 100, 100);
     }
 
     private void PlacementPreview()
@@ -223,27 +241,34 @@ public class GridManager : MonoBehaviour
             switch (unit.col)
             {
                 case Column.left:
-                    if (unit.isPlayer) playerUnitLeft.Add(unit);
-                    else iaUnitLeft.Add(unit);
+                    if (unit.isPlayer)
+                        if(playerUnitLeft.Count < unitMax) playerUnitLeft.Add(unit);
+                    else
+                        if(iaUnitLeft.Count < unitMax) iaUnitLeft.Add(unit);
                     break;
                 case Column.middle:
-                    if (unit.isPlayer) playerUnitMiddle.Add(unit);
-                    else iaUnitMiddle.Add(unit);
+                    if (unit.isPlayer) 
+                        if(playerUnitMiddle.Count < unitMax) playerUnitMiddle.Add(unit);
+                    else 
+                        if(iaUnitMiddle.Count < unitMax) iaUnitMiddle.Add(unit);
                     break;
                 case Column.right:
-                    if (unit.isPlayer) playerUnitRight.Add(unit);
-                    else iaUnitRight.Add(unit);
+                    if (unit.isPlayer) 
+                        if(playerUnitRight.Count < unitMax) playerUnitRight.Add(unit);
+                    else 
+                        if(iaUnitRight.Count < unitMax) iaUnitRight.Add(unit);
                     break;
                 default:
                     throw new ArgumentOutOfRangeException();
             }
         }
+        print(playerUnitLeft.Count);
         squad.Clear();
     }
 
     public void SpawnSelected()
     {
-        if (!selected || !selected.data) return;
+        if (!selected || !selected.data || !Inputs.manager.touch.ended) return;
         Spawning(selected.data);
     }
 
@@ -254,10 +279,15 @@ public class GridManager : MonoBehaviour
                  middle.Find(x => x.transform.position == posToCheck) ||
                  right.Find(x => x.transform.position == posToCheck));
     }
+    
 
     public void Spawning(UnitScriptable unit, bool isPlayer = true, Vector2 position = default)
     {
-        print("spawn");
+        if(isPlayer && !InkManager.instance.CheckPlayerInk(unit.cost))
+        {
+            selected = null;
+            return;
+        }
         InkManager.instance.DecreaseInk(unit.cost, isPlayer);
         cooldown = 0.5f;
         Vector2 currentPos = isPlayer ? highLight.transform.position : position;
@@ -284,7 +314,6 @@ public class GridManager : MonoBehaviour
                 else IAright.Add(current);
                 break;
         }
-
         if (isPlayer)highLight.transform.position = new Vector3(100, 100, 100);
         if (isPlayer)placementPreview.transform.position = new Vector3(100, 100, 100);
         if (isPlayer) selected = null;

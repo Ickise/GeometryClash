@@ -46,7 +46,6 @@ public class Unit : MonoBehaviour, IDamageable
 
     private void Start()
     {
-        ResetTarget();
         sprite = GetComponent<SpriteRenderer>();
         life = data.life;
         if(data.visual) sprite.sprite = data.visual;
@@ -56,13 +55,14 @@ public class Unit : MonoBehaviour, IDamageable
         lifeSlider.value = life;
         gameObject.layer = isPlayer ? LayerMask.NameToLayer("UnitsPlayer") : LayerMask.NameToLayer("UnitsIA");
         powerSlider.gameObject.SetActive(data.ability != Ability.none);
+        ResetTarget();
         UpdateLifeUI();
     }
 
     public  void ResetTarget(bool resetCanGo = true)
     {
         canGo = resetCanGo;
-        currentTarget =  GridManager.gridManager.getPosTarget(); // à modifier
+        currentTarget =  isPlayer ? Vector3.up * 20: Vector3.down *20; // à modifier
         squadSpeed = squad.Sum(unit => unit.data.moveSpeed) / squad.Count;
     }
 
@@ -95,19 +95,33 @@ public class Unit : MonoBehaviour, IDamageable
     private void Update()
     {
         CheckRange();
-        var step = squadSpeed * Time.deltaTime;
-        if (currentTarget != Vector3.zero && canGo && squad.All(x => x.target == null))
-            transform.position = Vector2.MoveTowards(transform.position,
-                new Vector2(transform.position.x, currentTarget.y), step);
+        Move();
         if (timer > 0)
         {
             timer -= Time.deltaTime;
             coolDownImage.fillAmount = timer / data.attackSpeed;
-        } else if (target != null) Attacking(target);
+        } 
+        else if (target != null) Attacking(target);
         if (regenerationTimer > 0)
         {
             regenerationTimer -= Time.deltaTime;
             powerSlider.value = regenerationTimer;    
+        }
+    }
+
+    private void Move()
+    {
+        var step = squadSpeed * Time.deltaTime;
+        if (currentTarget != Vector3.zero && canGo && squad.All(x => x.target == null)) transform.position = Vector2.MoveTowards(transform.position, new Vector2(transform.position.x, currentTarget.y), step);
+        if ((isPlayer && transform.position.y > GridManager.gridManager.TowerPos(isPlayer)))
+        {
+            Death();
+            InkManager.instance.IncreaseInk(data.cost, isPlayer);
+        }
+        else if( !isPlayer && transform.position.y < GridManager.gridManager.TowerPos(isPlayer))
+        {
+            Death();
+            InkManager.instance.IncreaseInk(data.cost, isPlayer);
         }
     }
 
@@ -179,7 +193,7 @@ public class Unit : MonoBehaviour, IDamageable
     {
         foreach (var unit in squad.Where(unit => unit != this)) unit.squad.Remove(this);
         GridManager.gridManager.DestroyUnit(this);
-        Destroy(gameObject, 0.5f);
+        Destroy(gameObject);
     }
 
     void RegenerateSquad()
