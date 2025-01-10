@@ -45,7 +45,9 @@ public class GridManager : MonoBehaviour
     private IEffect middleEffect;
     private IEffect rightEffect;
 
-    [SerializeField] private int unitMax = 4;
+    private int unitMax = 4;
+    
+    
 
     private void Awake()
     {
@@ -57,8 +59,8 @@ public class GridManager : MonoBehaviour
         placementPreview = Instantiate(placementPreview);
     }
     
-    public int allUnitsPlayer()  => playerUnitLeft.Count + playerUnitMiddle.Count + playerUnitRight.Count;
-    public int allUnitsIA()  => iaUnitLeft.Count + iaUnitMiddle.Count + iaUnitRight.Count;
+    public int AllUnitsPlayer()  => playerUnitLeft.Count + playerUnitMiddle.Count + playerUnitRight.Count;
+    public int AllUnitsIa()  => iaUnitLeft.Count + iaUnitMiddle.Count + iaUnitRight.Count;
     
 
     private void Start()
@@ -303,16 +305,19 @@ public class GridManager : MonoBehaviour
         switch (currentPos.x)
         {
             case < 0.5f:
-                if (current.isPlayer) left.Add(current);
-                else IAleft.Add(current);
+                if (current.isPlayer) 
+                    if (playerUnitLeft.Count < unitMax) left.Add(current);
+                else if(iaUnitLeft.Count < unitMax)IAleft.Add(current);
                 break;
             case < 3f:
-                if (current.isPlayer) middle.Add(current);
-                else IAmiddle.Add(current);
+                if (current.isPlayer) 
+                    if (playerUnitMiddle.Count < unitMax)middle.Add(current);
+                else if(iaUnitMiddle.Count < unitMax) IAmiddle.Add(current);
                 break;
             default:
-                if (current.isPlayer) right.Add(current);
-                else IAright.Add(current);
+                if (current.isPlayer) 
+                    if (playerUnitRight.Count < unitMax)right.Add(current);
+                else if(iaUnitRight.Count < unitMax) IAright.Add(current);
                 break;
         }
         if (isPlayer)highLight.transform.position = new Vector3(100, 100, 100);

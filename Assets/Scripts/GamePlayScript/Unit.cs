@@ -37,6 +37,8 @@ public class Unit : MonoBehaviour, IDamageable
     public float bonusSpeed;
     public float bonusHealth;
 
+    private GridManager grid;
+
     
     public bool CheckPlayer(bool currentPlayer)
     {
@@ -51,6 +53,7 @@ public class Unit : MonoBehaviour, IDamageable
 
     private void Start()
     {
+        grid = GridManager.gridManager;
         sprite = GetComponent<SpriteRenderer>();
         life = data.life;
         if(data.visual) sprite.sprite = data.visual;
@@ -120,10 +123,10 @@ public class Unit : MonoBehaviour, IDamageable
         if (canGo && squad.All(x => x.target == null)) transform.position = Vector2.MoveTowards(transform.position, new Vector2(transform.position.x, currentTarget.y), step);
         switch (isPlayer)
         {
-            case true when transform.position.y > GridManager.gridManager.TowerPos(isPlayer):
+            case true when transform.position.y > grid.TowerPos(isPlayer):
                 InkManager.instance.IncreaseInk(data.cost, isPlayer);
                 break;
-            case false when transform.position.y < GridManager.gridManager.TowerPos(isPlayer):
+            case false when transform.position.y < grid.TowerPos(isPlayer):
                 InkManager.instance.IncreaseInk(data.cost, isPlayer);
                 break;
         }
@@ -196,7 +199,7 @@ public class Unit : MonoBehaviour, IDamageable
     void Death()
     {
         foreach (var unit in squad.Where(unit => unit != this)) unit.squad.Remove(this);
-        GridManager.gridManager.DestroyUnit(this);
+        grid.DestroyUnit(this);
         Destroy(gameObject);
     }
 
@@ -216,7 +219,6 @@ public class Unit : MonoBehaviour, IDamageable
     private void OnTriggerExit2D(Collider2D other)
     {
         if ((other.gameObject.GetComponent<Tower>() && other.gameObject.GetComponent<Tower>().isPlayer == isPlayer) || (other.gameObject.GetComponent<Unit>() && other.gameObject.GetComponent<Unit>().isPlayer == isPlayer)) return;
-
         if (!other.gameObject.GetComponent(typeof(IDamageable))) return;
         if (!attackingTower.dead || squad.Any(x => x.target != null)) return;
         foreach (var unit in squad) unit.ResetTarget();

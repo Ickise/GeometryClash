@@ -53,7 +53,7 @@ public class GameManager : MonoBehaviour
    {
       if(GridManager.gridManager.enemyTower.FindAll(x => x.currentLife > 0).Count > GridManager.gridManager.playerTower.FindAll(x => x.currentLife > 0).Count) GameOver();
       else if(GridManager.gridManager.enemyTower.FindAll(x => x.currentLife > 0).Count < GridManager.gridManager.playerTower.FindAll(x => x.currentLife > 0).Count) GameOver(true);
-      else GameOver(GridManager.gridManager.allUnitsPlayer() > GridManager.gridManager.allUnitsIA());
+      else GameOver(GridManager.gridManager.AllUnitsPlayer() > GridManager.gridManager.AllUnitsIa());
    }
 
    public void CheckTowers()
