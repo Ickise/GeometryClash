@@ -803,7 +803,7 @@ TilemapRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -1
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0.029999971, y: 0.029999971, z: 0}
   m_MaxChunkCount: 16
@@ -1318,7 +1318,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -2
   m_Sprite: {fileID: -1283519923, guid: 98fd6769e1be9624c9a35aafd9d4aa6c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -1944,7 +1944,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -2
   m_Sprite: {fileID: -1283519923, guid: 98fd6769e1be9624c9a35aafd9d4aa6c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -3915,16 +3915,16 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1379669502}
-        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
-        m_MethodName: Reload
-        m_Mode: 1
+      - m_Target: {fileID: 1379669504}
+        m_TargetAssemblyTypeName: SceneLoader, Assembly-CSharp
+        m_MethodName: LoadScene
+        m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument: MenuNavigation
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &750049103
@@ -5492,7 +5492,7 @@ TilemapRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -1
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0.029999971, y: 0.029999971, z: 0}
   m_MaxChunkCount: 16
@@ -6935,12 +6935,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 345b24ed4c2270b4fa067d960b8b737d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  possibleUnits:
-  - {fileID: 11400000, guid: cbefff5aee5c3ac42a317b0a58696cf8, type: 2}
-  - {fileID: 11400000, guid: 853b599884876244d9e4db5ced1b342b, type: 2}
-  - {fileID: 11400000, guid: 3133d58c97b4a8346beb87cba3ce5bb5, type: 2}
-  - {fileID: 11400000, guid: 65ba8f4bebf4ae549829e8361ff203d6, type: 2}
-  - {fileID: 11400000, guid: 7d85f1ebe35c6bf4eabca496bb179b4c, type: 2}
+  possibleUnits: []
   currentShop: []
   shopTransform: {fileID: 966421981}
   cardPrefab: {fileID: 4670199729493797464, guid: b4a0b4d935d42a2489344d7100f64022, type: 3}
@@ -6972,7 +6967,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c146421dc07df644eb8e931864cb9806, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  initialTime: 10
+  initialTime: 150
   firstTriggerTime: 0
   secondTriggerTime: 0
   lastTriggerTime: 0
@@ -8595,10 +8590,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   deck:
   - {fileID: 11400000, guid: b53de9a16ea7d6d458de2baa010e599b, type: 2}
-  - {fileID: 11400000, guid: b53de9a16ea7d6d458de2baa010e599b, type: 2}
-  - {fileID: 11400000, guid: b53de9a16ea7d6d458de2baa010e599b, type: 2}
-  - {fileID: 11400000, guid: b53de9a16ea7d6d458de2baa010e599b, type: 2}
-  - {fileID: 11400000, guid: b53de9a16ea7d6d458de2baa010e599b, type: 2}
+  - {fileID: 11400000, guid: 9041b2c17253a7646af1af2a81be35e4, type: 2}
+  - {fileID: 11400000, guid: 2a27341e273328c4497d0ec29fa54efa, type: 2}
+  - {fileID: 11400000, guid: 04f783f89a8e2084cb443dea67d5a038, type: 2}
+  - {fileID: 11400000, guid: d6cd38f6572ce444981ad3a0c1b8aa2d, type: 2}
   money: 420
   currentLevel: 1
   maxRankEver: 0
@@ -9215,7 +9210,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -2
   m_Sprite: {fileID: -1283519923, guid: 98fd6769e1be9624c9a35aafd9d4aa6c, type: 3}
   m_Color: {r: 0.6698113, g: 0.6698113, b: 0.6698113, a: 1}
   m_FlipX: 0
@@ -10461,7 +10456,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -1
+  m_SortingOrder: -10
   m_Sprite: {fileID: 21300000, guid: 2789f39c09e8b344d93971176a555606, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
