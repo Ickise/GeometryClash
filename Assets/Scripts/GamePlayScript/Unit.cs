@@ -38,7 +38,7 @@ public class Unit : MonoBehaviour, IDamageable
     public float bonusHealth;
 
     private GridManager grid;
-
+    public bool sent;
     
     public bool CheckPlayer(bool currentPlayer)
     {

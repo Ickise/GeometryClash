@@ -288,6 +288,7 @@ public class GridManager : MonoBehaviour
             selected = null;
             return;
         }
+        
         cooldown = 0.5f;
         Vector2 currentPos = isPlayer ? highLight.transform.position : position;
         if (!CanBePlacedHere(currentPos, isPlayer)) return;
