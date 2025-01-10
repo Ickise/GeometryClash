@@ -28,7 +28,7 @@ public class Line : MonoBehaviour
     {
         LinePosition();
         bool? currentControl = IsPlayerPossession();
-
+        
         if (currentControl != lastControl)
         {
             if (lastControl.HasValue)
@@ -44,7 +44,7 @@ public class Line : MonoBehaviour
             lastControl = currentControl;
         }
 
-        SetTarget(currentControl);
+        SetTarget(IsPlayerPossession());
         SetInfo(effectManager.IsColumnRevealed(index));
     }
 
@@ -101,11 +101,11 @@ public class Line : MonoBehaviour
         {
             return true;
         }
-        else if (gridManager.UnitsInCol(column) < gridManager.UnitsInCol(column, true))
+        if (gridManager.UnitsInCol(column) < gridManager.UnitsInCol(column, true))
         {
             return false;
         }
-        else if (gridManager.UnitsInCol(column, false) == gridManager.UnitsInCol(column, true))
+        if (gridManager.UnitsInCol(column) == gridManager.UnitsInCol(column, true))
         {
             return null;
         }

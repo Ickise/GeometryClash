@@ -2154,7 +2154,6 @@ MonoBehaviour:
   - {fileID: 300673408}
   - {fileID: 1866887524}
   - {fileID: 209593213}
-  unitMax: 6
 --- !u!156049354 &357740491
 Grid:
   m_ObjectHideFlags: 0
@@ -3177,7 +3176,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &530304378
 Transform:
   m_ObjectHideFlags: 0
@@ -3218,6 +3217,10 @@ MonoBehaviour:
   - {fileID: 164683077}
   - {fileID: 2065018993}
   - {fileID: 1720385277}
+  lines:
+  - {fileID: 300673408}
+  - {fileID: 1866887524}
+  - {fileID: 209593213}
   chooseAiProfile: {fileID: 11400000, guid: 9bff4d7a6df7f064d9bb52ed6fca417a, type: 2}
   columnsWeight: []
   currentAiTowersLife: []
@@ -4127,9 +4130,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   effectActivationTimes:
-  - 20
-  - 40
-  - 40
+  - 1
+  - 1
+  - 1
   availableEffects:
   - {fileID: 11400000, guid: cb5375cd11376ed4e8efc0b2bf8364a6, type: 2}
   - {fileID: 11400000, guid: f3498ea9038648444bd8b0ca7b35e6d4, type: 2}
@@ -5876,6 +5879,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 60894a922fdb9b845a14dc9d861f0174, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  left: []
+  middle: []
+  right: []
+  isPlayer: 0
 --- !u!483693784 &1106570834
 TilemapRenderer:
   m_ObjectHideFlags: 0
