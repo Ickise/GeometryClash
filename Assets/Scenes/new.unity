@@ -6815,7 +6815,7 @@ MonoBehaviour:
   interval: 1
   playerInkProduction: 1
   enemyInkProduction: 1
-  startingInkStock: 0
+  startingInkStock: 15
   enemyInk: 0
 --- !u!4 &1335561400
 Transform:

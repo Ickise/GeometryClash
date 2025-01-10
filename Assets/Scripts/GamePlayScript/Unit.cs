@@ -31,6 +31,11 @@ public class Unit : MonoBehaviour, IDamageable
     [SerializeField] private ParticleSystem poisoned;
     [SerializeField] private Bullet bullet;
     [SerializeField] private ParticleSystem shortRangeAttack;
+    public float costReduction;
+    public float bonusDamage;
+    public float bonusAttackSpeed;
+    public float bonusSpeed;
+    public float bonusHealth;
 
     
     public bool CheckPlayer(bool currentPlayer)
@@ -62,7 +67,8 @@ public class Unit : MonoBehaviour, IDamageable
     {
         canGo = resetCanGo;
         currentTarget =   new Vector3(0,isPlayer ? 10: -10,0);
-        squadSpeed = squad.Sum(unit => unit.data.moveSpeed) / squad.Count;
+        squadSpeed = squad.Sum(unit => unit.data.moveSpeed) / squad.Count ;
+        squadSpeed += squadSpeed * bonusSpeed;
     }
 
     private void CheckRange()
@@ -98,7 +104,7 @@ public class Unit : MonoBehaviour, IDamageable
         if (timer > 0)
         {
             timer -= Time.deltaTime;
-            coolDownImage.fillAmount = timer / data.attackSpeed;
+            coolDownImage.fillAmount = timer / data.attackSpeed - data.attackSpeed * bonusAttackSpeed;
         } 
         else if (target != null) Attacking(target);
         if (regenerationTimer > 0)
@@ -196,12 +202,13 @@ public class Unit : MonoBehaviour, IDamageable
 
     void RegenerateSquad()
     {
-        foreach (var unit in squad) unit.Regenarate();
+        foreach (var unit in squad) 
+            unit.Regenarate();
     }
 
-    public void Regenarate()
+    public void Regenarate(int bonus = 30, bool percent = false )
     {
-        if (life + 30 < data.life) life += 30;
+        if (life + (percent?  bonus : data.life*bonus) < data.life) life += (percent?  bonus : data.life*bonus);
         else life = data.life;
         regenarate.Play();
     }
@@ -225,24 +232,24 @@ public class Unit : MonoBehaviour, IDamageable
 
     private void Attacking(IDamageable target)
     {
-        timer = data.attackSpeed;
+        timer = data.attackSpeed - data.attackSpeed * bonusAttackSpeed;
         if(attackingTower && attackingTower.dead) return;
         if(data.type == Type.ranger) Shooting();
         else
         {
             shortRangeAttack.Play();
-            target.TakeDamage(data.attack, data.AttackArea);
+            target.TakeDamage(data.attack + data.attack * bonusDamage, data.AttackArea);
         }
     }
 
     private void Shooting()
     {
         var attack = Instantiate(bullet, transform.position, quaternion.identity);
-        attack.damage = data.attack;
+        attack.damage = data.attack + data.attack * bonusDamage;
         attack.area = data.AttackArea;
         attack.target = target;
         attack.isPlayer = isPlayer;
-        attack.area = data.AttackArea;
+        attack.speed = data.attackSpeed + data.attackSpeed * bonusAttackSpeed;
     }
     public Vector3 pos() => transform.position;
 }
