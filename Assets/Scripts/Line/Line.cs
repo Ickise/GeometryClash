@@ -1,23 +1,24 @@
 using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine.UI;
 
 public class Line : MonoBehaviour
 {
-    [SerializeField] private SpriteRenderer backgroundSpriteRenderer;
-    [SerializeField] private SpriteRenderer logoSpriteRenderer;
+    [SerializeField] private Image imageBackground;
+    [SerializeField] private Image imageLogo;
     [SerializeField] private GameObject lockImage;
     [SerializeField] private GameObject line;
     [SerializeField] private Collider2D lineCollider2D;
     [SerializeField] private int index;
 
-    private IEffect lineEffect;
+    public IEffect lineEffect { get; private set; }
     private EffectManager effectManager;
     private bool? lastControl;
 
     private void Start()
     {
         effectManager = EffectManager.instance;
-        
+
         lineEffect = effectManager.columnEffects[index];
     }
 
@@ -31,12 +32,13 @@ public class Line : MonoBehaviour
             if (lastControl.HasValue)
             {
                 RemoveEffectFromUnits(lastControl.Value);
-
             }
+
             if (currentControl.HasValue)
             {
                 ApplyEffectToUnits(currentControl.Value);
             }
+
             lastControl = currentControl;
         }
 
@@ -50,15 +52,15 @@ public class Line : MonoBehaviour
 
         if (isPlayer.HasValue)
         {
-            backgroundSpriteRenderer.color = isPlayer.Value ? Color.blue : Color.red;
-            logoSpriteRenderer.color = isPlayer.Value
+            imageBackground.color = isPlayer.Value ? Color.blue : Color.red;
+            imageLogo.color = isPlayer.Value
                 ? (lineEffect.AffectEnemy() ? Color.red : Color.blue)
                 : (lineEffect.AffectEnemy() ? Color.blue : Color.red);
         }
         else
         {
-            backgroundSpriteRenderer.color = Color.gray;
-            logoSpriteRenderer.color = Color.gray;
+            imageBackground.color = Color.gray;
+            imageLogo.color = Color.gray;
         }
     }
 
@@ -76,16 +78,18 @@ public class Line : MonoBehaviour
             new Vector3(line.transform.position.x, Mathf.Clamp(line.transform.position.y, 1, 4.5f));
     }
 
-    private bool? IsPlayerPossession()
+    public bool? IsPlayerPossession()
     {
         if (line.transform.position.y > 2.5f)
         {
             return true;
         }
+
         if (line.transform.position.y < 2.5f)
         {
             return false;
         }
+
         return null;
     }
 

@@ -21,7 +21,7 @@ public class EffectManager : MonoBehaviour
 
     private List<IEffect> selectedEffects; //les 3 effets sélectionnés aléatoirement
 
-    [SerializeField] private List<bool> columnEffectsIsRevealed  = new List<bool> { false, false, false };
+    [SerializeField] private List<bool> columnEffectsIsRevealed = new List<bool> { false, false, false };
 
     private GridManager gridManager;
 
@@ -146,14 +146,19 @@ public class EffectManager : MonoBehaviour
 
     public void ApplyEffectOnUnits(List<Unit> units, bool isPlayer, IEffect effectToApply)
     {
-        effectToApply.ApplyEffect(units, isPlayer);
+        effectToApply.ApplyEffect(units, isPlayer, null);
+    }
+
+    public void ApplyEffectOnOneUnit(Unit unit, bool isPlayer, IEffect effectToApply)
+    {
+        effectToApply.ApplyEffect(null, isPlayer, unit);
     }
 
     public void RemoveEffectFromUnits(List<Unit> units, bool isPlayer, IEffect effectToRemove)
     {
         effectToRemove.RemoveEffect(units, isPlayer);
     }
-    
+
     public List<Unit> GetPlayerUnitsInColumn(int columnIndex)
     {
         switch (columnIndex)
@@ -163,24 +168,27 @@ public class EffectManager : MonoBehaviour
                 {
                     return new List<Unit>();
                 }
+
                 return gridManager.left;
             case 1:
                 if (gridManager.middle == null)
                 {
                     return new List<Unit>();
                 }
+
                 return gridManager.middle;
             case 2:
                 if (gridManager.right == null)
                 {
                     return new List<Unit>();
                 }
+
                 return gridManager.right;
         }
 
         return new List<Unit>();
     }
-    
+
     public List<Unit> GetAIUnitsInColumn(int columnIndex)
     {
         switch (columnIndex)
@@ -190,21 +198,24 @@ public class EffectManager : MonoBehaviour
                 {
                     return new List<Unit>();
                 }
+
                 return gridManager.IAleft;
             case 1:
                 if (gridManager.IAmiddle == null)
                 {
                     return new List<Unit>();
                 }
+
                 return gridManager.IAmiddle;
             case 2:
                 if (gridManager.IAright == null)
                 {
                     return new List<Unit>();
                 }
+
                 return gridManager.IAright;
         }
-        
+
         return new List<Unit>();
     }
 }

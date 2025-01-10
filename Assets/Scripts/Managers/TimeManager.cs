@@ -14,7 +14,7 @@ public class TimeManager : MonoBehaviour
 
     private float time;
 
-    private void Update()
+    /*private void Update()
     {
         time += Time.deltaTime;
         var currentTime = (initialTime - time);
@@ -26,5 +26,5 @@ public class TimeManager : MonoBehaviour
             int seconds = Mathf.FloorToInt(currentTime - minutes * 60);
             timerTxt.text = $"{minutes:0}:{seconds:00}";
         }
-    }
+    }*/
 }

@@ -5,8 +5,9 @@ using UnityEngine;
 public class WallLostHpEffect : ScriptableObject, IEffect
 {
     [SerializeField] private int hpToLoose;
-    public void ApplyEffect(List<Unit> units, bool isPlayer)
+    public void ApplyEffect(List<Unit> units, bool isPlayer, Unit unit)
     {
+        //à faire avec unit
         bool playerTurretCantTakeAnymore = false;
         bool aITurretCantTakeAnymore = false;
         

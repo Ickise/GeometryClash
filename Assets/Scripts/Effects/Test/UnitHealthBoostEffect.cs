@@ -4,16 +4,36 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "UnitHealthBoostEffect", menuName = "ScriptableObjects/IEffect/UnitHealthBoostEffect")]
 public class UnitHealthBoostEffect : ScriptableObject, IEffect
 {
-    [SerializeField] private int boostValue;
+    [SerializeField, Tooltip("C'est un int donc il faut mettre le nombre exact de PV que cela va ajouter en bonus à l'unité")]
+    private int boostValue = 50;
 
-    public void ApplyEffect(List<Unit> units, bool isPlayer)
+    public void ApplyEffect(List<Unit> units, bool isPlayer, Unit unit)
     {
-       // unit.life += boostValue; mettre en public
+        if (unit != null)
+        {
+            unit.Regenarate(boostValue);
+            Debug.Log(unit.bonusDamage);
+            return;
+        }
+
+        if (units.Count > 0)
+        {
+            for (int i = 0; i < units.Count; i++)
+            {
+                units[i].Regenarate(boostValue);
+            }
+        }
     }
 
     public void RemoveEffect(List<Unit> units, bool isPlayer)
     {
-       // unit.life += boostValue;
+        if (units.Count > 0)
+        {
+            for (int i = 0; i < units.Count; i++)
+            {
+                units[i].Regenarate(-boostValue);
+            }
+        }
     }
 
     public bool UnlockedForPlayer(bool isPlayer = true)

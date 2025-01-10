@@ -4,21 +4,36 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "UnitAttackBoostEffect", menuName = "ScriptableObjects/IEffect/UnitAttackBoostEffect")]
 public class UnitAttackBoostEffect : ScriptableObject, IEffect
 {
-    [SerializeField] private float boostValue;
-
-    public void ApplyEffect(List<Unit> units, bool isPlayer)
+    [SerializeField, Tooltip("C'est un pourcentage")] private float boostValue = 0.5f;
+    
+    public void ApplyEffect(List<Unit> units, bool isPlayer, Unit unit)
     {
-        for (int i = 0; i < units.Count; i++)
+        if (unit != null)
         {
-            units[i].data.attack += boostValue;
+            unit.bonusDamage = boostValue;
+            Debug.Log(unit.bonusDamage);
+            return;
+        }
+
+        if (units.Count > 0)
+        {
+            for (int i = 0; i < units.Count; i++)
+            {
+                units[i].bonusDamage = boostValue;
+                Debug.Log(units[i].bonusDamage);
+            }
         }
     }
 
     public void RemoveEffect(List<Unit> units, bool isPlayer)
     {
-        for (int i = 0; i < units.Count; i++)
+        if (units.Count > 0)
         {
-            units[i].data.attack -= boostValue;
+            for (int i = 0; i < units.Count; i++)
+            {
+                units[i].bonusDamage = 0;
+                Debug.Log(units[i].bonusDamage);
+            }
         }
     }
 

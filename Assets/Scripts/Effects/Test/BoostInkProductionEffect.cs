@@ -5,9 +5,9 @@ using UnityEngine;
     menuName = "ScriptableObjects/IEffect/BoostInkProductionEffect")]
 public class BoostInkProductionEffect : ScriptableObject, IEffect
 {
-    [SerializeField] private int boostValue;
+    [SerializeField] private int boostValue = 1;
 
-    public void ApplyEffect(List<Unit> units, bool isPlayer)
+    public void ApplyEffect(List<Unit> units, bool isPlayer, Unit unit)
     {
         Debug.Log("hey");
         if (isPlayer)

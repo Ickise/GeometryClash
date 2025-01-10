@@ -46,8 +46,9 @@ public class GridManager : MonoBehaviour
     private IEffect rightEffect;
 
     private int unitMax = 4;
-    
-    
+
+    [SerializeField] private List<Line> lines;
+
 
     private void Awake()
     {
@@ -58,10 +59,10 @@ public class GridManager : MonoBehaviour
         highLight = Instantiate(highLight);
         placementPreview = Instantiate(placementPreview);
     }
-    
-    public int AllUnitsPlayer()  => playerUnitLeft.Count + playerUnitMiddle.Count + playerUnitRight.Count;
-    public int AllUnitsIa()  => iaUnitLeft.Count + iaUnitMiddle.Count + iaUnitRight.Count;
-    
+
+    public int AllUnitsPlayer() => playerUnitLeft.Count + playerUnitMiddle.Count + playerUnitRight.Count;
+    public int AllUnitsIa() => iaUnitLeft.Count + iaUnitMiddle.Count + iaUnitRight.Count;
+
 
     private void Start()
     {
@@ -172,11 +173,11 @@ public class GridManager : MonoBehaviour
             SendSquad(right);
         }
     }
+
     private void Update()
     {
         isDragingItem = selected;
         GetMousePosition();
-        CheckEffects();
         if (selected && Inputs.manager.touch.phase == TouchPhase.Ended && !playerTileMap.GetTile(GetMousePosition()))
         {
             selected = null;
@@ -188,15 +189,16 @@ public class GridManager : MonoBehaviour
             if (playerTileMap.GetTile(GetMousePosition()))
             {
                 highLight.transform.position = new Vector3(GetMousePosition().x, GetMousePosition().y, -2);
-                if (Inputs.manager.touch.phase == TouchPhase.Ended ) SpawnSelected();
+                if (Inputs.manager.touch.phase == TouchPhase.Ended) SpawnSelected();
             }
         }
 
         if (cooldown > 0) cooldown -= Time.deltaTime;
         if (Inputs.manager.touch.phase == TouchPhase.Moved) SelectSquad();
     }
-    
-    public float TowerPos(bool isPlayer) => isPlayer ? enemyTower[0].transform.position.y+4 : playerTower[0].transform.position.y-4;
+
+    public float TowerPos(bool isPlayer) =>
+        isPlayer ? enemyTower[0].transform.position.y + 4 : playerTower[0].transform.position.y - 4;
 
     public void ResetPos()
     {
@@ -212,27 +214,6 @@ public class GridManager : MonoBehaviour
         placementPreview.transform.position = vector3;
     }
 
-    private void CheckEffects()
-    {
-        /* if (leftEffect is not null && !leftEffect.IsUnlocked())
-         {
-             if (leftEffect.UnlockedForPlayer()) leftEffect.ApplyEffect(playerUnitLeft);
-             if (leftEffect.UnlockedForPlayer(false)) leftEffect.ApplyEffect(iaUnitLeft);
-         }
-
-         if (middleEffect is not null && !middleEffect.IsUnlocked())
-         {
-             if (middleEffect.UnlockedForPlayer()) middleEffect.ApplyEffect(playerUnitLeft);
-             if (middleEffect.UnlockedForPlayer(false)) middleEffect.ApplyEffect(iaUnitLeft);
-         }
-
-         if (rightEffect is not null && !rightEffect.IsUnlocked())
-         {
-             if (rightEffect.UnlockedForPlayer(true)) rightEffect.ApplyEffect(playerUnitLeft);
-             if (rightEffect.UnlockedForPlayer(false)) rightEffect.ApplyEffect(iaUnitLeft);
-         }*/
-    }
-
     public void SendSquad(List<Unit> squad)
     {
         if ((isDragingItem || selected) && squad[0].isPlayer) return;
@@ -246,26 +227,24 @@ public class GridManager : MonoBehaviour
             {
                 case Column.left:
                     if (unit.isPlayer)
-                        if(playerUnitLeft.Count < unitMax) playerUnitLeft.Add(unit);
-                    else
-                        if(iaUnitLeft.Count < unitMax) iaUnitLeft.Add(unit);
+                        if (playerUnitLeft.Count < unitMax) playerUnitLeft.Add(unit);
+                        else if (iaUnitLeft.Count < unitMax) iaUnitLeft.Add(unit);
                     break;
                 case Column.middle:
-                    if (unit.isPlayer) 
-                        if(playerUnitMiddle.Count < unitMax) playerUnitMiddle.Add(unit);
-                    else 
-                        if(iaUnitMiddle.Count < unitMax) iaUnitMiddle.Add(unit);
+                    if (unit.isPlayer)
+                        if (playerUnitMiddle.Count < unitMax) playerUnitMiddle.Add(unit);
+                        else if (iaUnitMiddle.Count < unitMax) iaUnitMiddle.Add(unit);
                     break;
                 case Column.right:
-                    if (unit.isPlayer) 
-                        if(playerUnitRight.Count < unitMax) playerUnitRight.Add(unit);
-                    else 
-                        if(iaUnitRight.Count < unitMax) iaUnitRight.Add(unit);
+                    if (unit.isPlayer)
+                        if (playerUnitRight.Count < unitMax) playerUnitRight.Add(unit);
+                        else if (iaUnitRight.Count < unitMax) iaUnitRight.Add(unit);
                     break;
                 default:
                     throw new ArgumentOutOfRangeException();
             }
         }
+
         squad.Clear();
     }
 
@@ -282,15 +261,16 @@ public class GridManager : MonoBehaviour
                  middle.Find(x => x.transform.position == posToCheck) ||
                  right.Find(x => x.transform.position == posToCheck));
     }
-    
+
 
     public void Spawning(UnitScriptable unit, bool isPlayer = true, Vector2 position = default)
     {
-        if(isPlayer && !InkManager.instance.CheckPlayerInk(unit.cost))
+        if (isPlayer && !InkManager.instance.CheckPlayerInk(unit.cost))
         {
             selected = null;
             return;
         }
+
         InkManager.instance.DecreaseInk(unit.cost, isPlayer);
         cooldown = 0.5f;
         Vector2 currentPos = isPlayer ? highLight.transform.position : position;
@@ -301,27 +281,75 @@ public class GridManager : MonoBehaviour
         current.gameObject.name = unit.name;
         current.data = unit;
         current.isPlayer = isPlayer;
-        //EffectManager.instance.ApplyEffectOnUnit(current, isPlayer, EffectManager.instance.columnEffects[0]); //à modifier
         switch (currentPos.x)
         {
             case < 0.5f:
-                if (current.isPlayer) 
-                    if (playerUnitLeft.Count < unitMax) left.Add(current);
-                else if(iaUnitLeft.Count < unitMax)IAleft.Add(current);
+                if (current.isPlayer)
+                {
+                    left.Add(current);
+                    if (lines[0].IsPlayerPossession() == true)
+                    {
+                        EffectManager.instance.ApplyEffectOnOneUnit(current, isPlayer,
+                            lines[0].lineEffect);
+                    }
+                }
+                else
+                {
+                    IAleft.Add(current);
+                    if (lines[0].IsPlayerPossession() == false)
+                    {
+                        EffectManager.instance.ApplyEffectOnOneUnit(current, isPlayer,
+                            lines[0].lineEffect);
+                    }
+                }
+
                 break;
             case < 3f:
-                if (current.isPlayer) 
-                    if (playerUnitMiddle.Count < unitMax)middle.Add(current);
-                else if(iaUnitMiddle.Count < unitMax) IAmiddle.Add(current);
+                if (current.isPlayer)
+                {
+                    middle.Add(current);
+                    if (lines[1].IsPlayerPossession() == true)
+                    {
+                        EffectManager.instance.ApplyEffectOnOneUnit(current, isPlayer,
+                            lines[1].lineEffect);
+                    }
+                }
+                else
+                {
+                    IAmiddle.Add(current);
+                    if (lines[1].IsPlayerPossession() == false)
+                    {
+                        EffectManager.instance.ApplyEffectOnOneUnit(current, isPlayer,
+                            lines[1].lineEffect);
+                    }
+                }
+
                 break;
             default:
-                if (current.isPlayer) 
-                    if (playerUnitRight.Count < unitMax)right.Add(current);
-                else if(iaUnitRight.Count < unitMax) IAright.Add(current);
+                if (current.isPlayer)
+                {
+                    right.Add(current);
+                    if (lines[2].IsPlayerPossession() == true)
+                    {
+                        EffectManager.instance.ApplyEffectOnOneUnit(current, isPlayer,
+                            lines[2].lineEffect);
+                    }
+                }
+                else
+                {
+                    IAright.Add(current);
+                    if (lines[2].IsPlayerPossession() == false)
+                    {
+                        EffectManager.instance.ApplyEffectOnOneUnit(current, isPlayer,
+                            lines[2].lineEffect);
+                    }
+                }
+
                 break;
         }
-        if (isPlayer)highLight.transform.position = new Vector3(100, 100, 100);
-        if (isPlayer)placementPreview.transform.position = new Vector3(100, 100, 100);
+
+        if (isPlayer) highLight.transform.position = new Vector3(100, 100, 100);
+        if (isPlayer) placementPreview.transform.position = new Vector3(100, 100, 100);
         if (isPlayer) selected = null;
     }
 }

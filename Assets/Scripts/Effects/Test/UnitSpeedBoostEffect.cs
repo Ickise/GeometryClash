@@ -4,14 +4,25 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "UnitSpeedBoostEffect", menuName = "ScriptableObjects/IEffect/UnitSpeedBoostEffect")]
 public class UnitSpeedBoostEffect : ScriptableObject, IEffect
 {
-    [SerializeField] private float boostValue;
+    [SerializeField, Tooltip("C'est un pourcentage")]
+    private float boostValue = 0.5f;
 
-    public void ApplyEffect(List<Unit> units, bool isPlayer)
+    public void ApplyEffect(List<Unit> units, bool isPlayer, Unit unit)
     {
-        for (int i = 0; i < units.Count; i++)
+        if (unit != null)
         {
-            units[i].data.moveSpeed += boostValue;
-            Debug.Log(units[i].data.moveSpeed);
+            unit.bonusSpeed = boostValue;
+            Debug.Log(unit.bonusSpeed);
+            return;
+        }
+
+        if (units.Count > 0)
+        {
+            for (int i = 0; i < units.Count; i++)
+            {
+                units[i].bonusSpeed = boostValue;
+                Debug.Log(units[i].bonusSpeed);
+            }
         }
     }
 
@@ -19,8 +30,8 @@ public class UnitSpeedBoostEffect : ScriptableObject, IEffect
     {
         for (int i = 0; i < units.Count; i++)
         {
-            units[i].data.moveSpeed -= boostValue;
-            Debug.Log(units[i].data.moveSpeed);
+            units[i].bonusSpeed = 0;
+            Debug.Log(units[i].bonusSpeed);
         }
     }
 

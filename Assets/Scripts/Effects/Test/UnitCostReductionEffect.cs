@@ -5,24 +5,47 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "UnitCostReductionEffect", menuName = "ScriptableObjects/IEffect/UnitCostReductionEffect")]
 public class UnitCostReductionEffect : ScriptableObject, IEffect
 {
-    [SerializeField] private float discount;
+    [SerializeField, Tooltip("Considérez que c'est un pourcentage donc une valeur entre 0 et 1"), Range(0f, 1f)]
+    private float discount;
 
-    public void ApplyEffect(List<Unit> units, bool isPlayer)
+    public void ApplyEffect(List<Unit> units, bool isPlayer, Unit unit)
     {
+        if (unit != null)
+        {
+            if (unit.data.type == ChooseRandomType())
+            {
+                unit.costReduction = unit.data.cost * discount;
+
+                InkManager.instance.IncreaseInk((int)(unit.data.cost - unit.costReduction), isPlayer);
+            }
+
+            return;
+        }
+
+        if (units.Count == 0) return;
+
         for (int i = 0; i < units.Count; i++)
         {
             if (units[i].data.type == ChooseRandomType())
             {
-                float discountAmount = units[i].data.cost * (discount / 100);
+                units[i].costReduction = units[i].data.cost * discount;
 
-                int discountPrice = (int)(units[i].data.cost - discountAmount);
-                InkManager.instance.IncreaseInk(discountPrice, isPlayer);
+                InkManager.instance.IncreaseInk((int)(units[i].data.cost - units[i].costReduction), isPlayer);
             }
         }
     }
 
     public void RemoveEffect(List<Unit> units, bool isPlayer)
     {
+        if (units.Count == 0) return;
+
+        for (int i = 0; i < units.Count; i++)
+        {
+            if (units[i].data.type == ChooseRandomType())
+            {
+                units[i].costReduction = 0;
+            }
+        }
     }
 
     private Type ChooseRandomType()
