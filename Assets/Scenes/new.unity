@@ -741,6 +741,7 @@ GameObject:
   - component: {fileID: 169047012}
   - component: {fileID: 169047011}
   - component: {fileID: 169047013}
+  - component: {fileID: 169047014}
   m_Layer: 0
   m_Name: EnemyPos
   m_TagString: Untagged
@@ -1041,6 +1042,22 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 6, y: 2}
   m_EdgeRadius: 0
+--- !u!114 &169047014
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 169047009}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60894a922fdb9b845a14dc9d861f0174, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  left: []
+  middle: []
+  right: []
+  isPlayer: 0
 --- !u!1 &179657780
 GameObject:
   m_ObjectHideFlags: 0
@@ -5249,6 +5266,7 @@ GameObject:
   - component: {fileID: 1106570834}
   - component: {fileID: 1106570833}
   - component: {fileID: 1106570836}
+  - component: {fileID: 1106570837}
   m_Layer: 0
   m_Name: PlayerPos
   m_TagString: Untagged
@@ -5452,6 +5470,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 60894a922fdb9b845a14dc9d861f0174, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  left: []
+  middle: []
+  right: []
+  isPlayer: 0
 --- !u!483693784 &1106570834
 TilemapRenderer:
   m_ObjectHideFlags: 0
@@ -5561,6 +5583,22 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 6, y: 2}
   m_EdgeRadius: 0
+--- !u!114 &1106570837
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1106570831}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60894a922fdb9b845a14dc9d861f0174, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  left: []
+  middle: []
+  right: []
+  isPlayer: 1
 --- !u!1 &1113188213
 GameObject:
   m_ObjectHideFlags: 0
