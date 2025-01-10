@@ -59,8 +59,7 @@ public class GridManager : MonoBehaviour
     
     public int allUnitsPlayer()  => playerUnitLeft.Count + playerUnitMiddle.Count + playerUnitRight.Count;
     public int allUnitsIA()  => iaUnitLeft.Count + iaUnitMiddle.Count + iaUnitRight.Count;
-
-    public Vector3 GetPosTarget(bool isPlayer = true) => isPlayer ? Vector3.up*100 : Vector3.down * 100;
+    
 
     private void Start()
     {

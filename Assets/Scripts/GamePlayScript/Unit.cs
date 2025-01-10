@@ -55,14 +55,13 @@ public class Unit : MonoBehaviour, IDamageable
         lifeSlider.value = life;
         gameObject.layer = isPlayer ? LayerMask.NameToLayer("UnitsPlayer") : LayerMask.NameToLayer("UnitsIA");
         powerSlider.gameObject.SetActive(data.ability != Ability.none);
-        ResetTarget();
         UpdateLifeUI();
     }
 
     public  void ResetTarget(bool resetCanGo = true)
     {
         canGo = resetCanGo;
-        currentTarget =  isPlayer ? Vector3.up * 20: Vector3.down *20; // à modifier
+        currentTarget =   new Vector3(0,isPlayer ? 10: -10,0);
         squadSpeed = squad.Sum(unit => unit.data.moveSpeed) / squad.Count;
     }
 
@@ -112,16 +111,15 @@ public class Unit : MonoBehaviour, IDamageable
     private void Move()
     {
         var step = squadSpeed * Time.deltaTime;
-        if (currentTarget != Vector3.zero && canGo && squad.All(x => x.target == null)) transform.position = Vector2.MoveTowards(transform.position, new Vector2(transform.position.x, currentTarget.y), step);
-        if ((isPlayer && transform.position.y > GridManager.gridManager.TowerPos(isPlayer)))
+        if (canGo && squad.All(x => x.target == null)) transform.position = Vector2.MoveTowards(transform.position, new Vector2(transform.position.x, currentTarget.y), step);
+        switch (isPlayer)
         {
-            InkManager.instance.IncreaseInk(data.cost, isPlayer);
-            Death();
-        }
-        else if( !isPlayer && transform.position.y < GridManager.gridManager.TowerPos(isPlayer))
-        {
-            InkManager.instance.IncreaseInk(data.cost, isPlayer);
-            Death();
+            case true when transform.position.y > GridManager.gridManager.TowerPos(isPlayer):
+                InkManager.instance.IncreaseInk(data.cost, isPlayer);
+                break;
+            case false when transform.position.y < GridManager.gridManager.TowerPos(isPlayer):
+                InkManager.instance.IncreaseInk(data.cost, isPlayer);
+                break;
         }
     }
 
