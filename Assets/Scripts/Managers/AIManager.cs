@@ -23,12 +23,14 @@ public class AiManagerV2 : MonoBehaviour
     [SerializeField, Header("References")] private List<Tower> currentAiTowers;
     [SerializeField] private List<Tower> currentPlayerTowers;
 
+    [SerializeField] private List<Line> lines;
+
     [SerializeField] private ChooseAiProfile chooseAiProfile;
 
     [SerializeField, Header("Debug")] private List<float> columnsWeight;
 
-    [SerializeField]  private List<float> currentAiTowersLife;
-    [SerializeField]  private List<float> currentPlayerTowersLife;
+    [SerializeField] private List<float> currentAiTowersLife;
+    [SerializeField] private List<float> currentPlayerTowersLife;
 
     private List<Transform> currentAiTowersTransforms;
 
@@ -168,7 +170,6 @@ public class AiManagerV2 : MonoBehaviour
             }
         }
 
-        //  Debug.Log($"La tour avec le moins de PV est celle de la colonne numéro {minIndex}");
         return minIndex;
     }
 
@@ -185,7 +186,6 @@ public class AiManagerV2 : MonoBehaviour
         }
 
         AddColumnsWeightValue(addValue, towerIndex);
-       // Debug.Log($"Add value aIWallLifeModifier ou playerWallLifeModifier {addValue} + {towerIndex}");
     }
 
     private bool ColumnIsRevealed(int columnIndex)
@@ -213,12 +213,10 @@ public class AiManagerV2 : MonoBehaviour
 
             if (!containsEnemies)
             {
-                //  Debug.Log($"La colonne {i} ne contient pas d'ennemis");
                 return;
             }
 
             AddColumnsWeightValue(aIProfileData.enemyInColumnModifier, i);
-           // Debug.Log($"Add value aIProfileData.enemyInColumnModifier {aIProfileData.enemyInColumnModifier} + {i}");
         }
     }
 
@@ -226,29 +224,17 @@ public class AiManagerV2 : MonoBehaviour
     {
         for (int i = 0; i < totalColumns; i++)
         {
-            if (!gridManager.EffectInCol(SwitchColumn(i), true) && !gridManager.EffectInCol(SwitchColumn(i)))
+            switch (lines[i].IsPlayerPossession())
             {
-                // Debug.Log(
-                //       $"La colonne {columnEffects[i]} a gagné des points puisque son effet est conditionnel mais pas débloqué par joueur et IA");
-                AddColumnsWeightValue(aIProfileData.conditionalEffectUncompleteModifier, i);
-               // Debug.Log(
-                  //  $"Add value aIProfileData.conditionalEffectUncompleteModifier {aIProfileData.conditionalEffectUncompleteModifier} + {i}");
-            }
-            else if (gridManager.EffectInCol(SwitchColumn(i), true))
-            {
-                //   Debug.Log(
-                //       $"La colonne {columnEffects[i]} a gagné des points puisque son effet est condtionnel et complété par l'IA");
-                AddColumnsWeightValue(aIProfileData.aIConditionalEffectCompleteModifier, i);
-              //  Debug.Log(
-                   // $"Add value aIProfileData.aIConditionalEffectCompleteModifier {aIProfileData.aIConditionalEffectCompleteModifier} + {i}");
-            }
-            else if (gridManager.EffectInCol(SwitchColumn(i)))
-            {
-                //   Debug.Log(
-                //       $"La colonne {columnEffects[i]} a perdu des points puisque son effet est condtionnel mais complété par le joueur");
-                RemoveColumnsWeightValue(aIProfileData.playerConditionalEffectCompleteModifier, i);
-               // Debug.Log(
-               //     $"Remove value aIProfileData.playerConditionalEffectCompleteModifier {aIProfileData.playerConditionalEffectCompleteModifier} + {i}");
+                case true:
+                    RemoveColumnsWeightValue(aIProfileData.playerConditionalEffectCompleteModifier, i);
+                    break;
+                case false:
+                    AddColumnsWeightValue(aIProfileData.aIConditionalEffectCompleteModifier, i);
+                    break;
+                case null:
+                    AddColumnsWeightValue(aIProfileData.conditionalEffectUncompleteModifier, i);
+                    break;
             }
         }
     }
@@ -259,9 +245,7 @@ public class AiManagerV2 : MonoBehaviour
         {
             proximityThreat = Mathf.Clamp(gridManager.DistanceSquad(SwitchColumn(i)),
                 aIProfileData.minProximityThreatModifier, aIProfileData.maxProximityThreatModifier);
-            AddColumnsWeightValue(proximityThreat, i);
-            //Debug.Log($"Add value proximityThreat {proximityThreat} + {i}");
-            //   Debug.Log($"Menace de proximité valant {proximityThreat} de la colonne {i}");
+            AddColumnsWeightValue(proximityThreat, i); 
         }
     }
 
@@ -274,10 +258,7 @@ public class AiManagerV2 : MonoBehaviour
 
             int result = menace - activeResponse;
 
-            //  Debug.Log(
-            //     $"La colonne {i} a ajouté {result} à son poids puisqu'elle affronte {menace} unités ennemies et a {activeResponse} unités");
             AddColumnsWeightValue(result, i);
-//            Debug.Log($"Add value menace - activeResponse {result} + {i}");
         }
     }
 
@@ -295,7 +276,6 @@ public class AiManagerV2 : MonoBehaviour
             }
         }
 
-        //   Debug.Log($"La colonne choisit est la numéro {index} avec un poids de {biggestWeight}");
         return index;
     }
 
@@ -346,7 +326,6 @@ public class AiManagerV2 : MonoBehaviour
 
             if (randomValue <= cumulativeWeight)
             {
-              //  Debug.Log(entry.Key.patternName);
                 return entry.Key;
             }
         }
@@ -441,13 +420,13 @@ public class AiManagerV2 : MonoBehaviour
         switch (choosenColumn)
         {
             case Column.left:
-                position = new Vector2(-1 + unitPosition.x, 6 + unitPosition.y +1 ); //changer la valeur en testant
+                position = new Vector2(-1 + unitPosition.x, 6 + unitPosition.y + 1); //changer la valeur en testant
                 break;
             case Column.middle:
                 position = new Vector2(1 + unitPosition.x, 6 + unitPosition.y + 1);
                 break;
             case Column.right:
-                position = new Vector2(3 + unitPosition.x, 6 + unitPosition.y +1 );
+                position = new Vector2(3 + unitPosition.x, 6 + unitPosition.y + 1);
                 break;
         }
 
