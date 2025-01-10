@@ -198,7 +198,7 @@ public class GridManager : MonoBehaviour
     }
 
     public float TowerPos(bool isPlayer) =>
-        isPlayer ? enemyTower[0].transform.position.y + 4 : playerTower[0].transform.position.y - 4;
+        isPlayer ? enemyTower[0].transform.position.y + 0.5f : playerTower[0].transform.position.y - 0.5f;
 
     public void ResetPos()
     {
@@ -220,6 +220,7 @@ public class GridManager : MonoBehaviour
         foreach (var unit in squad)
         {
             unit.squad = new List<Unit>(squad);
+            unit.sent = true;
             unit.ResetTarget();
             if (unit.isPlayer) unit.col = squad == left ? Column.left : squad == middle ? Column.middle : Column.right;
             else unit.col = squad == IAleft ? Column.left : squad == IAmiddle ? Column.middle : Column.right;
@@ -255,11 +256,28 @@ public class GridManager : MonoBehaviour
     }
 
 
-    bool CanBePlacedHere(Vector3 posToCheck)
+    bool CanBePlacedHere(Vector3 posToCheck, bool isPlayer)
     {
-        return !(left.Find(x => x.transform.position == posToCheck) ||
-                 middle.Find(x => x.transform.position == posToCheck) ||
-                 right.Find(x => x.transform.position == posToCheck));
+        var noStuckUnit = false;
+        var notLimited = false;   
+        if(isPlayer)
+        {
+             noStuckUnit = posToCheck.x < 0.5f ? playerTileMap.GetComponent<PoseCase>().left.Any(x => x.sent) : 
+                 posToCheck.x is < 0.5f and < 3? playerTileMap.GetComponent<PoseCase>().middle.Any(x => x.sent) :playerTileMap.GetComponent<PoseCase>().right.Any(x => x.sent) ;
+             notLimited = posToCheck.x < 0.5f ? playerUnitLeft.Count < unitMax : posToCheck.x is < 0.5f and < 3? playerUnitMiddle.Count < unitMax :playerUnitRight.Count < unitMax;
+        }
+        else
+        {
+            noStuckUnit = posToCheck.x < 0.5f ? enemyTileMap.GetComponent<PoseCase>().left.Any(x => x.sent) : 
+                posToCheck.x is < 0.5f and < 3? enemyTileMap.GetComponent<PoseCase>().middle.Any(x => x.sent) :enemyTileMap.GetComponent<PoseCase>().right.Any(x => x.sent) ;
+            notLimited = posToCheck.x < 0.5f ? iaUnitLeft.Count < unitMax : posToCheck.x is < 0.5f and < 3? iaUnitMiddle.Count < unitMax :iaUnitRight.Count < unitMax;
+        }
+
+        var correctCase = !(left.Find(x => x.transform.position == posToCheck) ||
+                            middle.Find(x => x.transform.position == posToCheck) ||
+                            right.Find(x => x.transform.position == posToCheck));
+        return  correctCase && !noStuckUnit && notLimited;
+        
     }
 
 
@@ -270,11 +288,9 @@ public class GridManager : MonoBehaviour
             selected = null;
             return;
         }
-
-        InkManager.instance.DecreaseInk(unit.cost, isPlayer);
         cooldown = 0.5f;
         Vector2 currentPos = isPlayer ? highLight.transform.position : position;
-        if (!CanBePlacedHere(currentPos)) return;
+        if (!CanBePlacedHere(currentPos, isPlayer)) return;
         var current = isPlayer
             ? Instantiate(UnitPrefab, highLight.transform.position, Quaternion.identity)
             : Instantiate(UnitPrefab, position, Quaternion.identity);
@@ -348,6 +364,7 @@ public class GridManager : MonoBehaviour
                 break;
         }
 
+        InkManager.instance.DecreaseInk(unit.cost, isPlayer);
         if (isPlayer) highLight.transform.position = new Vector3(100, 100, 100);
         if (isPlayer) placementPreview.transform.position = new Vector3(100, 100, 100);
         if (isPlayer) selected = null;
