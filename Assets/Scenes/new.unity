@@ -6861,11 +6861,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   possibleUnits:
-  - {fileID: 11400000, guid: cbefff5aee5c3ac42a317b0a58696cf8, type: 2}
-  - {fileID: 11400000, guid: 853b599884876244d9e4db5ced1b342b, type: 2}
-  - {fileID: 11400000, guid: 3133d58c97b4a8346beb87cba3ce5bb5, type: 2}
-  - {fileID: 11400000, guid: 65ba8f4bebf4ae549829e8361ff203d6, type: 2}
-  - {fileID: 11400000, guid: 7d85f1ebe35c6bf4eabca496bb179b4c, type: 2}
+  - {fileID: 11400000, guid: b53de9a16ea7d6d458de2baa010e599b, type: 2}
+  - {fileID: 11400000, guid: 9041b2c17253a7646af1af2a81be35e4, type: 2}
+  - {fileID: 11400000, guid: d6cd38f6572ce444981ad3a0c1b8aa2d, type: 2}
+  - {fileID: 11400000, guid: 04f783f89a8e2084cb443dea67d5a038, type: 2}
+  - {fileID: 11400000, guid: 2a27341e273328c4497d0ec29fa54efa, type: 2}
   currentShop: []
   shopTransform: {fileID: 966421981}
   cardPrefab: {fileID: 4670199729493797464, guid: b4a0b4d935d42a2489344d7100f64022, type: 3}
@@ -6897,12 +6897,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c146421dc07df644eb8e931864cb9806, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  initialTime: 10
+  initialTime: 230
   firstTriggerTime: 0
   secondTriggerTime: 0
   lastTriggerTime: 0
   timerImg: {fileID: 2019662415}
-  timerTxt: {fileID: 1801685594}
+  timerTxt: {fileID: 1124426741}
 --- !u!114 &1379669501
 MonoBehaviour:
   m_ObjectHideFlags: 0

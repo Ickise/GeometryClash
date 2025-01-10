@@ -46,7 +46,6 @@ public class Unit : MonoBehaviour, IDamageable
 
     private void Start()
     {
-        ResetTarget();
         sprite = GetComponent<SpriteRenderer>();
         life = data.life;
         if(data.visual) sprite.sprite = data.visual;
@@ -57,12 +56,13 @@ public class Unit : MonoBehaviour, IDamageable
         gameObject.layer = isPlayer ? LayerMask.NameToLayer("UnitsPlayer") : LayerMask.NameToLayer("UnitsIA");
         powerSlider.gameObject.SetActive(data.ability != Ability.none);
         UpdateLifeUI();
+        ResetTarget();
     }
 
     public  void ResetTarget(bool resetCanGo = true)
     {
         canGo = resetCanGo;
-        currentTarget =  GridManager.gridManager.getPosTarget(); // à modifier
+        currentTarget =  GridManager.gridManager.getPosTarget(isPlayer);
         squadSpeed = squad.Sum(unit => unit.data.moveSpeed) / squad.Count;
     }
 

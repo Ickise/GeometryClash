@@ -63,7 +63,7 @@ public class GridManager : MonoBehaviour
     }
 
 
-    public Vector3 getPosTarget(bool isPlayer = true) => isPlayer ? Vector3.up*100 : -Vector3.up*100;
+    public Vector3 getPosTarget(bool isPlayer = true) => isPlayer ? Vector3.up*100 : Vector3.down*100;
 
     private void Start()
     {
