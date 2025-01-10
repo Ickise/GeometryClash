@@ -13,11 +13,13 @@ public class Line : MonoBehaviour
 
     public IEffect lineEffect { get; private set; }
     private EffectManager effectManager;
+    private GridManager gridManager;
     private bool? lastControl;
 
     private void Start()
     {
         effectManager = EffectManager.instance;
+        gridManager = GridManager.gridManager;
 
         lineEffect = effectManager.columnEffects[index];
     }
@@ -80,14 +82,32 @@ public class Line : MonoBehaviour
 
     public bool? IsPlayerPossession()
     {
-        if (line.transform.position.y > 2.5f)
+        Column column = Column.left;
+
+        switch (index)
+        {
+            case 0:
+                column = Column.left;
+                break;
+            case 1:
+                column = Column.middle;
+                break;
+            case 2:
+                column = Column.right;
+                break;
+        }
+
+        if (gridManager.UnitsInCol(column) > gridManager.UnitsInCol(column, true))
         {
             return true;
         }
-
-        if (line.transform.position.y < 2.5f)
+        else if (gridManager.UnitsInCol(column) < gridManager.UnitsInCol(column, true))
         {
             return false;
+        }
+        else if (gridManager.UnitsInCol(column, false) == gridManager.UnitsInCol(column, true))
+        {
+            return null;
         }
 
         return null;
