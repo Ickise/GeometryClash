@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class ResourceManager : MonoBehaviour
 {
-    public ResourceManager instance;
+    public static ResourceManager instance;
 
     [SerializeField, Header("Settings")] public int playerMoney; //sauvegarder cette donnée
     public int playerLeaguePoint; //sauvegarder cette donnée
@@ -46,6 +46,7 @@ public class ResourceManager : MonoBehaviour
     public void AddMoney(int moneyToAdd)
     {
         playerMoney += moneyToAdd;
+        if(UIManager.manager) UIManager.manager.UpdateMoney();
     }
 
     public void AddLeaguePoint(int leaguePointToAdd)

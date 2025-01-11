@@ -47,9 +47,13 @@ public class Tower : MonoBehaviour, IDamageable
       lifeSlider.value = currentLife/maxLife ;
       if(currentLife <= 0)
       {
+         if(!dead)
+         {
+            Handheld.Vibrate();
+            Camera.main.DOShakePosition(0.25f, 1.5f, 15, 200,true, ShakeRandomnessMode.Full);
+            dead = true;
+         }
          GameManager.manager.CheckTowers();
-         if(!dead) Handheld.Vibrate();
-         dead = true;
       }
    }
 

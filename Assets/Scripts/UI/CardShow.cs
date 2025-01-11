@@ -30,6 +30,7 @@ public class CardShow : MonoBehaviour
 
     public void SetInfo()
     {
+        if (!data) return;
         lockImage.SetActive(!data.isUnlocked && !inChest);
         bacgroundColor = GetComponent<Image>();
         title.text = $"{data.name}";

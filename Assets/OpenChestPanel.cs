@@ -21,22 +21,22 @@ public class OpenChestPanel : MonoBehaviour
     private List<ItemChest> cards = new List<ItemChest>();
     void Start()
     {
-        panel.SetActive(false);
-        Set();
+        panel.SetActive(PlayerInfo.instance.newRank || PlayerInfo.instance.newLevel);
     }
 
-    public void Set()
+    public void Set(Sprite ChestImg)
     {
         btn.gameObject.SetActive(false);
         layout.gameObject.SetActive(false);
         show.gameObject.SetActive(false);
+        logo.sprite = ChestImg;
         logo.color = Color.black;
         background.transform.DOScale(1, 0);
     }
     public void Open()
     {
         opening = true;
-        StartCoroutine("Opening");
+        StartCoroutine(nameof(Opening));
     }
 
     void Update()
@@ -46,7 +46,15 @@ public class OpenChestPanel : MonoBehaviour
 
     private IEnumerator Opening()
     {
-        logo.DOColor(Color.white, 3);
+        var color = level switch
+        {
+            rarity.normal => new  Color32(150, 150, 150,255),
+            rarity.rare => new  Color32(54, 230, 255,255),
+            rarity.epic => new  Color32(214, 96, 255,255),
+            rarity.legendary =>new  Color32(255, 189, 54,255),
+            _ => throw new ArgumentOutOfRangeException()
+        };
+        logo.DOColor(color, 3);
         yield return new WaitForSeconds(2);
         background.transform.DOScale(0, 1);
         yield return new WaitForSeconds(1.25f);
@@ -62,12 +70,12 @@ public class OpenChestPanel : MonoBehaviour
     public void QuitChest()
     {
         SceneLoader.loader.Transition();
-        Invoke(nameof(ChagePanel), 0.75f);
+        Invoke(nameof(ChangePanel), 0.75f);
     }
 
-    void ChagePanel()
+    private void ChangePanel()
     {
-        Set();
+        Set(logo.sprite);
         layout.gameObject.SetActive(false);
         foreach (var c in cards) Destroy(c.gameObject);
         cards.Clear();
@@ -80,10 +88,10 @@ public class OpenChestPanel : MonoBehaviour
         var num =new List<int>();
         var max = level switch
         {
-            rarity.normal => 2,
-            rarity.rare => 4,
-            rarity.epic => 6,
-            rarity.legendary => 10,
+            rarity.normal => 1,
+            rarity.rare => 2,
+            rarity.epic => 3,
+            rarity.legendary => 6,
             _ => 0
         };
         var element = Random.Range(1, max);
@@ -93,11 +101,18 @@ public class OpenChestPanel : MonoBehaviour
             var current = Instantiate(itemPrefab, layout);
             current.number = copies;
             num.Add(copies);
-            current.data = CollectionLibrary.manager.allUnits[Random.Range(0, CollectionLibrary.manager.allUnits.Count)];
+            current.data = ChooseCard();
             units.Add(current.data);
             cards.Add(current);
         }
         show.datas = units;
         show.number = num;
+    }
+
+
+    private UnitScriptable ChooseCard()
+    {
+        var percent = Random.Range(0, 100);
+        return CollectionLibrary.manager.allUnits[Random.Range(0, CollectionLibrary.manager.allUnits.Count)];
     }
 }

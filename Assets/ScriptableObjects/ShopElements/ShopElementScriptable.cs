@@ -8,6 +8,7 @@ public class ShopElementScriptable : ScriptableObject
 {
    public bool isChest;
    public bool trueMoney;
+   public bool oneTime;
    public int price;
    public int addRessource;
    public Sprite sprite;

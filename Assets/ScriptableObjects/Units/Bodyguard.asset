@@ -29,7 +29,7 @@ MonoBehaviour:
   number: 0
   needForLevel: 10
   maxLevel: 3
-  visual: {fileID: 21300000, guid: d15c0bf76994a294d9aa1d4bef389c88, type: 3}
+  visual: {fileID: 21300000, guid: 4fc041d9b6462a1409877ab0f10eaf26, type: 3}
   isUnlocked: 0
   alwaysUnlocked: 0
   note: Takes all damage dealt to their Squad instead

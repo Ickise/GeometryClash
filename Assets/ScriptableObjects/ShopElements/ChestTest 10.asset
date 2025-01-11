@@ -10,12 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 534ac7fca57a92248a1baec06ce3747e, type: 3}
-  m_Name: ChestTest 4
+  m_Name: ChestTest 10
   m_EditorClassIdentifier: 
   isChest: 1
-  trueMoney: 0
-  price: 20
+  trueMoney: 1
+  oneTime: 0
+  price: 10
   addRessource: 0
-  sprite: {fileID: 21300000, guid: ac1e5f87f69f15b4fa52168173b98d42, type: 3}
-  rarity: 1
-  nameElem: 
+  sprite: {fileID: 21300000, guid: c2a18f5f21103294681be0b2b4e44053, type: 3}
+  rarity: 3

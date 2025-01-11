@@ -300,7 +300,7 @@ public class GridManager : MonoBehaviour
         }
 
         Vector2 currentPos = isPlayer ? highLight.transform.position : position;
-        if (!CanBePlacedHere(currentPos, isPlayer)) return;
+        if ( !CanBePlacedHere(currentPos, isPlayer)) return;
         if (isPlayer) isDragingItem = false;
         cooldown = 0.5f;
         var current = isPlayer

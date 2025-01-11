@@ -22,18 +22,18 @@ public class ShopMenuManager : MonoBehaviour
     void Start()
     {
         Instantiate();
-        chestPanel.SetActive(PlayerInfo.instance.newRank || PlayerInfo.instance.newLevel);
-        if (PlayerInfo.instance.newRank) chestOpen.level = rarity.legendary;
+        if (PlayerInfo.instance.newRank)
+        {
+            chestOpen.level = rarity.legendary;
+        }
         else if (PlayerInfo.instance.newLevel)
         {
             if(PlayerInfo.instance.currentLevel % 10 != 0) chestOpen.level = rarity.legendary;
             else if(PlayerInfo.instance.currentLevel % 5 != 0) chestOpen.level = rarity.epic;
             else chestOpen.level = rarity.normal;
         }
-        
     }
-
-    // Update is called once per frame
+    
     void Instantiate()
     {
         foreach (var elem in toBuy)
