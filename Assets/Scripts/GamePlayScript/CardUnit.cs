@@ -9,6 +9,7 @@ using UnityEngine.UI;
 public class CardUnit : MonoBehaviour
 {
    [SerializeField] private TMP_Text unitName;
+   [SerializeField] private TMP_Text cost;
    public UnitScriptable data;
    private Image backgroundImg;
    [SerializeField] private Image unitImg;
@@ -27,7 +28,8 @@ public class CardUnit : MonoBehaviour
    {
       data = unitData;
       name = $"{unitData.name}Card";
-      unitName.text = $"{unitData.name}\n Cost : {unitData.cost}";
+      unitName.text = $"{unitData.name}";
+      cost.text = $"{unitData.cost}";
       if(data.visual) unitImg.sprite = data.visual;
    }
    
@@ -35,8 +37,13 @@ public class CardUnit : MonoBehaviour
    {
       if (!gridManager) return;
       backgroundImg.color = Color.white;
-      if (gridManager != null && gridManager.selected == this) return;
+      if (gridManager.selected != null && gridManager.selected == this) return;
       gridManager.selected = this;
+   }
+
+   public void Change(bool setTrue)
+   {
+      gridManager.ChangeDrag(setTrue);
    }
    
 

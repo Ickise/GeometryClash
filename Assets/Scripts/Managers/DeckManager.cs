@@ -34,13 +34,23 @@ public class DeckManager : MonoBehaviour
         if(Deck == null) Deck = this;
         else Destroy(this);
         infoPanel.gameObject.SetActive(false);
-        confirmationButton.interactable = false;
-        text.text = $"You must have {maxCount} units in your deck to play !";
-        text.gameObject.SetActive(true);
         if(!PlayerInfo.instance) return;
         foreach (var unit in PlayerInfo.instance.deck)
             AddUnit(unit);
         UpdateImage(3);
+        CheckCards();
+    }
+
+    private void Start()
+    {
+        CheckCards();
+    }
+
+    private void CheckCards()
+    {
+        confirmationButton.interactable = units.Count >= maxCount || (PlayerInfo.instance.deck.Count >= maxCount &&  units.Count >= maxCount);
+        text.text = $"You must have {maxCount} units in your deck to play !";
+        text.gameObject.SetActive(!confirmationButton.interactable);
     }
 
     public bool IfSelected(UnitScriptable data)
@@ -55,9 +65,7 @@ public class DeckManager : MonoBehaviour
         currentPanel.data = unit;
         currentPanel.isSelected = true;
         panels.Add(currentPanel);
-        if (units.Count < maxCount) return;
-        confirmationButton.interactable = true;
-        text.gameObject.SetActive(false);
+        CheckCards();
         UpdateImage(3);
     }
     public void RemoveUnit(UnitScriptable data)

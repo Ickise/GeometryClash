@@ -721,7 +721,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f5ea9ae46cb2b6a47addd447bd6187d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxLife: 100
+  maxLife: 750
   currentLife: 0
   lifeSlider: {fileID: 1564270726}
   coolDown: 0.25
@@ -1075,7 +1075,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &179657781
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2130,6 +2130,7 @@ MonoBehaviour:
   IAleft: []
   IAmiddle: []
   IAright: []
+  lines: []
 --- !u!156049354 &357740491
 Grid:
   m_ObjectHideFlags: 0
@@ -2575,7 +2576,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f5ea9ae46cb2b6a47addd447bd6187d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxLife: 100
+  maxLife: 750
   currentLife: 0
   lifeSlider: {fileID: 1294165125}
   coolDown: 0.25
@@ -2777,7 +2778,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &483254540
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3272,7 +3273,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &656531684
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5781,7 +5782,7 @@ GameObject:
   - component: {fileID: 1124426742}
   - component: {fileID: 1124426741}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: TIMER TEXT
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6394,7 +6395,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1252106883
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6974,11 +6975,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   possibleUnits:
-  - {fileID: 11400000, guid: b53de9a16ea7d6d458de2baa010e599b, type: 2}
-  - {fileID: 11400000, guid: 9041b2c17253a7646af1af2a81be35e4, type: 2}
-  - {fileID: 11400000, guid: d6cd38f6572ce444981ad3a0c1b8aa2d, type: 2}
-  - {fileID: 11400000, guid: 04f783f89a8e2084cb443dea67d5a038, type: 2}
-  - {fileID: 11400000, guid: 2a27341e273328c4497d0ec29fa54efa, type: 2}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   currentShop: []
   shopTransform: {fileID: 966421981}
   cardPrefab: {fileID: 4670199729493797464, guid: b4a0b4d935d42a2489344d7100f64022, type: 3}
@@ -7011,9 +7012,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   initialTime: 230
-  firstTriggerTime: 0
-  secondTriggerTime: 0
-  lastTriggerTime: 0
+  firstTriggerTime: 30
+  secondTriggerTime: 60
+  lastTriggerTime: 90
   timerImg: {fileID: 2019662415}
   timerTxt: {fileID: 1124426741}
 --- !u!114 &1379669501
@@ -7975,7 +7976,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f5ea9ae46cb2b6a47addd447bd6187d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxLife: 100
+  maxLife: 750
   currentLife: 0
   lifeSlider: {fileID: 1801838251}
   coolDown: 0.25
@@ -8350,7 +8351,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f5ea9ae46cb2b6a47addd447bd6187d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxLife: 100
+  maxLife: 750
   currentLife: 0
   lifeSlider: {fileID: 900317266}
   coolDown: 0.25
@@ -8634,10 +8635,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   deck:
   - {fileID: 11400000, guid: b53de9a16ea7d6d458de2baa010e599b, type: 2}
-  - {fileID: 11400000, guid: b53de9a16ea7d6d458de2baa010e599b, type: 2}
-  - {fileID: 11400000, guid: b53de9a16ea7d6d458de2baa010e599b, type: 2}
-  - {fileID: 11400000, guid: b53de9a16ea7d6d458de2baa010e599b, type: 2}
-  - {fileID: 11400000, guid: b53de9a16ea7d6d458de2baa010e599b, type: 2}
+  - {fileID: 11400000, guid: 9041b2c17253a7646af1af2a81be35e4, type: 2}
+  - {fileID: 11400000, guid: 2a27341e273328c4497d0ec29fa54efa, type: 2}
+  - {fileID: 11400000, guid: 04f783f89a8e2084cb443dea67d5a038, type: 2}
+  - {fileID: 11400000, guid: d6cd38f6572ce444981ad3a0c1b8aa2d, type: 2}
   money: 420
   currentLevel: 1
   maxRankEver: 0
@@ -10479,7 +10480,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f5ea9ae46cb2b6a47addd447bd6187d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxLife: 100
+  maxLife: 750
   currentLife: 0
   lifeSlider: {fileID: 503202197}
   coolDown: 0.25

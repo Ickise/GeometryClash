@@ -11,6 +11,7 @@ public class CardShow : MonoBehaviour
     public UnitScriptable data;
     [SerializeField] private TMP_Text title;
     [SerializeField] private TMP_Text level;
+    [SerializeField] private TMP_Text cost;
     [SerializeField] private Image sprite;
     [SerializeField] private Image notif;
     [SerializeField] private GameObject lockImage;
@@ -35,6 +36,7 @@ public class CardShow : MonoBehaviour
         level.text = data.currentLevel.ToString();
         notif.color = data.number>= data.needForLevel && data.currentLevel < data.maxLevel ? Color.red : Color.clear;
         outlineImage.SetActive(false);
+        cost.text = data.cost.ToString();
         if(data.visual) sprite.sprite = data.visual;
         bacgroundColor.color = data.rarity switch
         {

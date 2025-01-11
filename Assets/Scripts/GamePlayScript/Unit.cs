@@ -125,9 +125,11 @@ public class Unit : MonoBehaviour, IDamageable
         {
             case true when transform.position.y > grid.TowerPos(isPlayer):
                 InkManager.instance.IncreaseInk(data.cost, isPlayer);
+                Death();
                 break;
             case false when transform.position.y < grid.TowerPos(isPlayer):
                 InkManager.instance.IncreaseInk(data.cost, isPlayer);
+                Death();
                 break;
         }
     }
@@ -143,6 +145,7 @@ public class Unit : MonoBehaviour, IDamageable
             return;
         }
         if(other.GetComponent<Tower>() && other.GetComponent<Tower>().dead) return;
+        if((other.transform.position.y < transform.position.y && isPlayer) || (other.transform.position.y > transform.position.y && !isPlayer)) return;
         foreach (var unit in squad) unit.canGo = false;
     }
     
@@ -218,18 +221,10 @@ public class Unit : MonoBehaviour, IDamageable
 
     private void OnTriggerExit2D(Collider2D other)
     {
-        if ((other.gameObject.GetComponent<Tower>() && other.gameObject.GetComponent<Tower>().isPlayer == isPlayer) || (other.gameObject.GetComponent<Unit>() && other.gameObject.GetComponent<Unit>().isPlayer == isPlayer)) return;
+        if ((other.gameObject.GetComponent<Tower>() && other.gameObject.GetComponent<Tower>().isPlayer == isPlayer)) return;
         if (!other.gameObject.GetComponent(typeof(IDamageable))) return;
-        if (!attackingTower.dead || squad.Any(x => x.target != null)) return;
+        print(other.gameObject.name);
         foreach (var unit in squad) unit.ResetTarget();
-    }
-    
-    private void OnTriggerStay2D(Collider2D other)
-    {
-        if(!other.gameObject.GetComponent(typeof(IDamageable))) return;
-        if (other.gameObject.GetComponent<Tower>() && other.gameObject.GetComponent<Tower>().isPlayer == isPlayer) return;
-        if (other.gameObject.GetComponent<Unit>() && other.gameObject.GetComponent<Unit>().isPlayer == isPlayer) return;
-        //target = other.gameObject.GetComponent<IDamageable>();
     }
 
     private void Attacking(IDamageable target)

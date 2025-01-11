@@ -21,6 +21,10 @@ public class GridManager : MonoBehaviour
     public CardUnit selected;
     private float cooldown;
     public bool isDragingItem;
+    
+    
+    
+    
     public List<Tower> enemyTower;
     public List<Tower> playerTower;
 
@@ -146,6 +150,11 @@ public class GridManager : MonoBehaviour
         }
     }
 
+    public void ChangeDrag(bool setTrue)
+    {
+        isDragingItem = setTrue;
+    }
+
     Vector3Int GetMousePosition()
     {
         Vector3 worldPoint = Camera.main.ScreenToWorldPoint(Inputs.manager.touch.screenPosition);
@@ -176,7 +185,6 @@ public class GridManager : MonoBehaviour
 
     private void Update()
     {
-        isDragingItem = selected;
         GetMousePosition();
         if (selected && Inputs.manager.touch.phase == TouchPhase.Ended && !playerTileMap.GetTile(GetMousePosition()))
         {
@@ -198,7 +206,7 @@ public class GridManager : MonoBehaviour
     }
 
     public float TowerPos(bool isPlayer) =>
-        isPlayer ? enemyTower[0].transform.position.y + 0.5f : playerTower[0].transform.position.y - 0.5f;
+        isPlayer ? enemyTower[0].transform.position.y  : playerTower[0].transform.position.y ;
 
     public void ResetPos()
     {
@@ -216,6 +224,7 @@ public class GridManager : MonoBehaviour
 
     public void SendSquad(List<Unit> squad)
     {
+        ResetPos();
         if ((isDragingItem || selected) && squad[0].isPlayer) return;
         foreach (var unit in squad)
         {
@@ -251,7 +260,7 @@ public class GridManager : MonoBehaviour
 
     public void SpawnSelected()
     {
-        if (!selected || !selected.data || !Inputs.manager.touch.ended) return;
+        if (!selected || !selected.data || isDragingItem) return;
         Spawning(selected.data);
     }
 
@@ -284,21 +293,25 @@ public class GridManager : MonoBehaviour
 
     public void Spawning(UnitScriptable unit, bool isPlayer = true, Vector2 position = default)
     {
-        if (isPlayer && !InkManager.instance.CheckPlayerInk(unit.cost))
+        if (isPlayer && (!InkManager.instance.CheckPlayerInk(unit.cost) || cooldown > 0))
         {
             selected = null;
             return;
         }
-        cooldown = 0.5f;
+
         Vector2 currentPos = isPlayer ? highLight.transform.position : position;
         if (!CanBePlacedHere(currentPos, isPlayer)) return;
+        if (isPlayer) isDragingItem = false;
+        cooldown = 0.5f;
         var current = isPlayer
             ? Instantiate(UnitPrefab, highLight.transform.position, Quaternion.identity)
             : Instantiate(UnitPrefab, position, Quaternion.identity);
+        print("Spawned" + unit.name);
         current.gameObject.name = unit.name;
         current.data = unit;
         current.isPlayer = isPlayer;
         InkManager.instance.DecreaseInk(unit.cost, isPlayer);
+        if (isPlayer) ResetPos();
         switch (currentPos.x)
         {
             case < 0.5f:
