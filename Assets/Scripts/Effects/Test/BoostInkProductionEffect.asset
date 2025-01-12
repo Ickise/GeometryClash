@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: BoostInkProductionEffect
   m_EditorClassIdentifier: 
   boostValue: 1
-  effectIcon: {fileID: 21300000, guid: ac20983df3614aa4aa447aa3fff20522, type: 3}
+  effectIcon: {fileID: 21300000, guid: da55032b3b30bff4d95f9af47f3fec99, type: 3}

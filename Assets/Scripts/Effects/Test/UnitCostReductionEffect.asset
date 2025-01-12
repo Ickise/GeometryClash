@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: UnitCostReductionEffect
   m_EditorClassIdentifier: 
   discount: 1
-  effectIcon: {fileID: 21300000, guid: bafdc679f377909419e40d670aff183d, type: 3}
+  effectIcon: {fileID: 21300000, guid: 606dd049f29365c42ba8e25427ba5712, type: 3}

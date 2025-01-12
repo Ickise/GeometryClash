@@ -4,16 +4,24 @@ using UnityEngine.UI;
 
 public class Line : MonoBehaviour
 {
-    [SerializeField] private Image imageBackground;
+    public IEffect lineEffect { get; private set; }
+
+    [SerializeField, Header("References")] private Image imageBackground;
     [SerializeField] private Image imageLogo;
     [SerializeField] private GameObject lockImage;
     [SerializeField] private Collider2D lineCollider;
     [SerializeField] private GameObject line;
-    [SerializeField] private int index;
 
-    public IEffect lineEffect { get; private set; }
+    [SerializeField, Header("Settings")] private int index;
+
+    [SerializeField] private Color32 playerBackgroundColor = new Color32(115, 140, 237, 180);
+    [SerializeField] private Color32 nullBackgroundColor = new Color32(128, 128, 128, 180);
+    [SerializeField] private Color32 aiBackgroundColor = new Color32(237, 115, 115, 180);
+    [SerializeField] private Color32 playerLogoColor = new Color32(115, 140, 237, 150);
+    [SerializeField] private Color32 aiLogoColorColor = new Color32(237, 115, 115, 150);
+    [SerializeField] private Color32 nullLogoColorColor = new Color32(128, 128, 128, 150);
+
     private EffectManager effectManager;
-    private GridManager gridManager;
     private bool? lastControl;
 
     private bool playerUnitTouching = false;
@@ -22,7 +30,6 @@ public class Line : MonoBehaviour
     private void Start()
     {
         effectManager = EffectManager.instance;
-        gridManager = GridManager.gridManager;
 
         lineEffect = effectManager.columnEffects[index];
     }
@@ -56,15 +63,15 @@ public class Line : MonoBehaviour
 
         if (isPlayer.HasValue)
         {
-            imageBackground.color = isPlayer.Value ? new Color32(115, 140, 237, 255) : new Color32(237, 115, 115, 255);
+            imageBackground.color = isPlayer.Value ? playerBackgroundColor : aiBackgroundColor;
             imageLogo.color = isPlayer.Value
-                ? (lineEffect.AffectEnemy() ? new Color32(237, 115, 115, 150) : new Color32(115, 140, 237, 150))
-                : (lineEffect.AffectEnemy() ? new Color32(115, 140, 237, 150) : new Color32(237, 115, 115, 150));
+                ? (lineEffect.AffectEnemy() ? aiLogoColorColor : playerLogoColor)
+                : (lineEffect.AffectEnemy() ? playerLogoColor : aiLogoColorColor);
         }
         else
         {
-            imageBackground.color = Color.gray;
-            imageLogo.color = new Color32(128, 128, 128, 150);
+            imageBackground.color = nullBackgroundColor;
+            imageLogo.color = nullLogoColorColor;
         }
     }
 

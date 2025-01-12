@@ -1306,6 +1306,24 @@ MonoBehaviour:
   lineCollider: {fileID: 209593213}
   line: {fileID: 1255982665}
   index: 2
+  playerBackgroundColor:
+    serializedVersion: 2
+    rgba: 3035466867
+  nullBackgroundColor:
+    serializedVersion: 2
+    rgba: 3028320384
+  aiBackgroundColor:
+    serializedVersion: 2
+    rgba: 3027465197
+  playerLogoColor:
+    serializedVersion: 2
+    rgba: 2532150387
+  aiLogoColorColor:
+    serializedVersion: 2
+    rgba: 2524148717
+  nullLogoColorColor:
+    serializedVersion: 2
+    rgba: 2525003904
 --- !u!1 &226227688
 GameObject:
   m_ObjectHideFlags: 0
@@ -1886,6 +1904,24 @@ MonoBehaviour:
   lineCollider: {fileID: 300673408}
   line: {fileID: 388450289}
   index: 0
+  playerBackgroundColor:
+    serializedVersion: 2
+    rgba: 3035466867
+  nullBackgroundColor:
+    serializedVersion: 2
+    rgba: 3028320384
+  aiBackgroundColor:
+    serializedVersion: 2
+    rgba: 3027465197
+  playerLogoColor:
+    serializedVersion: 2
+    rgba: 2532150387
+  aiLogoColorColor:
+    serializedVersion: 2
+    rgba: 2524148717
+  nullLogoColorColor:
+    serializedVersion: 2
+    rgba: 2525003904
 --- !u!1 &318621755
 GameObject:
   m_ObjectHideFlags: 0
@@ -3354,7 +3390,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   totalColumns: 3
-  maxNumberOfUnits: 1
+  maxNumberOfUnits: 5
   minDecisionTimeToDeployment: 0.1
   maxDecisionTimeToDeployment: 2
   minDecisionTimeToChooseNewColumn: 0.1
@@ -3934,9 +3970,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   effectActivationTimes:
-  - 1
-  - 1
-  - 1
+  - 5
+  - 5
+  - 5
   availableEffects:
   - {fileID: 11400000, guid: cb5375cd11376ed4e8efc0b2bf8364a6, type: 2}
   - {fileID: 11400000, guid: ea4848c68c28db24aa79ec60a058a118, type: 2}
@@ -9333,6 +9369,24 @@ MonoBehaviour:
   lineCollider: {fileID: 1866887524}
   line: {fileID: 1336724235}
   index: 1
+  playerBackgroundColor:
+    serializedVersion: 2
+    rgba: 3035466867
+  nullBackgroundColor:
+    serializedVersion: 2
+    rgba: 3028320384
+  aiBackgroundColor:
+    serializedVersion: 2
+    rgba: 3027465197
+  playerLogoColor:
+    serializedVersion: 2
+    rgba: 2532150387
+  aiLogoColorColor:
+    serializedVersion: 2
+    rgba: 2524148717
+  nullLogoColorColor:
+    serializedVersion: 2
+    rgba: 2525003904
 --- !u!1 &1902503698
 GameObject:
   m_ObjectHideFlags: 0

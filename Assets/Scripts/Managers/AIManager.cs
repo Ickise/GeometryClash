@@ -8,6 +8,8 @@ public class AiManagerV2 : MonoBehaviour
 {
     [SerializeField, Header("Settings")] private int totalColumns = 3;
 
+    [SerializeField] private int maxNumberOfUnits = 5;
+
     [SerializeField, Tooltip("Temps de décision minimum pour envoyer l'escouade")]
     private float minDecisionTimeToDeployment = 0.1f;
 
@@ -41,6 +43,7 @@ public class AiManagerV2 : MonoBehaviour
     private float proximityThreat = 0f;
     private float decisionTimeToDeployment = 0f;
     private float decisionTimeToChooseNewColumn = 0f;
+    private float choosenWeight = 0f;
 
     private int menace;
     private int activeResponse;
@@ -85,8 +88,7 @@ public class AiManagerV2 : MonoBehaviour
         AdjustWeightEnemyNumberInColumn();
 
         choosenColumn = SwitchColumn(ChooseColumn());
-        Debug.Log(choosenColumn);
-
+        
         decisionTimeToDeployment = Random.Range(minDecisionTimeToDeployment, maxDecisionTimeToDeployment);
 
         decisionTimeToChooseNewColumn =
@@ -168,8 +170,8 @@ public class AiManagerV2 : MonoBehaviour
                 minLife = currentTowersLife[i];
                 minIndex = i;
             }
-            
-            if(currentTowersLife[i] == minLife)
+
+            if (currentTowersLife[i] == minLife)
             {
                 if (Random.Range(0, 2) == 0)
                 {
@@ -254,7 +256,7 @@ public class AiManagerV2 : MonoBehaviour
         {
             proximityThreat = Mathf.Clamp(gridManager.DistanceSquad(SwitchColumn(i)),
                 aIProfileData.minProximityThreatModifier, aIProfileData.maxProximityThreatModifier);
-            AddColumnsWeightValue(proximityThreat, i); 
+            AddColumnsWeightValue(proximityThreat, i);
         }
     }
 
@@ -273,14 +275,20 @@ public class AiManagerV2 : MonoBehaviour
 
     private int ChooseColumn()
     {
-        int index = 0;
-        float biggestWeight = columnsWeight[0];
+        int index = -1;
+        float biggestWeight = float.MinValue;
 
-        for (int i = 1; i < totalColumns; i++)
+        for (int i = 0; i < totalColumns; i++)
         {
+            if (gridManager.UnitsInCol(SwitchColumn(i), true) >= maxNumberOfUnits)
+            {
+                columnsWeight[i] = 0;
+            }
+
             if (columnsWeight[i] > biggestWeight)
             {
                 biggestWeight = columnsWeight[i];
+                choosenWeight = columnsWeight[i];
                 index = i;
             }
         }
@@ -357,7 +365,7 @@ public class AiManagerV2 : MonoBehaviour
 
     private void ExecuteDeploymentPhase()
     {
-        DeckPattern selectedPattern = ChoosePattern(deckData, columnsWeight[ChooseColumn()]);
+        DeckPattern selectedPattern = ChoosePattern(deckData, choosenWeight);
 
         if (selectedPattern == null)
         {
