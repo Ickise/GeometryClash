@@ -17,6 +17,9 @@ public class Line : MonoBehaviour
     private GridManager gridManager;
     private bool? lastControl;
 
+    private bool playerUnitTouching = false;
+    private bool nonPlayerUnitTouching = false;
+
     private void Start()
     {
         effectManager = EffectManager.instance;
@@ -80,13 +83,23 @@ public class Line : MonoBehaviour
 
         if (unit != null)
         {
-            if (unit.isPlayer && !unit.isPlayer)
+            if (unit.isPlayer)
+            {
+                playerUnitTouching = true;
+            }
+            else
+            {
+                nonPlayerUnitTouching = true;
+            }
+
+            if (playerUnitTouching && nonPlayerUnitTouching)
             {
                 return;
             }
 
             Debug.Log(unit.name);
             var step = unit.squadSpeed * Time.deltaTime;
+            Debug.Log(unit.squadSpeed);
 
             line.transform.localPosition = Vector2.MoveTowards(line.transform.localPosition,
                 new Vector2(line.transform.localPosition.x, unit.isPlayer ? 10 : -10), step);
@@ -99,6 +112,23 @@ public class Line : MonoBehaviour
 
             lineCollider.offset =
                 new Vector2(lineCollider.offset.x, Mathf.Clamp(lineCollider.offset.y, -3.5f, 3.5f));
+        }
+    }
+
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        Unit unit = other.GetComponent<Unit>();
+
+        if (unit != null)
+        {
+            if (unit.isPlayer)
+            {
+                playerUnitTouching = false;
+            }
+            else
+            {
+                nonPlayerUnitTouching = false;
+            }
         }
     }
 
