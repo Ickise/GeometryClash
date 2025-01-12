@@ -19,7 +19,7 @@ public class Unit : MonoBehaviour, IDamageable
     public bool canGo;
     private Tower attackingTower;
     private float regenerationTimer;
-    public float squadSpeed { private set; get}
+    public float squadSpeed { private set; get; }
     public Column col;
     public List<Unit> squad;
     private IDamageable target;
