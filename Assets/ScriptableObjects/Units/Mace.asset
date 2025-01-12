@@ -29,7 +29,7 @@ MonoBehaviour:
   number: 0
   needForLevel: 10
   maxLevel: 3
-  visual: {fileID: 21300000, guid: aa18c306db7675d449254789356f08b5, type: 3}
+  visual: {fileID: 21300000, guid: d47814ec9880fd1489ec0bf7ea0a503c, type: 3}
   isUnlocked: 0
   alwaysUnlocked: 0
   note: 

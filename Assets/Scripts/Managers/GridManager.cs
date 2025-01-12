@@ -310,7 +310,6 @@ public class GridManager : MonoBehaviour
         current.gameObject.name = unit.name;
         current.data = unit;
         current.isPlayer = isPlayer;
-        InkManager.instance.DecreaseInk(unit.cost, isPlayer);
         if (isPlayer) ResetPos();
         switch (currentPos.x)
         {
@@ -382,5 +381,6 @@ public class GridManager : MonoBehaviour
         if (isPlayer) highLight.transform.position = new Vector3(100, 100, 100);
         if (isPlayer) placementPreview.transform.position = new Vector3(100, 100, 100);
         if (isPlayer) selected = null;
+        InkManager.instance.DecreaseInk(unit.cost, isPlayer);
     }
 }

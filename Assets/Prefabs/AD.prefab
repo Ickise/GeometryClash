@@ -191,6 +191,9 @@ MonoBehaviour:
   - img: {fileID: 21300000, guid: 215d32e2c73aafc448c3affc0dcb74c2, type: 3}
     name: ToufBall
     time: 15
+  - img: {fileID: 21300000, guid: d31fa632fdb9db042a7d0db81c590df4, type: 3}
+    name: BlockRush
+    time: 10
 --- !u!1 &4030670736730981685
 GameObject:
   m_ObjectHideFlags: 0
