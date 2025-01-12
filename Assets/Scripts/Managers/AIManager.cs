@@ -88,7 +88,7 @@ public class AiManagerV2 : MonoBehaviour
         AdjustWeightEnemyNumberInColumn();
 
         choosenColumn = SwitchColumn(ChooseColumn());
-        
+
         decisionTimeToDeployment = Random.Range(minDecisionTimeToDeployment, maxDecisionTimeToDeployment);
 
         decisionTimeToChooseNewColumn =
@@ -379,17 +379,16 @@ public class AiManagerV2 : MonoBehaviour
     private IEnumerator DeployRandomUnitsFromPattern(DeckPattern pattern)
     {
         List<PatternUnit> temporaryUnits = new List<PatternUnit>(pattern.unitsInPattern);
-
         while (temporaryUnits.Count > 0)
         {
             PatternUnit randomUnit = ChooseRandomUnitFromTemporaryList(temporaryUnits);
-
             if (randomUnit != null)
             {
                 yield return
                     new WaitUntil(() =>
                         randomUnit.unit.cost <= inkManager.enemyInk);
                 DeployUnit(randomUnit.unit, randomUnit.position);
+                Debug.Log(randomUnit.unit.name + " a été déployée.");
                 temporaryUnits.Remove(randomUnit);
                 yield return new WaitForSeconds(0.3f);
             }

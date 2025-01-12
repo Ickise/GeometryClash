@@ -3970,9 +3970,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   effectActivationTimes:
-  - 5
-  - 5
-  - 5
+  - 1
+  - 1
+  - 1
   availableEffects:
   - {fileID: 11400000, guid: cb5375cd11376ed4e8efc0b2bf8364a6, type: 2}
   - {fileID: 11400000, guid: ea4848c68c28db24aa79ec60a058a118, type: 2}
@@ -6910,7 +6910,7 @@ MonoBehaviour:
   interval: 1
   playerInkProduction: 1
   enemyInkProduction: 1
-  startingInkStock: 100
+  startingInkStock: 15
   enemyInk: 0
 --- !u!4 &1335561400
 Transform:

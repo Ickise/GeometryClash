@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: UnitAttackBoostEffect
   m_EditorClassIdentifier: 
   boostValue: 1
-  effectIcon: {fileID: 21300000, guid: 2094f5c9eb08b384b9031242f9a170c7, type: 3}
+  effectIcon: {fileID: 21300000, guid: 183052671cc319e4299e17f3d14f74bd, type: 3}
