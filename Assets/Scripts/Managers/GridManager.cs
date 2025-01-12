@@ -236,19 +236,16 @@ public class GridManager : MonoBehaviour
             switch (unit.col)
             {
                 case Column.left:
-                    if (unit.isPlayer)
-                        if (playerUnitLeft.Count < unitMax) playerUnitLeft.Add(unit);
-                        else if (iaUnitLeft.Count < unitMax) iaUnitLeft.Add(unit);
+                    if (unit.isPlayer && playerUnitLeft.Count < unitMax) playerUnitLeft.Add(unit);
+                    else  if (iaUnitLeft.Count < unitMax) iaUnitLeft.Add(unit);
                     break;
                 case Column.middle:
-                    if (unit.isPlayer)
-                        if (playerUnitMiddle.Count < unitMax) playerUnitMiddle.Add(unit);
-                        else if (iaUnitMiddle.Count < unitMax) iaUnitMiddle.Add(unit);
+                    if (unit.isPlayer && playerUnitMiddle.Count < unitMax) playerUnitMiddle.Add(unit);
+                    else if (iaUnitMiddle.Count < unitMax) iaUnitMiddle.Add(unit);
                     break;
                 case Column.right:
-                    if (unit.isPlayer)
-                        if (playerUnitRight.Count < unitMax) playerUnitRight.Add(unit);
-                        else if (iaUnitRight.Count < unitMax) iaUnitRight.Add(unit);
+                    if (unit.isPlayer && playerUnitRight.Count < unitMax) playerUnitRight.Add(unit);
+                    else  if (iaUnitRight.Count < unitMax)iaUnitRight.Add(unit);
                     break;
                 default:
                     throw new ArgumentOutOfRangeException();

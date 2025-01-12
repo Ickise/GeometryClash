@@ -119,7 +119,7 @@ public class Unit : MonoBehaviour, IDamageable
             {
                 var unit = hit.collider.gameObject.GetComponent<Unit>();
                 unit.targetedBy.Add(this);
-                if(!blockedBy.Contains(unit) && !Mathf.Approximately(transform.position.x , unit.transform.position.x)) blockedBy.Add(unit);
+                if(!blockedBy.Contains(unit) ) blockedBy.Add(unit);
                 if(!unit.blocking.Contains(this)) unit.blocking.Add(this);
             }
             foreach (var unit in squad) unit.canGo = false;
@@ -242,6 +242,7 @@ public class Unit : MonoBehaviour, IDamageable
 
     void Death()
     {
+        grid.DestroyUnit(this);
         foreach (var unit in squad.Where(unit => unit != this))
         {
             unit.squad.Remove(this);
@@ -257,7 +258,6 @@ public class Unit : MonoBehaviour, IDamageable
         {
             unit.blockedBy.Remove(this);
         }
-        grid.DestroyUnit(this);
         Destroy(gameObject);
     }
 
