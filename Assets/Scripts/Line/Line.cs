@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.UI;
@@ -59,13 +58,13 @@ public class Line : MonoBehaviour
         {
             imageBackground.color = isPlayer.Value ? new Color32(115, 140, 237, 255) : new Color32(237, 115, 115, 255);
             imageLogo.color = isPlayer.Value
-                ? (lineEffect.AffectEnemy() ? new Color32(237, 115, 115, 255) : new Color32(115, 140, 237, 255))
-                : (lineEffect.AffectEnemy() ? new Color32(115, 140, 237, 255) : new Color32(237, 115, 115, 255));
+                ? (lineEffect.AffectEnemy() ? new Color32(237, 115, 115, 150) : new Color32(115, 140, 237, 150))
+                : (lineEffect.AffectEnemy() ? new Color32(115, 140, 237, 150) : new Color32(237, 115, 115, 150));
         }
         else
         {
             imageBackground.color = Color.gray;
-            imageLogo.color = Color.gray;
+            imageLogo.color = new Color32(128, 128, 128, 150);
         }
     }
 
@@ -74,6 +73,7 @@ public class Line : MonoBehaviour
         if (isRevealed)
         {
             lockImage.SetActive(false);
+            imageLogo.sprite = lineEffect.GetEffectIcon();
         }
     }
 

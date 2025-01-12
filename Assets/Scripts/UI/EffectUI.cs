@@ -1,58 +1,47 @@
-using System.Collections;
-using TMPro;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class EffectUI : MonoBehaviour
 {
-    [SerializeField, Header("References")] private TextMeshProUGUI effectAnnouncement;
-    [SerializeField] private TextMeshProUGUI[] effectNames;
+    [SerializeField, Header("References")] private List<Image> radialImages;
 
-    [SerializeField, Header("Settings")]
-    private float fadeDuration = 1f;
+    private float time;
 
-    [SerializeField] private float displayDuration = 2f;
-    [SerializeField] private int repeatCount = 3;
-
-    private int currentCount;
-
-    public void UpdateEffectAnnouncement(IEffect effect, int columnIndex)
+    private void Update()
     {
-        if (currentCount < repeatCount)
+        time += Time.deltaTime;
+
+        UpdateRadialImages(time);
+    }
+
+    public void UpdateRadialImages(float time)
+    {
+        float elapsedTime = time;
+        float initialFill = 0f;
+
+        foreach (var radialImage in radialImages)
         {
-            currentCount++;
-            effectAnnouncement.text = $"L'effet {effect.GetType().Name} est activé dans la colonne {columnIndex}";
-            StartCoroutine(ShowEffectAnnouncement());
+            radialImage.fillAmount = initialFill;
         }
-    }
 
-    public void UpdateEffectNames(string effectName, int selectedEffect)
-    {
-        effectNames[selectedEffect].text = effectName;
-    }
-
-    private IEnumerator ShowEffectAnnouncement()
-    {
-        yield return StartCoroutine(FadeText(true));
-        yield return new WaitForSeconds(displayDuration);
-        yield return StartCoroutine(FadeText(false));
-    }
-
-    private IEnumerator FadeText(bool fadeIn)
-    {
-        float elapsedTime = 0f;
-        Color effectAnnouncementColor = effectAnnouncement.color;
-        effectAnnouncementColor.a = fadeIn ? 0f : 1f; //si vrai = 0f pour faire un fade in 
-        effectAnnouncement.color = effectAnnouncementColor;
-
-        while (elapsedTime < fadeDuration)
+        for (int i = 0; i < radialImages.Count; i++)
         {
-            elapsedTime += Time.deltaTime;
-            effectAnnouncementColor.a =
-                Mathf.Clamp01(fadeIn
-                    ? elapsedTime / fadeDuration
-                    : 1f - (elapsedTime / fadeDuration)); //si vrai = elapsedTime / fadeDuration  pour faire un fade in
-            effectAnnouncement.color = effectAnnouncementColor;
-            yield return null;
+            if (elapsedTime < EffectManager.instance.effectActivationTimes[i])
+            {
+                radialImages[i].fillAmount = elapsedTime / EffectManager.instance.effectActivationTimes[i];
+                break;
+            }
+            else
+            {
+                radialImages[i].fillAmount = 1;
+                elapsedTime -= EffectManager.instance.effectActivationTimes[i];
+            }
+            
+            if (radialImages[radialImages.Count - 1].fillAmount == 1)
+            {
+                Destroy(gameObject);
+            }
         }
     }
 }

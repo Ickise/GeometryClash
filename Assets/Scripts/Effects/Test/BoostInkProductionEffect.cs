@@ -7,6 +7,8 @@ public class BoostInkProductionEffect : ScriptableObject, IEffect
 {
     [SerializeField] private int boostValue = 1;
 
+    public Sprite effectIcon;
+
     public void ApplyEffect(List<Unit> units, bool isPlayer, Unit unit)
     {
         if (isPlayer)
@@ -44,5 +46,10 @@ public class BoostInkProductionEffect : ScriptableObject, IEffect
     public bool AffectEnemy()
     {
         return false;
+    }
+
+    public Sprite GetEffectIcon()
+    {
+        return effectIcon;
     }
 }

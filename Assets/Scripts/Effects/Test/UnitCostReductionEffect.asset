@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 436aea1087801b14a93c4e414e29fc8a, type: 3}
   m_Name: UnitCostReductionEffect
   m_EditorClassIdentifier: 
-  isConditional: 0
-  discount: 20
+  discount: 1
+  effectIcon: {fileID: 21300000, guid: bafdc679f377909419e40d670aff183d, type: 3}

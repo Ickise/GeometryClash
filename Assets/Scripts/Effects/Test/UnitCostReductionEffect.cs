@@ -7,6 +7,8 @@ public class UnitCostReductionEffect : ScriptableObject, IEffect
 {
     [SerializeField, Tooltip("Considérez que c'est un pourcentage donc une valeur entre 0 et 1"), Range(0f, 1f)]
     private float discount;
+    
+    public Sprite effectIcon;
 
     public void ApplyEffect(List<Unit> units, bool isPlayer, Unit unit)
     {
@@ -69,5 +71,10 @@ public class UnitCostReductionEffect : ScriptableObject, IEffect
     public bool AffectEnemy()
     {
         return false;
+    }
+
+    public Sprite GetEffectIcon()
+    {
+        return effectIcon;
     }
 }

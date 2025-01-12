@@ -6,6 +6,8 @@ public class UnitHealthBoostEffect : ScriptableObject, IEffect
 {
     [SerializeField, Tooltip("C'est un int donc il faut mettre le nombre exact de PV que cela va ajouter en bonus à l'unité")]
     private int boostValue = 50;
+    
+    public Sprite effectIcon;
 
     public void ApplyEffect(List<Unit> units, bool isPlayer, Unit unit)
     {
@@ -48,5 +50,10 @@ public class UnitHealthBoostEffect : ScriptableObject, IEffect
     public bool AffectEnemy()
     {
         return false;
+    }
+
+    public Sprite GetEffectIcon()
+    {
+        return effectIcon;
     }
 }

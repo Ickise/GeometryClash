@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -12,12 +11,10 @@ public class EffectManager : MonoBehaviour
     [SerializeField, Header("Settings"),
      Tooltip(
          "Il faut mettre 3 variables, la première est au bout de combien de seconde le premier effet s'active, ensuite la seconde est le nombre de seconde où le prochain effet va s'activer après le premier ")]
-    private float[] effectActivationTimes = { 20, 40, 40 };
+    public float[] effectActivationTimes = { 20, 40, 40 };
 
     [SerializeField, Header("References")]
     private List<ScriptableObject> availableEffects; //liste des effets (ScriptableObjects) définis via l'inspecteur
-
-    [SerializeField] private EffectUI _effectUI;
 
     private List<IEffect> selectedEffects; //les 3 effets sélectionnés aléatoirement
 
@@ -88,11 +85,6 @@ public class EffectManager : MonoBehaviour
     private void AssignEffectsToColumns()
     {
         columnEffects = new List<IEffect> { selectedEffects[0], selectedEffects[1], selectedEffects[2] };
-
-        for (int i = 0; i < 3; i++) //1 effet par grande colonne
-        {
-            _effectUI.UpdateEffectNames(selectedEffects[i].GetType().Name, i);
-        }
     }
 
     private void Shuffle<T>(List<T> list)
@@ -119,8 +111,6 @@ public class EffectManager : MonoBehaviour
 
         IEffect effect = columnEffects[columnIndex];
         columnEffectsIsRevealed[columnIndex] = true;
-
-        _effectUI.UpdateEffectAnnouncement(effect, columnIndex);
     }
 
     private IEnumerator ActivateEffectsAtIntervals()
