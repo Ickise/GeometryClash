@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 2663670897632321422}
   - component: {fileID: 1441615815645124984}
   m_Layer: 0
-  m_Name: Circle
+  m_Name: Bullet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -98,4 +98,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   damage: 0
+  isPlayer: 0
   area: {x: 0, y: 0}
+  speed: 0
