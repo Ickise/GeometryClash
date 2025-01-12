@@ -83,13 +83,14 @@ public class Line : MonoBehaviour
 
         if (unit != null)
         {
-            if (unit.isPlayer)
+            switch (unit.isPlayer)
             {
-                playerUnitTouching = true;
-            }
-            else
-            {
-                nonPlayerUnitTouching = true;
+                case true:
+                    playerUnitTouching = true;
+                    break;
+                case false:
+                    nonPlayerUnitTouching = true;
+                    break;
             }
 
             if (playerUnitTouching && nonPlayerUnitTouching)
@@ -97,9 +98,7 @@ public class Line : MonoBehaviour
                 return;
             }
 
-            Debug.Log(unit.name);
             var step = unit.squadSpeed * Time.deltaTime;
-            Debug.Log(unit.squadSpeed);
 
             line.transform.localPosition = Vector2.MoveTowards(line.transform.localPosition,
                 new Vector2(line.transform.localPosition.x, unit.isPlayer ? 10 : -10), step);
