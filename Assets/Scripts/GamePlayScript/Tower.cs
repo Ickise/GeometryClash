@@ -44,6 +44,7 @@ public class Tower : MonoBehaviour, IDamageable
    public void TakeDamage(float damage, Vector2 area = new Vector2())
    {
       currentLife -= damage;
+      if (currentLife > maxLife) currentLife = maxLife;
       lifeSlider.value = currentLife/maxLife ;
       if(currentLife <= 0)
       {
