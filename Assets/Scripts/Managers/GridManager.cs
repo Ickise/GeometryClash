@@ -290,7 +290,7 @@ public class GridManager : MonoBehaviour
 
     public void Spawning(UnitScriptable unit, bool isPlayer = true, Vector2 position = default)
     {
-        if (isPlayer && (!InkManager.instance.CheckPlayerInk(unit.cost) || cooldown > 0))
+        if ((isPlayer && EffectManager.instance && !InkManager.instance.CheckPlayerInk(unit.cost) || cooldown > 0) )
         {
             selected = null;
             return;
@@ -315,8 +315,7 @@ public class GridManager : MonoBehaviour
                     left.Add(current);
                     if (lines[0].IsPlayerPossession() == true)
                     {
-                        EffectManager.instance.ApplyEffectOnOneUnit(current, isPlayer,
-                            lines[0].lineEffect);
+                        if(EffectManager.instance) EffectManager.instance.ApplyEffectOnOneUnit(current, isPlayer, lines[0].lineEffect);
                     }
                 }
                 else
@@ -324,8 +323,7 @@ public class GridManager : MonoBehaviour
                     IAleft.Add(current);
                     if (lines[0].IsPlayerPossession() == false)
                     {
-                        EffectManager.instance.ApplyEffectOnOneUnit(current, isPlayer,
-                            lines[0].lineEffect);
+                        if(EffectManager.instance) EffectManager.instance.ApplyEffectOnOneUnit(current, isPlayer, lines[0].lineEffect);
                     }
                 }
 
@@ -336,8 +334,7 @@ public class GridManager : MonoBehaviour
                     middle.Add(current);
                     if (lines[1].IsPlayerPossession() == true)
                     {
-                        EffectManager.instance.ApplyEffectOnOneUnit(current, isPlayer,
-                            lines[1].lineEffect);
+                        if(EffectManager.instance)EffectManager.instance.ApplyEffectOnOneUnit(current, isPlayer, lines[1].lineEffect);
                     }
                 }
                 else
@@ -345,8 +342,7 @@ public class GridManager : MonoBehaviour
                     IAmiddle.Add(current);
                     if (lines[1].IsPlayerPossession() == false)
                     {
-                        EffectManager.instance.ApplyEffectOnOneUnit(current, isPlayer,
-                            lines[1].lineEffect);
+                        if(EffectManager.instance) EffectManager.instance.ApplyEffectOnOneUnit(current, isPlayer, lines[1].lineEffect);
                     }
                 }
 
@@ -357,8 +353,7 @@ public class GridManager : MonoBehaviour
                     right.Add(current);
                     if (lines[2].IsPlayerPossession() == true)
                     {
-                        EffectManager.instance.ApplyEffectOnOneUnit(current, isPlayer,
-                            lines[2].lineEffect);
+                        if(EffectManager.instance)EffectManager.instance.ApplyEffectOnOneUnit(current, isPlayer, lines[2].lineEffect);
                     }
                 }
                 else
@@ -366,8 +361,7 @@ public class GridManager : MonoBehaviour
                     IAright.Add(current);
                     if (lines[2].IsPlayerPossession() == false)
                     {
-                        EffectManager.instance.ApplyEffectOnOneUnit(current, isPlayer,
-                            lines[2].lineEffect);
+                        if(EffectManager.instance) EffectManager.instance.ApplyEffectOnOneUnit(current, isPlayer, lines[2].lineEffect);
                     }
                 }
 
@@ -377,6 +371,6 @@ public class GridManager : MonoBehaviour
         if (isPlayer) highLight.transform.position = new Vector3(100, 100, 100);
         if (isPlayer) placementPreview.transform.position = new Vector3(100, 100, 100);
         if (isPlayer) selected = null;
-        InkManager.instance.DecreaseInk(unit.cost, isPlayer);
+        if(InkManager.instance) InkManager.instance.DecreaseInk(unit.cost, isPlayer);
     }
 }

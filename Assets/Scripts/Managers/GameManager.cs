@@ -63,7 +63,7 @@ public class GameManager : MonoBehaviour
    {
       endPanel.SetActive(false); 
       pausePanel.SetActive(false); 
-      if(PlayerInfo.instance&& PlayerInfo.instance.currentOpponent) SetInfos();
+      if(PlayerInfo.instance&& PlayerInfo.instance.currentOpponent && InkManager.instance) SetInfos();
    }
 
    public void EndedGame()

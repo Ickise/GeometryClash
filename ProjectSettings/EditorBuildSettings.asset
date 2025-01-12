@@ -14,6 +14,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/new.unity
     guid: 7c2be538ebecb694987ddb97323f686b
+  - enabled: 1
+    path: Assets/Scenes/Testing.unity
+    guid: 6045682047d052443984328d3bb0a631
+  - enabled: 1
+    path: Assets/Scenes/Tutorial.unity
+    guid: 0fc979df903acdb47b34f9e0f8552eba
   m_configObjects:
     com.unity.adaptiveperformance.google.android.provider_settings: {fileID: 11400000, guid: 39fbc4cd0b806f64c97e4427a7f070cd, type: 2}
     com.unity.adaptiveperformance.loader_settings: {fileID: 11400000, guid: 2d8b6d6a495c782468ff4173e00e845b, type: 2}
