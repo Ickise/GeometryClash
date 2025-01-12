@@ -10,7 +10,6 @@ public class UnitAttackBoostEffect : ScriptableObject, IEffect
     {
         if (unit != null)
         {
-            unit.bonusDamage = boostValue;
             Debug.Log(unit.bonusDamage);
             return;
         }
@@ -20,7 +19,6 @@ public class UnitAttackBoostEffect : ScriptableObject, IEffect
             for (int i = 0; i < units.Count; i++)
             {
                 units[i].bonusDamage = boostValue;
-                Debug.Log(units[i].bonusDamage);
             }
         }
     }
@@ -32,7 +30,6 @@ public class UnitAttackBoostEffect : ScriptableObject, IEffect
             for (int i = 0; i < units.Count; i++)
             {
                 units[i].bonusDamage = 0;
-                Debug.Log(units[i].bonusDamage);
             }
         }
     }

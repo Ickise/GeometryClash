@@ -12,7 +12,6 @@ public class UnitHealthBoostEffect : ScriptableObject, IEffect
         if (unit != null)
         {
             unit.Regenarate(boostValue);
-            Debug.Log(unit.bonusDamage);
             return;
         }
 

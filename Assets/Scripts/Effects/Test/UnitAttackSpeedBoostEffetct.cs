@@ -13,8 +13,6 @@ public class UnitAttackSpeedBoostEffect : ScriptableObject, IEffect
         if (unit != null)
         {
             unit.bonusAttackSpeed = boostValue;
-            Debug.Log(unit.bonusAttackSpeed);
-
             return;
         }
 
@@ -23,7 +21,6 @@ public class UnitAttackSpeedBoostEffect : ScriptableObject, IEffect
             for (int i = 0; i < units.Count; i++)
             {
                 units[i].bonusAttackSpeed = boostValue;
-                Debug.Log(units[i].bonusAttackSpeed);
             }
         }
     }
@@ -35,7 +32,6 @@ public class UnitAttackSpeedBoostEffect : ScriptableObject, IEffect
             for (int i = 0; i < units.Count; i++)
             {
                 units[i].bonusAttackSpeed = 0;
-                Debug.Log(units[i].bonusAttackSpeed);
             }
         }
     }

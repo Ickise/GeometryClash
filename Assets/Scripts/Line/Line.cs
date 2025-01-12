@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.UI;
@@ -7,8 +8,8 @@ public class Line : MonoBehaviour
     [SerializeField] private Image imageBackground;
     [SerializeField] private Image imageLogo;
     [SerializeField] private GameObject lockImage;
+    [SerializeField] private Collider2D lineCollider;
     [SerializeField] private GameObject line;
-    [SerializeField] private Collider2D lineCollider2D;
     [SerializeField] private int index;
 
     public IEffect lineEffect { get; private set; }
@@ -26,9 +27,8 @@ public class Line : MonoBehaviour
 
     private void Update()
     {
-        LinePosition();
         bool? currentControl = IsPlayerPossession();
-        
+
         if (currentControl != lastControl)
         {
             if (lastControl.HasValue)
@@ -54,10 +54,10 @@ public class Line : MonoBehaviour
 
         if (isPlayer.HasValue)
         {
-            imageBackground.color = isPlayer.Value ? new Color32(115,140,237,255) : new Color32(237,115,115,255); 
+            imageBackground.color = isPlayer.Value ? new Color32(115, 140, 237, 255) : new Color32(237, 115, 115, 255);
             imageLogo.color = isPlayer.Value
-                ? (lineEffect.AffectEnemy() ?new Color32(237,115,115,255) :new Color32(115,140,237,255))
-                : (lineEffect.AffectEnemy() ? new Color32(115,140,237,255) : new Color32(237,115,115,255));
+                ? (lineEffect.AffectEnemy() ? new Color32(237, 115, 115, 255) : new Color32(115, 140, 237, 255))
+                : (lineEffect.AffectEnemy() ? new Color32(115, 140, 237, 255) : new Color32(237, 115, 115, 255));
         }
         else
         {
@@ -74,40 +74,44 @@ public class Line : MonoBehaviour
         }
     }
 
-    private void LinePosition()
+    private void OnTriggerStay2D(Collider2D other)
     {
-        line.transform.position =
-            new Vector3(line.transform.position.x, Mathf.Clamp(line.transform.position.y, 1, 4.5f));
+        Unit unit = other.GetComponent<Unit>();
+
+        if (unit != null)
+        {
+            if (unit.isPlayer && !unit.isPlayer)
+            {
+                return;
+            }
+
+            Debug.Log(unit.name);
+            var step = unit.squadSpeed * Time.deltaTime;
+
+            line.transform.localPosition = Vector2.MoveTowards(line.transform.localPosition,
+                new Vector2(line.transform.localPosition.x, unit.isPlayer ? 10 : -10), step);
+
+            line.transform.localPosition =
+                new Vector2(line.transform.localPosition.x, Mathf.Clamp(line.transform.localPosition.y, -3.5f, 3.5f));
+
+            lineCollider.offset = Vector2.MoveTowards(lineCollider.offset,
+                new Vector2(lineCollider.offset.x, unit.isPlayer ? 10 : -10), step);
+
+            lineCollider.offset =
+                new Vector2(lineCollider.offset.x, Mathf.Clamp(lineCollider.offset.y, -3.5f, 3.5f));
+        }
     }
 
     public bool? IsPlayerPossession()
     {
-        Column column = Column.left;
-
-        switch (index)
+        switch (lineCollider.offset.y)
         {
+            case < 0f:
+                return false;
+            case > 0:
+                return true;
             case 0:
-                column = Column.left;
-                break;
-            case 1:
-                column = Column.middle;
-                break;
-            case 2:
-                column = Column.right;
-                break;
-        }
-
-        if (gridManager.UnitsInCol(column) > gridManager.UnitsInCol(column, true))
-        {
-            return true;
-        }
-        if (gridManager.UnitsInCol(column) < gridManager.UnitsInCol(column, true))
-        {
-            return false;
-        }
-        if (gridManager.UnitsInCol(column) == gridManager.UnitsInCol(column, true))
-        {
-            return null;
+                return null;
         }
 
         return null;
