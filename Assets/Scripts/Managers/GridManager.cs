@@ -21,6 +21,10 @@ public class GridManager : MonoBehaviour
     public CardUnit selected;
     private float cooldown;
     public bool isDragingItem;
+    
+    
+    
+    
     public List<Tower> enemyTower;
     public List<Tower> playerTower;
 
@@ -146,6 +150,11 @@ public class GridManager : MonoBehaviour
         }
     }
 
+    public void ChangeDrag(bool setTrue)
+    {
+        isDragingItem = setTrue;
+    }
+
     Vector3Int GetMousePosition()
     {
         Vector3 worldPoint = Camera.main.ScreenToWorldPoint(Inputs.manager.touch.screenPosition);
@@ -176,7 +185,6 @@ public class GridManager : MonoBehaviour
 
     private void Update()
     {
-        isDragingItem = selected;
         GetMousePosition();
         if (selected && Inputs.manager.touch.phase == TouchPhase.Ended && !playerTileMap.GetTile(GetMousePosition()))
         {
@@ -198,7 +206,7 @@ public class GridManager : MonoBehaviour
     }
 
     public float TowerPos(bool isPlayer) =>
-        isPlayer ? enemyTower[0].transform.position.y + 4 : playerTower[0].transform.position.y - 4;
+        isPlayer ? enemyTower[0].transform.position.y  : playerTower[0].transform.position.y ;
 
     public void ResetPos()
     {
@@ -216,10 +224,12 @@ public class GridManager : MonoBehaviour
 
     public void SendSquad(List<Unit> squad)
     {
+        ResetPos();
         if ((isDragingItem || selected) && squad[0].isPlayer) return;
         foreach (var unit in squad)
         {
             unit.squad = new List<Unit>(squad);
+            unit.sent = true;
             unit.ResetTarget();
             if (unit.isPlayer) unit.col = squad == left ? Column.left : squad == middle ? Column.middle : Column.right;
             else unit.col = squad == IAleft ? Column.left : squad == IAmiddle ? Column.middle : Column.right;
@@ -250,37 +260,57 @@ public class GridManager : MonoBehaviour
 
     public void SpawnSelected()
     {
-        if (!selected || !selected.data || !Inputs.manager.touch.ended) return;
+        if (!selected || !selected.data || isDragingItem) return;
         Spawning(selected.data);
     }
 
 
-    bool CanBePlacedHere(Vector3 posToCheck)
+    bool CanBePlacedHere(Vector3 posToCheck, bool isPlayer)
     {
-        return !(left.Find(x => x.transform.position == posToCheck) ||
-                 middle.Find(x => x.transform.position == posToCheck) ||
-                 right.Find(x => x.transform.position == posToCheck));
+        
+        var noStuckUnit = false;
+        var notLimited = false;   
+        if(isPlayer)
+        {
+            noStuckUnit = posToCheck.x < 0.5f ? playerTileMap.GetComponent<PoseCase>().left.Any(x => x.sent) : 
+                posToCheck.x is < 0.5f and < 3? playerTileMap.GetComponent<PoseCase>().middle.Any(x => x.sent) :playerTileMap.GetComponent<PoseCase>().right.Any(x => x.sent) ;
+            notLimited = posToCheck.x < 0.5f ? playerUnitLeft.Count < unitMax : posToCheck.x is < 0.5f and < 3? playerUnitMiddle.Count < unitMax :playerUnitRight.Count < unitMax;
+        }
+        else
+        {
+            noStuckUnit = posToCheck.x < 0.5f ? enemyTileMap.GetComponent<PoseCase>().left.Any(x => x.sent) : 
+                posToCheck.x is < 0.5f and < 3? enemyTileMap.GetComponent<PoseCase>().middle.Any(x => x.sent) :enemyTileMap.GetComponent<PoseCase>().right.Any(x => x.sent) ;
+            notLimited = posToCheck.x < 0.5f ? iaUnitLeft.Count < unitMax : posToCheck.x is < 0.5f and < 3? iaUnitMiddle.Count < unitMax :iaUnitRight.Count < unitMax;
+        }
+
+        var correctCase = !(left.Find(x => x.transform.position == posToCheck) ||
+                            middle.Find(x => x.transform.position == posToCheck) ||
+                            right.Find(x => x.transform.position == posToCheck));
+        return  correctCase && !noStuckUnit && notLimited;
+
     }
 
 
     public void Spawning(UnitScriptable unit, bool isPlayer = true, Vector2 position = default)
     {
-        if (isPlayer && !InkManager.instance.CheckPlayerInk(unit.cost))
+        if (isPlayer && (!InkManager.instance.CheckPlayerInk(unit.cost) || cooldown > 0))
         {
             selected = null;
             return;
         }
 
-        InkManager.instance.DecreaseInk(unit.cost, isPlayer);
-        cooldown = 0.5f;
         Vector2 currentPos = isPlayer ? highLight.transform.position : position;
-        if (!CanBePlacedHere(currentPos)) return;
+        if ( !CanBePlacedHere(currentPos, isPlayer)) return;
+        if (isPlayer) isDragingItem = false;
+        cooldown = 0.5f;
         var current = isPlayer
             ? Instantiate(UnitPrefab, highLight.transform.position, Quaternion.identity)
             : Instantiate(UnitPrefab, position, Quaternion.identity);
+        print("Spawned" + unit.name);
         current.gameObject.name = unit.name;
         current.data = unit;
         current.isPlayer = isPlayer;
+        if (isPlayer) ResetPos();
         switch (currentPos.x)
         {
             case < 0.5f:
@@ -351,5 +381,6 @@ public class GridManager : MonoBehaviour
         if (isPlayer) highLight.transform.position = new Vector3(100, 100, 100);
         if (isPlayer) placementPreview.transform.position = new Vector3(100, 100, 100);
         if (isPlayer) selected = null;
+        InkManager.instance.DecreaseInk(unit.cost, isPlayer);
     }
 }

@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isChest: 1
   trueMoney: 0
-  price: 20
+  oneTime: 0
+  price: 450
   addRessource: 0
-  sprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
+  sprite: {fileID: 21300000, guid: c2a18f5f21103294681be0b2b4e44053, type: 3}
   rarity: 1
-  nameElem: 

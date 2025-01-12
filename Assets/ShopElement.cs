@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -14,10 +15,19 @@ public class ShopElement : MonoBehaviour
     public void SetInfo(ShopElementScriptable data)
     {
         info = data;
-        rarityText.text = data.isChest ? data.rarity + " Chest" : data.addRessource + " Gold";
+        oneTime = data.oneTime;
+        rarityText.text = data.isChest ? data.rarity.ToString() : data.addRessource + " Gold";
         logo.sprite = data.sprite;
         var ressource = data.trueMoney ? "$" : "G";
         priceTxt.text = data.price.ToString() + ressource;
+       if(data.isChest) logo.color = data.rarity switch
+        {
+            rarity.normal => new  Color32(150, 150, 150,255),
+            rarity.rare => new  Color32(54, 230, 255,255),
+            rarity.epic => new  Color32(214, 96, 255,255),
+            rarity.legendary =>new  Color32(255, 189, 54,255),
+            _ => throw new ArgumentOutOfRangeException()
+        };
         priceTxt.color = data.trueMoney ? Color.green : Color.black;
     }
 
@@ -32,6 +42,7 @@ public class ShopElement : MonoBehaviour
         {
             ShopMenuManager.manager.chestPanel.SetActive(true);
             ShopMenuManager.manager.chestOpen.level = info.rarity;
+            ShopMenuManager.manager.chestOpen.Set(info.sprite);
         }
         
         if (oneTime) ShopMenuManager.manager.RemoveObject(info);

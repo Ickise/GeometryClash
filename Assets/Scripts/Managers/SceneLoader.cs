@@ -23,12 +23,18 @@ public class SceneLoader : MonoBehaviour
       loadingImage.DOFade(0, 1);
    }
 
+   public void ForceLoadScene(string sceneName)
+   {
+      SceneManager.LoadScene(sceneName);
+   }
+
    public void LoadScene(string sceneName)
    {
       StartCoroutine(LoadingScene(sceneName));
    }
    public void LoadScene(string sceneName, float time)
    {
+      Time.timeScale = 1;
       StartCoroutine(LoadingScene(sceneName, time));
    }
    

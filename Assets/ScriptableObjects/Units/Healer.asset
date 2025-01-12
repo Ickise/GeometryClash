@@ -18,9 +18,9 @@ MonoBehaviour:
   life: 100
   attack: 21
   attackSpeed: 2.1
-  attackDistance: 3
-  AttackArea: {x: 1, y: 2}
-  moveSpeed: 12
+  attackDistance: 0.75
+  AttackArea: {x: 1, y: 1}
+  moveSpeed: 4
   shots: 4
   RechargeTime: 2.5
   ability: 3
@@ -29,7 +29,7 @@ MonoBehaviour:
   number: 0
   needForLevel: 10
   maxLevel: 3
-  visual: {fileID: 21300000, guid: c2a6b3485e1e21242b85caee553255eb, type: 3}
+  visual: {fileID: 21300000, guid: 885e8110926ff21469a17901e83bf08a, type: 3}
   isUnlocked: 0
   alwaysUnlocked: 0
   note: 1 Heal available for 30 Life for a Unit in Squad, recharges in 3 seconds

@@ -18,9 +18,9 @@ MonoBehaviour:
   life: 110
   attack: 18
   attackSpeed: 0.7
-  attackDistance: 1
+  attackDistance: 0.25
   AttackArea: {x: 1, y: 2}
-  moveSpeed: 19
+  moveSpeed: 7.5
   shots: -1
   RechargeTime: -1
   ability: 0
@@ -29,7 +29,7 @@ MonoBehaviour:
   number: 1
   needForLevel: 10
   maxLevel: 3
-  visual: {fileID: 21300000, guid: a794e368f8456cd4ab233b32620d9e89, type: 3}
+  visual: {fileID: 21300000, guid: e6e828596a0dba74fa3d27cdfd3854ff, type: 3}
   isUnlocked: 0
   alwaysUnlocked: 1
   note: 

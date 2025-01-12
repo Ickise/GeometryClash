@@ -23,6 +23,23 @@ public class GameManager : MonoBehaviour
    [SerializeField] private GameObject endPanel;
    [SerializeField] private TMP_Text winTxt;
 
+   [SerializeField]private TMP_Text playerUserName;
+   [SerializeField]private TMP_Text IAUserName;
+   [SerializeField]private TMP_Text wallsDestroyedByPlayer;
+   [SerializeField]private TMP_Text wallsDestroyedByIA;
+   [SerializeField]private Image playerUserLogo;
+   [SerializeField]private Image IAUserLogo;
+   
+   
+   [SerializeField]private TMP_Text xpWonTxt;
+   [SerializeField]private TMP_Text rankPointTxt;
+   [SerializeField]private TMP_Text goldWonTtxt;
+   [SerializeField]private GameObject watch;
+   
+   int lastMoney;
+   
+   
+
    private void Awake()
    {
       if (manager != null)
@@ -30,9 +47,9 @@ public class GameManager : MonoBehaviour
       else manager = this;
    }
 
-   public void TimeBack()
+   public void ForceLoose()
    {
-      Time.timeScale = 1;
+      GameOver();
    }
    
    private void SetInfos()
@@ -63,13 +80,36 @@ public class GameManager : MonoBehaviour
    }
    private void GameOver(bool win = false)
    {
-      Time.timeScale = 0;
+      //Time.timeScale = 0;
       print(win ? "win" : "lose");
       endPanel.SetActive(true); 
-      var xpPoint = win ? 100 : 10;
-      winTxt.text = win ? $"{PlayerInfo.instance.playerName} won" : $"{PlayerInfo.instance.currentOpponent.aiNameProfile} won";
-      winTxt.text += $"\n{xpPoint}";
+      var xpPoint = win ? 25 : 5;
+      xpWonTxt.text =xpPoint + "XP"; 
+      
+      var Rank = win ? 25 : -25;
+      xpWonTxt.text =Rank + " Points"; 
+      
+      lastMoney = win ? 100 : 10;
+      goldWonTtxt.text =lastMoney + "G"; 
+      
+      winTxt.text = win ? $"Win" : $"Defeat";
+      playerUserName.text = PlayerInfo.instance.name;
+      //playerUserName.text = PlayerInfo.instance;
+      IAUserName.text = PlayerInfo.instance.currentOpponent.currentName;
+      IAUserLogo.sprite = PlayerInfo.instance.currentOpponent.currentLogo;
+
+      wallsDestroyedByIA.text = GridManager.gridManager.playerTower.FindAll(x => x.dead).Count.ToString();
+      wallsDestroyedByPlayer.text = GridManager.gridManager.enemyTower.FindAll(x => x.dead).Count.ToString();
       PlayerInfo.instance.AddExperience(xpPoint);
+      //PlayerInfo.instance.AddRankXP(Rank);
+      PlayerInfo.instance.AddMoney(lastMoney);
+   }
+
+   public void WatchedAd()
+   {
+      watch.SetActive(false);
+      PlayerInfo.instance.AddMoney(lastMoney);
+      goldWonTtxt.text =lastMoney*2 + "G"; 
    }
 
    public void Reload()

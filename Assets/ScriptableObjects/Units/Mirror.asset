@@ -18,9 +18,9 @@ MonoBehaviour:
   life: 200
   attack: 10
   attackSpeed: 1.1
-  attackDistance: 1
-  AttackArea: {x: 1, y: 2}
-  moveSpeed: 10
+  attackDistance: 0.25
+  AttackArea: {x: 1, y: 1}
+  moveSpeed: 3
   shots: -1
   RechargeTime: -1
   ability: 2
@@ -29,7 +29,7 @@ MonoBehaviour:
   number: 0
   needForLevel: 10
   maxLevel: 3
-  visual: {fileID: 21300000, guid: ac20983df3614aa4aa447aa3fff20522, type: 3}
+  visual: {fileID: 21300000, guid: 0978166530d749143b9226ea51ae4495, type: 3}
   isUnlocked: 0
   alwaysUnlocked: 0
   note: All units damaging this unit take 30% damage from their own attack as well

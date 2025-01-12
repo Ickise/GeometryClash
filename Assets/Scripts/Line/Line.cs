@@ -54,10 +54,10 @@ public class Line : MonoBehaviour
 
         if (isPlayer.HasValue)
         {
-            imageBackground.color = isPlayer.Value ? Color.blue : Color.red;
+            imageBackground.color = isPlayer.Value ? new Color32(115,140,237,255) : new Color32(237,115,115,255); 
             imageLogo.color = isPlayer.Value
-                ? (lineEffect.AffectEnemy() ? Color.red : Color.blue)
-                : (lineEffect.AffectEnemy() ? Color.blue : Color.red);
+                ? (lineEffect.AffectEnemy() ?new Color32(237,115,115,255) :new Color32(115,140,237,255))
+                : (lineEffect.AffectEnemy() ? new Color32(115,140,237,255) : new Color32(237,115,115,255));
         }
         else
         {
