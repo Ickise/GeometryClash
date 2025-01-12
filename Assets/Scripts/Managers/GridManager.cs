@@ -306,7 +306,6 @@ public class GridManager : MonoBehaviour
         var current = isPlayer
             ? Instantiate(UnitPrefab, highLight.transform.position, Quaternion.identity)
             : Instantiate(UnitPrefab, position, Quaternion.identity);
-        print("Spawned" + unit.name);
         current.gameObject.name = unit.name;
         current.data = unit;
         current.isPlayer = isPlayer;

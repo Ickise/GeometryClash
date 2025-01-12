@@ -81,14 +81,6 @@ public class Unit : MonoBehaviour, IDamageable
         currentTarget =   new Vector3(0,isPlayer ? 10: -10,0);
         squadSpeed = squad.Sum(unit => unit.data.moveSpeed) / squad.Count ;
         squadSpeed += squadSpeed * bonusSpeed;
-        foreach (var unit in blockedBy)
-        {
-            if(Mathf.Approximately(transform.position.y, unit.transform.position.y) && squad.Contains(unit) && blockedBy.Contains(unit))
-            {
-                blockedBy.Remove(unit);
-                blocking.Remove(this);
-            }
-        }
     }
 
     private void CheckRange()
@@ -127,7 +119,7 @@ public class Unit : MonoBehaviour, IDamageable
             {
                 var unit = hit.collider.gameObject.GetComponent<Unit>();
                 unit.targetedBy.Add(this);
-                if(!blockedBy.Contains(unit)) blockedBy.Add(unit);
+                if(!blockedBy.Contains(unit) && !Mathf.Approximately(transform.position.x , unit.transform.position.x)) blockedBy.Add(unit);
                 if(!unit.blocking.Contains(this)) unit.blocking.Add(this);
             }
             foreach (var unit in squad) unit.canGo = false;
@@ -171,9 +163,9 @@ public class Unit : MonoBehaviour, IDamageable
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (!other.gameObject.GetComponent(typeof(IDamageable))) return;
+        if (!other.GetComponent(typeof(IDamageable))) return;
         if(!other.GetComponent<IDamageable>().CheckLine(col)) return;
-        if (other.gameObject.GetComponent<Tower>() && other.gameObject.GetComponent<Tower>().isPlayer == isPlayer) return;
+        if (other.GetComponent<Tower>() && other.GetComponent<Tower>().isPlayer == isPlayer) return;
         if (squad.Contains(other.gameObject.GetComponent<Unit>()))
         {
             canGo = false;
@@ -186,7 +178,10 @@ public class Unit : MonoBehaviour, IDamageable
         }
         else if (other.GetComponent<Unit>())
         {
-            if(!blockedBy.Contains(other.GetComponent<Unit>())) blockedBy.Add(other.GetComponent<Unit>());
+            if(!blockedBy.Contains(other.GetComponent<Unit>()) && !Mathf.Approximately(other.transform.position.y, transform.position.y))
+            {
+                blockedBy.Add(other.GetComponent<Unit>());
+            }
         }
         if((other.transform.position.y < transform.position.y && isPlayer) || (other.transform.position.y > transform.position.y && !isPlayer)) return;
         foreach (var unit in squad)
