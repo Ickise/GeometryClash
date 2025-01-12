@@ -24,6 +24,8 @@ public class Unit : MonoBehaviour, IDamageable
     public List<Unit> squad;
     private IDamageable target;
     public List<Unit> targetedBy;
+    public List<Unit> blockedBy;
+    public List<Unit> blocking;
     [SerializeField] private Slider lifeSlider;
     [SerializeField] private Slider powerSlider;
     [SerializeField] private Image coolDownImage;
@@ -78,35 +80,24 @@ public class Unit : MonoBehaviour, IDamageable
     private void CheckRange()
     {
         var start =new Vector2(transform.position.x, transform.position.y + (isPlayer ? 0.75f : -0.75f));
+        var start2 =new Vector2(transform.position.x+1, transform.position.y + (isPlayer ? 0.75f : -0.75f));
+        var start3 =new Vector2(transform.position.x-1, transform.position.y + (isPlayer ? 0.75f : -0.75f));
         var layer = LayerMask.NameToLayer("UnitsIA");
         RaycastHit2D hit = Physics2D.Raycast(start, isPlayer ? Vector2.up : -Vector2.up, data.attackDistance - 0.75f); 
-        if (hit)
-        {
-            Debug.DrawRay(start, (isPlayer ? Vector2.up : -Vector2.up) * hit.distance, Color.blue);
-            if (!hit.collider.gameObject.GetComponent(typeof(IDamageable))|| hit.collider.gameObject.GetComponent<IDamageable>().CheckPlayer(isPlayer)) return;
-            if(!hit.collider.gameObject.GetComponent<IDamageable>().CheckLine(col)) return;
-            if(hit.collider.gameObject.GetComponent<Tower>() && hit.collider.gameObject.GetComponent<Tower>().dead)
-            {
-                canGo = true;
-                target = null;
-                return;
-            }
-            target = hit.collider.gameObject.GetComponent<IDamageable>();
-            if(hit.collider.gameObject.GetComponent<Unit>()) hit.collider.gameObject.GetComponent<Unit>().targetedBy.Add(this);
-            foreach (var unit in squad) unit.canGo = false;
-        }
-        else
-        {
-            canGo = true;
-            target = null;
-            Debug.DrawRay(start, (isPlayer ? Vector2.up : -Vector2.up) *  data.attackDistance, Color.black);
-        }
+        RaycastHit2D hit2 = Physics2D.Raycast(start2, isPlayer ? Vector2.up : -Vector2.up, data.attackDistance - 0.75f); 
+        RaycastHit2D hit3 = Physics2D.Raycast(start3, isPlayer ? Vector2.up : -Vector2.up, data.attackDistance - 0.75f);
+
+        if (Check(hit) || Check(hit2) || Check(hit3)) return;
+        if(blockedBy.Count > 0) return;
+        canGo = true;
+        target = null;
     }
 
     private bool Check(RaycastHit2D hit)
     {
         if (!hit) return false;
             if (!hit.collider.gameObject.GetComponent(typeof(IDamageable))|| hit.collider.gameObject.GetComponent<IDamageable>().CheckPlayer(isPlayer)) return false;
+            if (!hit.collider.gameObject.GetComponent<IDamageable>().CheckLine(col)) return false;
             if(!hit.collider.gameObject.GetComponent<IDamageable>().CheckLine(col)) return false;
             if(hit.collider.gameObject.GetComponent<Tower>() && hit.collider.gameObject.GetComponent<Tower>().dead)
             {
@@ -122,6 +113,7 @@ public class Unit : MonoBehaviour, IDamageable
 
     private void Update()
     {
+        
         CheckRange();
         Move();
         if (timer > 0)
@@ -165,8 +157,19 @@ public class Unit : MonoBehaviour, IDamageable
             return;
         }
         if(other.GetComponent<Tower>() && other.GetComponent<Tower>().dead) return;
+        if(other.GetComponent<Unit>() && ((other.transform.position.y < transform.position.y && isPlayer) || (other.transform.position.y > transform.position.y && !isPlayer)))
+        {
+            blocking.Add(other.GetComponent<Unit>());
+        }
+        else if (other.GetComponent<Unit>())
+        {
+            blockedBy.Add(other.GetComponent<Unit>());
+        }
         if((other.transform.position.y < transform.position.y && isPlayer) || (other.transform.position.y > transform.position.y && !isPlayer)) return;
-        foreach (var unit in squad) unit.canGo = false;
+        foreach (var unit in squad)
+        {
+            unit.canGo = false;
+        }
     }
     
 
@@ -215,7 +218,7 @@ public class Unit : MonoBehaviour, IDamageable
         lifeSlider.gameObject.SetActive(!(life >= data.life));
         lifeSlider.value = life;
         if(life >= data.life- data.life*0.1f) lifeSlider.fillRect.gameObject.GetComponent<Image>().color = Color.green;
-        else if(life >= data.life/2) lifeSlider.fillRect.gameObject.GetComponent<Image>().color = Color.yellow;
+        else if(life >= (float)data.life/2) lifeSlider.fillRect.gameObject.GetComponent<Image>().color = Color.yellow;
         else lifeSlider.fillRect.gameObject.GetComponent<Image>().color = Color.red;
     }
 
@@ -226,11 +229,15 @@ public class Unit : MonoBehaviour, IDamageable
             unit.squad.Remove(this);
             unit.ResetTarget();
         }
-
         foreach (var unit in targetedBy)
         {
             unit.squad.Remove(this);
             unit.ResetTarget();
+        }
+
+        foreach (var unit in blocking)
+        {
+            unit.blockedBy.Remove(this);
         }
         grid.DestroyUnit(this);
         Destroy(gameObject);
@@ -253,7 +260,11 @@ public class Unit : MonoBehaviour, IDamageable
     {
         if ((other.gameObject.GetComponent<Tower>() && other.gameObject.GetComponent<Tower>().isPlayer == isPlayer)) return;
         if (!other.gameObject.GetComponent(typeof(IDamageable))) return;
-        print(other.gameObject.name);
+        if(blockedBy.Contains(other.GetComponent<Unit>()))
+        {
+            blockedBy.Remove(other.GetComponent<Unit>());
+            other.GetComponent<Unit>().blocking.Remove(this);
+        }
         foreach (var unit in squad) unit.ResetTarget();
     }
 
