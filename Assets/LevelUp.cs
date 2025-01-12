@@ -7,6 +7,7 @@ using UnityEngine.UI;
 
 public class LevelUp : MonoBehaviour
 {
+    [SerializeField] private GameObject panel;
     [SerializeField] private TMP_Text title;
     [SerializeField] private TMP_Text current;
     [SerializeField] private TMP_Text rarity;

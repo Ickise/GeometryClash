@@ -19,7 +19,7 @@ public class Unit : MonoBehaviour, IDamageable
     public bool canGo;
     private Tower attackingTower;
     private float regenerationTimer;
-    private float squadSpeed;
+    public float squadSpeed { private set; get}
     public Column col;
     public List<Unit> squad;
     private IDamageable target;
@@ -64,6 +64,12 @@ public class Unit : MonoBehaviour, IDamageable
         canGo = false;
         lifeSlider.maxValue = life;
         lifeSlider.value = life;
+        if (!isPlayer)
+        {
+            var vector3 = shortRangeAttack.gameObject.transform.position;
+            vector3.y = 2;
+            shortRangeAttack.gameObject.transform.position = vector3;
+        }
         gameObject.layer = isPlayer ? LayerMask.NameToLayer("UnitsPlayer") : LayerMask.NameToLayer("UnitsIA");
         powerSlider.gameObject.SetActive(data.ability != Ability.none);
         UpdateLifeUI();
@@ -75,6 +81,14 @@ public class Unit : MonoBehaviour, IDamageable
         currentTarget =   new Vector3(0,isPlayer ? 10: -10,0);
         squadSpeed = squad.Sum(unit => unit.data.moveSpeed) / squad.Count ;
         squadSpeed += squadSpeed * bonusSpeed;
+        foreach (var unit in blockedBy)
+        {
+            if(Mathf.Approximately(transform.position.y, unit.transform.position.y) && squad.Contains(unit) && blockedBy.Contains(unit))
+            {
+                blockedBy.Remove(unit);
+                blocking.Remove(this);
+            }
+        }
     }
 
     private void CheckRange()
@@ -88,25 +102,34 @@ public class Unit : MonoBehaviour, IDamageable
         RaycastHit2D hit3 = Physics2D.Raycast(start3, isPlayer ? Vector2.up : -Vector2.up, data.attackDistance - 0.75f);
 
         if (Check(hit) || Check(hit2) || Check(hit3)) return;
-        if(blockedBy.Count > 0) return;
-        canGo = true;
-        target = null;
+        if(blockedBy.Count > 0) canGo = false;
+        else
+        {
+            canGo = true;
+            target = null;
+        }
     }
 
     private bool Check(RaycastHit2D hit)
     {
         if (!hit) return false;
             if (!hit.collider.gameObject.GetComponent(typeof(IDamageable))|| hit.collider.gameObject.GetComponent<IDamageable>().CheckPlayer(isPlayer)) return false;
-            if (!hit.collider.gameObject.GetComponent<IDamageable>().CheckLine(col)) return false;
-            if(!hit.collider.gameObject.GetComponent<IDamageable>().CheckLine(col)) return false;
+            var entity = hit.collider.gameObject.GetComponent<IDamageable>();
+            if (!entity.CheckLine(col)) return false;
             if(hit.collider.gameObject.GetComponent<Tower>() && hit.collider.gameObject.GetComponent<Tower>().dead)
             {
                 canGo = true;
                 target = null;
                 return false;
             }
-            target = hit.collider.gameObject.GetComponent<IDamageable>();
-            if(hit.collider.gameObject.GetComponent<Unit>()) hit.collider.gameObject.GetComponent<Unit>().targetedBy.Add(this);
+            target = entity;
+            if(hit.collider.gameObject.GetComponent<Unit>())
+            {
+                var unit = hit.collider.gameObject.GetComponent<Unit>();
+                unit.targetedBy.Add(this);
+                if(!blockedBy.Contains(unit)) blockedBy.Add(unit);
+                if(!unit.blocking.Contains(this)) unit.blocking.Add(this);
+            }
             foreach (var unit in squad) unit.canGo = false;
             return true;
     }
@@ -159,11 +182,11 @@ public class Unit : MonoBehaviour, IDamageable
         if(other.GetComponent<Tower>() && other.GetComponent<Tower>().dead) return;
         if(other.GetComponent<Unit>() && ((other.transform.position.y < transform.position.y && isPlayer) || (other.transform.position.y > transform.position.y && !isPlayer)))
         {
-            blocking.Add(other.GetComponent<Unit>());
+            if(!blocking.Contains(other.GetComponent<Unit>())) blocking.Add(other.GetComponent<Unit>());
         }
         else if (other.GetComponent<Unit>())
         {
-            blockedBy.Add(other.GetComponent<Unit>());
+            if(!blockedBy.Contains(other.GetComponent<Unit>())) blockedBy.Add(other.GetComponent<Unit>());
         }
         if((other.transform.position.y < transform.position.y && isPlayer) || (other.transform.position.y > transform.position.y && !isPlayer)) return;
         foreach (var unit in squad)

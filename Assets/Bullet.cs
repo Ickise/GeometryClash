@@ -14,6 +14,7 @@ public class Bullet : MonoBehaviour
     private void Start()
     {
         GetComponent<SpriteRenderer>().color = isPlayer ? new Color32(115,140,237,255) : new Color32(237,115,115,255);
+        Destroy(gameObject, 5);
     }
 
     void Update()
