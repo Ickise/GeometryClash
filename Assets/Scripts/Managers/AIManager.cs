@@ -168,6 +168,15 @@ public class AiManagerV2 : MonoBehaviour
                 minLife = currentTowersLife[i];
                 minIndex = i;
             }
+            
+            if(currentTowersLife[i] == minLife)
+            {
+                if (Random.Range(0, 2) == 0)
+                {
+                    minLife = currentTowersLife[i];
+                    minIndex = i;
+                }
+            }
         }
 
         return minIndex;
