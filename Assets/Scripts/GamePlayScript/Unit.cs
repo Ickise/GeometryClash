@@ -89,15 +89,15 @@ public class Unit : MonoBehaviour, IDamageable
 
     private void CheckRange()
     {
-        var start =new Vector2(transform.position.x, transform.position.y + (isPlayer ? 0.75f : -0.75f));
-        var start2 =new Vector2(transform.position.x+1, transform.position.y + (isPlayer ? 0.75f : -0.75f));
-        var start3 =new Vector2(transform.position.x-1, transform.position.y + (isPlayer ? 0.75f : -0.75f));
-        var layer = LayerMask.NameToLayer("UnitsIA");
-        RaycastHit2D hit = Physics2D.Raycast(start, isPlayer ? Vector2.up : -Vector2.up, data.attackDistance - 0.75f); 
-        RaycastHit2D hit2 = Physics2D.Raycast(start2, isPlayer ? Vector2.up : -Vector2.up, data.attackDistance - 0.75f); 
-        RaycastHit2D hit3 = Physics2D.Raycast(start3, isPlayer ? Vector2.up : -Vector2.up, data.attackDistance - 0.75f);
+        var start =new Vector2(transform.position.x, transform.position.y + (isPlayer ? 1 : -1f));
+        var start2 =new Vector2(transform.position.x+1, transform.position.y + (isPlayer ? 1f : -1f));
+        var start3 =new Vector2(transform.position.x-1, transform.position.y + (isPlayer ? 1f : -1f));
+        RaycastHit2D hit = Physics2D.Raycast(start, isPlayer ? Vector2.up : -Vector2.up, data.attackDistance - 1f); 
+        RaycastHit2D hit2 = Physics2D.Raycast(start2, isPlayer ? Vector2.up : -Vector2.up, data.attackDistance - 1f); 
+        RaycastHit2D hit3 = Physics2D.Raycast(start3, isPlayer ? Vector2.up : -Vector2.up, data.attackDistance - 1f);
+        RaycastHit2D hit4 = Physics2D.Raycast(start, isPlayer ? Vector2.up : -Vector2.up, data.attackDistance - 1f, LayerMask.NameToLayer("UnitsIA"));
 
-        if (Check(hit) || Check(hit2) || Check(hit3)) return;
+        if (Check(hit) || Check(hit2) || Check(hit3) ||Check(hit4)) return;
         if(blockedBy.Count > 0) canGo = false;
         else
         {
@@ -109,22 +109,38 @@ public class Unit : MonoBehaviour, IDamageable
     private bool Check(RaycastHit2D hit)
     {
         if (!hit) return false;
-            if (!hit.collider.gameObject.GetComponent(typeof(IDamageable))|| hit.collider.gameObject.GetComponent<IDamageable>().CheckPlayer(isPlayer)) return false;
+            print(hit.collider.gameObject.GetComponent<Unit>());
+            if (!hit.collider.gameObject.GetComponent(typeof(IDamageable))) return false;
             var entity = hit.collider.gameObject.GetComponent<IDamageable>();
             if (!entity.CheckLine(col)) return false;
-            if(hit.collider.gameObject.GetComponent<Tower>() && hit.collider.gameObject.GetComponent<Tower>().dead)
+            if(hit.collider.gameObject.GetComponent<Tower>() && (hit.collider.gameObject.GetComponent<Tower>().dead ||  hit.collider.gameObject.GetComponent<Tower>().CheckPlayer(isPlayer)))
             {
                 canGo = true;
                 target = null;
                 return false;
             }
-            target = entity;
+            if(hit.collider.gameObject.GetComponent<Tower>())
+            {
+                target = entity;
+                return true;
+            }
+            foreach (var unit in squad) unit.canGo = false;
             if(hit.collider.gameObject.GetComponent<Unit>())
             {
                 var unit = hit.collider.gameObject.GetComponent<Unit>();
-                unit.targetedBy.Add(this);
-                if(!blockedBy.Contains(unit) ) blockedBy.Add(unit);
-                if(!unit.blocking.Contains(this)) unit.blocking.Add(this);
+                if (unit.isPlayer == isPlayer)
+                {
+                    if (Vector2.Distance(unit.transform.position, transform.position) > 1) return false;
+                    if(!(unit.transform.position.y < transform.position.y && isPlayer) || (unit.transform.position.y > transform.position.y && !isPlayer)) 
+                        foreach (var elem in squad) elem.canGo = false;
+                }
+                else
+                {
+                    unit.targetedBy.Add(this);
+                    if(!blockedBy.Contains(unit) ) blockedBy.Add(unit);
+                    if(!unit.blocking.Contains(this)) unit.blocking.Add(this);
+                    target = unit;
+                }
             }
             foreach (var unit in squad) unit.canGo = false;
             return true;
@@ -132,7 +148,6 @@ public class Unit : MonoBehaviour, IDamageable
 
     private void Update()
     {
-        
         CheckRange();
         Move();
         if (timer > 0)
@@ -164,38 +179,7 @@ public class Unit : MonoBehaviour, IDamageable
                 break;
         }
     }
-
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        if (!other.GetComponent(typeof(IDamageable))) return;
-        if(!other.GetComponent<IDamageable>().CheckLine(col)) return;
-        if (other.GetComponent<Tower>() && other.GetComponent<Tower>().isPlayer == isPlayer) return;
-        if (squad.Contains(other.gameObject.GetComponent<Unit>()))
-        {
-            canGo = false;
-            return;
-        }
-        if(other.GetComponent<Tower>() && other.GetComponent<Tower>().dead) return;
-        if(other.GetComponent<Unit>() && ((other.transform.position.y < transform.position.y && isPlayer) || (other.transform.position.y > transform.position.y && !isPlayer)))
-        {
-            if(!blocking.Contains(other.GetComponent<Unit>())) blocking.Add(other.GetComponent<Unit>());
-        }
-        else if (other.GetComponent<Unit>())
-        {
-            if(!blockedBy.Contains(other.GetComponent<Unit>()) &&
-               (!Mathf.Approximately(other.transform.position.y, transform.position.y)))
-            {
-                blockedBy.Add(other.GetComponent<Unit>());
-            }
-        }
-        if((other.transform.position.y < transform.position.y && isPlayer) || (other.transform.position.y > transform.position.y && !isPlayer)) return;
-        foreach (var unit in squad)
-        {
-            unit.canGo = false;
-        }
-    }
     
-
     public void TakeDamage(float damage, Vector2 area = new Vector2())
     {
         if(data.ability != Ability.Shield && squad.Any(x => x.data.ability == Ability.Shield))
