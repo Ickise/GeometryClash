@@ -55,7 +55,8 @@ public class GameManager : MonoBehaviour
    private void SetInfos()
    {
       data = PlayerInfo.instance.currentOpponent;
-      enemyName.text = data.aiNameProfile;
+      enemyName.text = data.currentName;
+      enemyLogo.sprite = data.currentLogo;
       playerName.text = PlayerInfo.instance.playerName;
    }
 

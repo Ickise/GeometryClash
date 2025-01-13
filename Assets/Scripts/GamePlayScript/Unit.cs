@@ -182,7 +182,8 @@ public class Unit : MonoBehaviour, IDamageable
         }
         else if (other.GetComponent<Unit>())
         {
-            if(!blockedBy.Contains(other.GetComponent<Unit>()) && !Mathf.Approximately(other.transform.position.y, transform.position.y))
+            if(!blockedBy.Contains(other.GetComponent<Unit>()) &&
+               (!Mathf.Approximately(other.transform.position.y, transform.position.y)))
             {
                 blockedBy.Add(other.GetComponent<Unit>());
             }

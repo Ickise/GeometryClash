@@ -47,6 +47,10 @@ public class DeckManager : MonoBehaviour
     public void Reset()
     {
         units.Clear();
+        foreach (var elem in panels)
+        {
+            Destroy(elem);
+        }
         CollectionLibrary.manager.CreateCards();
     }
     private void Start()
