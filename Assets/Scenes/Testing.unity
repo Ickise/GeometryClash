@@ -2094,6 +2094,7 @@ Transform:
   - {fileID: 209593211}
   - {fileID: 169047010}
   - {fileID: 1106570835}
+  - {fileID: 2133134727}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &372981528
@@ -6885,7 +6886,6 @@ RectTransform:
   - {fileID: 966421981}
   - {fileID: 470835074}
   - {fileID: 481972582}
-  - {fileID: 2133134727}
   - {fileID: 206963265}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -6957,14 +6957,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6dcee62e2c8eb2f4ab0d16b9cf7692f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  effectAnnouncement: {fileID: 1252106884}
-  effectNames:
-  - {fileID: 483254541}
-  - {fileID: 179657782}
-  - {fileID: 656531685}
-  fadeDuration: 1
-  displayDuration: 2
-  repeatCount: 3
+  radialImages: []
 --- !u!1 &1707004484
 GameObject:
   m_ObjectHideFlags: 0
@@ -9501,11 +9494,11 @@ Transform:
   m_GameObject: {fileID: 2133134725}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -398.71857, y: -864.0149, z: 0}
-  m_LocalScale: {x: 0.7407408, y: 0.7407408, z: 0.7407408}
+  m_LocalPosition: {x: 3.2299194, y: 3.579834, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children: []
-  m_Father: {fileID: 1600674005}
+  m_Father: {fileID: 357740492}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &4759543788270404813
 PrefabInstance:
