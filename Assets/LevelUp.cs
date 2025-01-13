@@ -18,7 +18,7 @@ public class LevelUp : MonoBehaviour
     {
         if(PlayerInfo.instance.newRank) LevelingUp();
         else if (PlayerInfo.instance.newRank) LevelingUp(true);
-        else gameObject.SetActive(false);
+        else panel.SetActive(false);
     }
 
     private void LevelingUp(bool rank = false)

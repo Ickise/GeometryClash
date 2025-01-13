@@ -25,16 +25,19 @@ public class MatchMaking : MonoBehaviour
     [Header("Enemy Info UI")]
    [SerializeField] private TMP_Text enemyName;
    [SerializeField] private TMP_Text enemyLevel;
+   [SerializeField] private TMP_Text enemyRank;
    [SerializeField] private Image enemyProfil;
    
    [Header("Player Info UI")]
    [SerializeField] private TMP_Text playerName;
    [SerializeField] private TMP_Text playerLevel;
+   [SerializeField] private TMP_Text playerRank;
 
    private void Start()
    {
       playerName.text = PlayerInfo.instance.playerName;
-      playerLevel.text = PlayerInfo.instance.currentLevel.ToString();
+      playerLevel.text = "Level " +PlayerInfo.instance.currentLevel.ToString();
+      playerRank.text = "Rank " + PlayerInfo.instance.currentRank.ToString();
       timeToWait = Random.Range(timeToWaitMin, timeToWaitMax);
       Invoke(nameof(MatchFound), timeToWait);
       foundText.rectTransform.position = new Vector3(foundText.rectTransform.position.x-offset, foundText.rectTransform.position.y, foundText.rectTransform.position.z);
@@ -56,9 +59,13 @@ public class MatchMaking : MonoBehaviour
    public void MatchFound()
    {
       matchFound = true;
-      enemyName.text = chosen.aiNameProfile;
+      var list = chosen.possibleNames.Split(" ");
+      chosen.currentName = list[Random.Range(0, ((ICollection)list).Count)];
+      chosen.currentLogo = chosen.possiblesLogo[Random.Range(0, chosen.possiblesLogo.Count)];
+      enemyName.text = chosen.currentName;
       PlayerInfo.instance.currentOpponent = chosen;
-      enemyLevel.text = "Level " + chosen.aiLeaguePointProfile;
+      enemyLevel.text = "Level " + chosen.level;
+      enemyRank.text = "Rank " + chosen.rank;
       foundText.rectTransform.DOMove( new Vector3(foundText.rectTransform.position.x+offset, foundText.rectTransform.position.y, foundText.rectTransform.position.z), 1) ;
       enemyProfil.rectTransform.DOMove( new Vector3(enemyProfil.rectTransform.position.x, enemyProfil.rectTransform.position.y-offset, enemyProfil.rectTransform.position.z), 1) ;
       GetComponent<SceneLoader>().LoadScene(sceneName, 3f);
