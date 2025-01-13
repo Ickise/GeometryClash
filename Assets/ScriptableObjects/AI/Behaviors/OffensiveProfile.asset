@@ -25,7 +25,8 @@ MonoBehaviour:
   enemyInColumnModifier: 10
   conditionalEffectUncompleteModifier: 20
   aIConditionalEffectCompleteModifier: 10
-  playerConditionalEffectCompleteModifier: 15
+  playerConditionalEffectCompleteModifier: -15
   minProximityThreatModifier: 1
   maxProximityThreatModifier: 20
-  unitMultiplicatorModifier: 2
+  playerUnitMultiplicatorModifier: 0
+  aiUnitMultiplicatorModifier: 0
