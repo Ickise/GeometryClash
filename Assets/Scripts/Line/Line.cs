@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 public class Line : MonoBehaviour
@@ -8,7 +9,7 @@ public class Line : MonoBehaviour
 
     [SerializeField, Header("References")] private Image imageBackground;
     [SerializeField] private Image imageLogo;
-    [SerializeField] private List<GameObject> disabledGameObjects;
+    [SerializeField] private GameObject disabledGameObject;
     [SerializeField] private Collider2D lineCollider;
     [SerializeField] private GameObject line;
 
@@ -79,10 +80,7 @@ public class Line : MonoBehaviour
     {
         if (isRevealed)
         {
-            foreach (var disabledObject in disabledGameObjects)
-            {
-                disabledObject.SetActive(false);
-            }
+            disabledGameObject.SetActive(false);
 
             imageLogo.sprite = lineEffect.GetEffectIcon();
         }
