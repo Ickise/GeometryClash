@@ -18,7 +18,7 @@ public class ChooseAiProfile : ScriptableObject
 
     [SerializeField] private List<AiProfileDrop> aITable;
 
-    [SerializeField] private float totalWeightAiTable;
+    private float totalWeightAiTable;
 
     private float TotalWeightAiTable
     {

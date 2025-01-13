@@ -12,19 +12,19 @@ public class GridManager : MonoBehaviour
     private List<Tile> tiles;
     [SerializeField] private Tilemap playerTileMap;
     [SerializeField] private Tilemap enemyTileMap;
+    [SerializeField] private InkUI inkUi;
     public Vector3Int currentTile;
     [SerializeField] public Vector2 previousMousePos;
     [SerializeField] public GameObject highLight;
     [SerializeField] public GameObject placementPreview;
     [SerializeField] public Unit UnitPrefab;
     [SerializeField] public UnitScriptable testUnit;
+
     public CardUnit selected;
+
     //private float cooldown;
     public bool isDragingItem;
-    
-    
-    
-    
+
     public List<Tower> enemyTower;
     public List<Tower> playerTower;
 
@@ -35,7 +35,6 @@ public class GridManager : MonoBehaviour
     public List<Unit> IAleft = new();
     public List<Unit> IAmiddle = new();
     public List<Unit> IAright = new();
-
 
     private List<Unit> playerUnitLeft = new();
     private List<Unit> playerUnitMiddle = new();
@@ -122,7 +121,7 @@ public class GridManager : MonoBehaviour
             select Vector3.Distance(new Vector3(0, unit.transform.position.y, 0),
                 new Vector3(0, targetTower.transform.position.y, 0))).Prepend(0f).Min();
     }
-    
+
     public float DistanceAISquad(Column column)
     {
         var col = column switch
@@ -223,12 +222,12 @@ public class GridManager : MonoBehaviour
             }
         }
 
-     //   if (cooldown > 0) cooldown -= Time.deltaTime;
+        //   if (cooldown > 0) cooldown -= Time.deltaTime;
         if (Inputs.manager.touch.phase == TouchPhase.Moved) SelectSquad();
     }
 
     public float TowerPos(bool isPlayer) =>
-        isPlayer ? enemyTower[0].transform.position.y  : playerTower[0].transform.position.y ;
+        isPlayer ? enemyTower[0].transform.position.y : playerTower[0].transform.position.y;
 
     public void ResetPos()
     {
@@ -259,7 +258,7 @@ public class GridManager : MonoBehaviour
             {
                 case Column.left:
                     if (unit.isPlayer && playerUnitLeft.Count < unitMax) playerUnitLeft.Add(unit);
-                    else  if (iaUnitLeft.Count < unitMax) iaUnitLeft.Add(unit);
+                    else if (iaUnitLeft.Count < unitMax) iaUnitLeft.Add(unit);
                     break;
                 case Column.middle:
                     if (unit.isPlayer && playerUnitMiddle.Count < unitMax) playerUnitMiddle.Add(unit);
@@ -267,7 +266,7 @@ public class GridManager : MonoBehaviour
                     break;
                 case Column.right:
                     if (unit.isPlayer && playerUnitRight.Count < unitMax) playerUnitRight.Add(unit);
-                    else  if (iaUnitRight.Count < unitMax)iaUnitRight.Add(unit);
+                    else if (iaUnitRight.Count < unitMax) iaUnitRight.Add(unit);
                     break;
                 default:
                     throw new ArgumentOutOfRangeException();
@@ -286,40 +285,42 @@ public class GridManager : MonoBehaviour
 
     bool CanBePlacedHere(Vector3 posToCheck, bool isPlayer)
     {
-        
         var noStuckUnit = false;
-        var notLimited = false;   
-        if(isPlayer)
+        var notLimited = false;
+        if (isPlayer)
         {
-            noStuckUnit = posToCheck.x < 0.5f ? playerTileMap.GetComponent<PoseCase>().left.Any(x => x.sent) : 
-                posToCheck.x is < 0.5f and < 3? playerTileMap.GetComponent<PoseCase>().middle.Any(x => x.sent) :playerTileMap.GetComponent<PoseCase>().right.Any(x => x.sent) ;
-            notLimited = posToCheck.x < 0.5f ? playerUnitLeft.Count < unitMax : posToCheck.x is < 0.5f and < 3? playerUnitMiddle.Count < unitMax :playerUnitRight.Count < unitMax;
+            noStuckUnit = posToCheck.x < 0.5f ? playerTileMap.GetComponent<PoseCase>().left.Any(x => x.sent) :
+                posToCheck.x is < 0.5f and < 3 ? playerTileMap.GetComponent<PoseCase>().middle.Any(x => x.sent) :
+                playerTileMap.GetComponent<PoseCase>().right.Any(x => x.sent);
+            notLimited = posToCheck.x < 0.5f ? playerUnitLeft.Count < unitMax :
+                posToCheck.x is < 0.5f and < 3 ? playerUnitMiddle.Count < unitMax : playerUnitRight.Count < unitMax;
         }
         else
         {
-            noStuckUnit = posToCheck.x < 0.5f ? enemyTileMap.GetComponent<PoseCase>().left.Any(x => x.sent) : 
-                posToCheck.x is < 0.5f and < 3? enemyTileMap.GetComponent<PoseCase>().middle.Any(x => x.sent) :enemyTileMap.GetComponent<PoseCase>().right.Any(x => x.sent) ;
-            notLimited = posToCheck.x < 0.5f ? iaUnitLeft.Count < unitMax : posToCheck.x is < 0.5f and < 3? iaUnitMiddle.Count < unitMax :iaUnitRight.Count < unitMax;
+            noStuckUnit = posToCheck.x < 0.5f ? enemyTileMap.GetComponent<PoseCase>().left.Any(x => x.sent) :
+                posToCheck.x is < 0.5f and < 3 ? enemyTileMap.GetComponent<PoseCase>().middle.Any(x => x.sent) :
+                enemyTileMap.GetComponent<PoseCase>().right.Any(x => x.sent);
+            notLimited = posToCheck.x < 0.5f ? iaUnitLeft.Count < unitMax :
+                posToCheck.x is < 0.5f and < 3 ? iaUnitMiddle.Count < unitMax : iaUnitRight.Count < unitMax;
         }
 
         var correctCase = !(left.Find(x => x.transform.position == posToCheck) ||
                             middle.Find(x => x.transform.position == posToCheck) ||
                             right.Find(x => x.transform.position == posToCheck));
-        return  correctCase && !noStuckUnit && notLimited;
-
+        return correctCase && !noStuckUnit && notLimited;
     }
 
 
     public void Spawning(UnitScriptable unit, bool isPlayer = true, Vector2 position = default)
     {
-        if ((isPlayer && EffectManager.instance && !InkManager.instance.CheckPlayerInk(unit.cost) ) ) //|| cooldown > 0
+        if ((isPlayer && EffectManager.instance && !InkManager.instance.CheckPlayerInk(unit.cost))) //|| cooldown > 0
         {
             selected = null;
             return;
         }
 
         Vector2 currentPos = isPlayer ? highLight.transform.position : position;
-        if ( isPlayer && !CanBePlacedHere(currentPos, isPlayer)) return;
+        if (isPlayer && !CanBePlacedHere(currentPos, isPlayer)) return;
         if (isPlayer) isDragingItem = false;
         //cooldown = 0.5f;
         var current = isPlayer
@@ -337,7 +338,8 @@ public class GridManager : MonoBehaviour
                     left.Add(current);
                     if (lines[0].IsPlayerPossession() == true)
                     {
-                        if(EffectManager.instance) EffectManager.instance.ApplyEffectOnOneUnit(current, isPlayer, lines[0].lineEffect);
+                        if (EffectManager.instance)
+                            EffectManager.instance.ApplyEffectOnOneUnit(current, isPlayer, lines[0].lineEffect);
                     }
                 }
                 else
@@ -345,7 +347,8 @@ public class GridManager : MonoBehaviour
                     IAleft.Add(current);
                     if (lines[0].IsPlayerPossession() == false)
                     {
-                        if(EffectManager.instance) EffectManager.instance.ApplyEffectOnOneUnit(current, isPlayer, lines[0].lineEffect);
+                        if (EffectManager.instance)
+                            EffectManager.instance.ApplyEffectOnOneUnit(current, isPlayer, lines[0].lineEffect);
                     }
                 }
 
@@ -356,7 +359,8 @@ public class GridManager : MonoBehaviour
                     middle.Add(current);
                     if (lines[1].IsPlayerPossession() == true)
                     {
-                        if(EffectManager.instance)EffectManager.instance.ApplyEffectOnOneUnit(current, isPlayer, lines[1].lineEffect);
+                        if (EffectManager.instance)
+                            EffectManager.instance.ApplyEffectOnOneUnit(current, isPlayer, lines[1].lineEffect);
                     }
                 }
                 else
@@ -364,7 +368,8 @@ public class GridManager : MonoBehaviour
                     IAmiddle.Add(current);
                     if (lines[1].IsPlayerPossession() == false)
                     {
-                        if(EffectManager.instance) EffectManager.instance.ApplyEffectOnOneUnit(current, isPlayer, lines[1].lineEffect);
+                        if (EffectManager.instance)
+                            EffectManager.instance.ApplyEffectOnOneUnit(current, isPlayer, lines[1].lineEffect);
                     }
                 }
 
@@ -375,7 +380,8 @@ public class GridManager : MonoBehaviour
                     right.Add(current);
                     if (lines[2].IsPlayerPossession() == true)
                     {
-                        if(EffectManager.instance)EffectManager.instance.ApplyEffectOnOneUnit(current, isPlayer, lines[2].lineEffect);
+                        if (EffectManager.instance)
+                            EffectManager.instance.ApplyEffectOnOneUnit(current, isPlayer, lines[2].lineEffect);
                     }
                 }
                 else
@@ -383,7 +389,8 @@ public class GridManager : MonoBehaviour
                     IAright.Add(current);
                     if (lines[2].IsPlayerPossession() == false)
                     {
-                        if(EffectManager.instance) EffectManager.instance.ApplyEffectOnOneUnit(current, isPlayer, lines[2].lineEffect);
+                        if (EffectManager.instance)
+                            EffectManager.instance.ApplyEffectOnOneUnit(current, isPlayer, lines[2].lineEffect);
                     }
                 }
 
@@ -393,6 +400,7 @@ public class GridManager : MonoBehaviour
         if (isPlayer) highLight.transform.position = new Vector3(100, 100, 100);
         if (isPlayer) placementPreview.transform.position = new Vector3(100, 100, 100);
         if (isPlayer) selected = null;
-        if(InkManager.instance) InkManager.instance.DecreaseInk(unit.cost, isPlayer);
+        if (InkManager.instance) InkManager.instance.DecreaseInk(unit.cost, isPlayer);
+        inkUi.UpdateInkNumber(InkManager.instance.playerInk);
     }
 }

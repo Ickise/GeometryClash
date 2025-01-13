@@ -1,8 +1,13 @@
+using System;
 using UnityEngine;
 
 public class InkManager : MonoBehaviour
 {
     public static InkManager instance;
+
+    public int playerInk { get; private set; }
+    
+    [HideInInspector] public int enemyInk = 10;
 
     [SerializeField, Header("References")] private InkUI _inkUI;
 
@@ -10,19 +15,15 @@ public class InkManager : MonoBehaviour
      Tooltip(
          "Cette variable permet de modifier le temps qu'il faut pour générer de l'encre et update le visuel du stock d'encre, 1 = 1sec")]
     private float interval = 2f;
-    
+
     [SerializeField] private int playerInkProduction = 1;
     [SerializeField] private int enemyInkProduction = 1;
 
     [SerializeField, Tooltip("Permet de modifier le nombre d'encre en stock en début de partie")]
-    private int startingInkStock = 10;
-
-    private int playerInk = 10;
+    private int startingInkStock = 15;
 
     private float time;
-
-    [HideInInspector] public int enemyInk = 10;
-
+    
     private void Awake()
     {
         PreInitialize();
@@ -34,7 +35,7 @@ public class InkManager : MonoBehaviour
         if (!price) GridManager.gridManager.ResetPos();
         return price;
     }
-    
+
     private void PreInitialize()
     {
         if (instance == null)
@@ -50,6 +51,11 @@ public class InkManager : MonoBehaviour
         enemyInk = startingInkStock;
     }
 
+    private void Start()
+    {
+        _inkUI.UpdateInkNumber(playerInk);
+    }
+
     private void Update()
     {
         time += Time.deltaTime;
@@ -58,7 +64,7 @@ public class InkManager : MonoBehaviour
 
     private void OnInterval()
     {
-        _inkUI.UpdateRadialImage(time);
+        _inkUI.UpdateRadialImage(time, interval);
 
         if (time >= interval)
         {
@@ -94,12 +100,11 @@ public class InkManager : MonoBehaviour
             else enemyInk -= decreaseValue;
         }
     }
-    
+
     public void IncreaseInkProduction(int increaseValue, bool isPlayer)
     {
         if (isPlayer)
         {
-            print(increaseValue);
             playerInkProduction += increaseValue;
         }
         else
@@ -107,7 +112,7 @@ public class InkManager : MonoBehaviour
             enemyInkProduction += increaseValue;
         }
     }
-    
+
     public void DecreaseInkProduction(int decreaseValue, bool isPlayer)
     {
         if (isPlayer)

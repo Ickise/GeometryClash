@@ -7,16 +7,11 @@ public class InkUI : MonoBehaviour
     [SerializeField, Header("References")] private Image radialImage;
     [SerializeField] private TextMeshProUGUI inkNumber;
 
-    private void Start()
-    {
-        inkNumber.text = "" + 0;
-    }
-
-    public void UpdateRadialImage(float time)
+    public void UpdateRadialImage(float time, float duration)
     {
         float initialFill = 0f;
 
-        radialImage.fillAmount = time;
+        radialImage.fillAmount = time / duration;
 
         if (radialImage.fillAmount >= 1)
         {

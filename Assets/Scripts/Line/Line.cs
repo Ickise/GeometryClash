@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 public class Line : MonoBehaviour
@@ -8,7 +9,7 @@ public class Line : MonoBehaviour
 
     [SerializeField, Header("References")] private Image imageBackground;
     [SerializeField] private Image imageLogo;
-    [SerializeField] private GameObject lockImage;
+    [SerializeField] private GameObject disabledGameObject;
     [SerializeField] private Collider2D lineCollider;
     [SerializeField] private GameObject line;
 
@@ -22,8 +23,8 @@ public class Line : MonoBehaviour
     [SerializeField] private Color32 nullLogoColorColor = new Color32(128, 128, 128, 150);
 
     private EffectManager effectManager;
-    private bool? lastControl;
 
+    private bool? lastControl;
     private bool playerUnitTouching = false;
     private bool nonPlayerUnitTouching = false;
 
@@ -79,7 +80,8 @@ public class Line : MonoBehaviour
     {
         if (isRevealed)
         {
-            lockImage.SetActive(false);
+            disabledGameObject.SetActive(false);
+
             imageLogo.sprite = lineEffect.GetEffectIcon();
         }
     }
