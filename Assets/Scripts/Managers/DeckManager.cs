@@ -46,6 +46,7 @@ public class DeckManager : MonoBehaviour
         CheckCards();
     }
 
+    public bool CanGo() => confirmationButton.interactable;
     private void CheckCards()
     {
         confirmationButton.interactable = units.Count >= maxCount || (PlayerInfo.instance.deck.Count >= maxCount &&  units.Count >= maxCount);

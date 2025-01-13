@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 [CreateAssetMenu(fileName = "NewAIProfileData", menuName = "ScriptableObjects/AI/AI Profile Data")]
 public class AIProfileData : ScriptableObject
@@ -8,12 +9,15 @@ public class AIProfileData : ScriptableObject
      [Header("Settings"), Tooltip("Deck de l'IA")]
      public DeckData aiDeckProfile;
 
+     public int level;
+     public int rank;
+
     [Tooltip("Les points de ligue de l'IA pour du réalisme")] public int aiLeaguePointProfile;
     
     [Tooltip("Nom de l'IA")] public string aiNameProfile;
-    [Tooltip("Nom de l'IA")] public List<string> potentionNames;
+    public string possibleNames;
     [Tooltip("Nom de l'IA")] public string currentName;
-    [Tooltip("Nom de l'IA")] public List<string> potentionLogo;
+    public List<Sprite> possiblesLogo;
     [Tooltip("Nom de l'IA")] public Sprite currentLogo;
     
     [Tooltip("Profil de l'IA si elle est offensive, défensive ou bien équilibrée")] public AIBehavior aiBehaviorProfile;
