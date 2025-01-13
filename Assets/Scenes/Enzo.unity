@@ -6907,7 +6907,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _inkUI: {fileID: 1862772409}
-  interval: 1
+  interval: 2
   playerInkProduction: 1
   enemyInkProduction: 1
   startingInkStock: 15

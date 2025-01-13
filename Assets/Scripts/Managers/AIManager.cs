@@ -40,13 +40,13 @@ public class AiManagerV2 : MonoBehaviour
     private GridManager gridManager;
     private InkManager inkManager;
 
-    private float proximityThreat = 0f;
+    private float proximityThreatPlayer = 0f;
+    private float proximityThreatAI = 0f;
     private float decisionTimeToDeployment = 0f;
     private float decisionTimeToChooseNewColumn = 0f;
     private float choosenWeight = 0f;
-
-    private int menace;
-    private int activeResponse;
+    private float playerUnitMultiplicatorValue;
+    private float aiUnitMultiplicatorValue;
 
     private Column choosenColumn;
 
@@ -64,10 +64,10 @@ public class AiManagerV2 : MonoBehaviour
         effectManager = EffectManager.instance;
         gridManager = GridManager.gridManager;
         inkManager = InkManager.instance;
-
         aIProfileData = chooseAiProfile.GetDrop();
         deckData = chooseAiProfile.GetDeck(aIProfileData);
-
+        playerUnitMultiplicatorValue = aIProfileData.playerUnitMultiplicatorModifier;
+        aiUnitMultiplicatorValue = aIProfileData.aiUnitMultiplicatorModifier;
         InitializeColumnsWeight();
         InitializeTowersTransforms();
 
@@ -83,9 +83,12 @@ public class AiManagerV2 : MonoBehaviour
 
         AdjustWeightConditionalEffectComplete();
 
-        AdjustWeightProximityThreat();
+        AdjustWeightProximityThreatPlayer();
+
+        AdjustWeightProximityThreatAI();
 
         AdjustWeightEnemyNumberInColumn();
+        AdjustWeightAllyNumberInColumn();
 
         choosenColumn = SwitchColumn(ChooseColumn());
 
@@ -145,17 +148,17 @@ public class AiManagerV2 : MonoBehaviour
         {
             currentAiTowersLife.Add(currentAiTowers[i].currentLife);
             currentPlayerTowersLife.Add(currentPlayerTowers[i].currentLife);
-            
-           /* if(currentAiTowersLife[i] <= 0)
-            {
-                currentAiTowers.Remove(currentAiTowers[i]);
-                currentAiTowersLife.Remove(currentAiTowersLife[i]);
-            }
-            if(currentPlayerTowersLife[i] <= 0)
-            {
-                currentPlayerTowers.Remove(currentPlayerTowers[i]);
-                currentPlayerTowersLife.Remove(currentPlayerTowersLife[i]);
-            }*/
+
+            /* if(currentAiTowersLife[i] <= 0)
+             {
+                 currentAiTowers.Remove(currentAiTowers[i]);
+                 currentAiTowersLife.Remove(currentAiTowersLife[i]);
+             }
+             if(currentPlayerTowersLife[i] <= 0)
+             {
+                 currentPlayerTowers.Remove(currentPlayerTowers[i]);
+                 currentPlayerTowersLife.Remove(currentPlayerTowersLife[i]);
+             }*/
         }
     }
 
@@ -249,7 +252,7 @@ public class AiManagerV2 : MonoBehaviour
             switch (lines[i].IsPlayerPossession())
             {
                 case true:
-                    RemoveColumnsWeightValue(aIProfileData.playerConditionalEffectCompleteModifier, i);
+                    AddColumnsWeightValue(aIProfileData.playerConditionalEffectCompleteModifier, i);
                     break;
                 case false:
                     AddColumnsWeightValue(aIProfileData.aIConditionalEffectCompleteModifier, i);
@@ -261,13 +264,23 @@ public class AiManagerV2 : MonoBehaviour
         }
     }
 
-    private void AdjustWeightProximityThreat()
+    private void AdjustWeightProximityThreatPlayer()
     {
         for (int i = 0; i < totalColumns; i++)
         {
-            proximityThreat = Mathf.Clamp(gridManager.DistanceSquad(SwitchColumn(i)),
+            proximityThreatPlayer = Mathf.Clamp(gridManager.DistancePlayerSquad(SwitchColumn(i)),
                 aIProfileData.minProximityThreatModifier, aIProfileData.maxProximityThreatModifier);
-            AddColumnsWeightValue(proximityThreat, i);
+            AddColumnsWeightValue(proximityThreatPlayer, i);
+        }
+    }
+
+    private void AdjustWeightProximityThreatAI()
+    {
+        for (int i = 0; i < totalColumns; i++)
+        {
+            proximityThreatAI = Mathf.Clamp(gridManager.DistanceAISquad(SwitchColumn(i)),
+                aIProfileData.minProximityThreatModifier, aIProfileData.maxProximityThreatModifier);
+            AddColumnsWeightValue(proximityThreatAI, i);
         }
     }
 
@@ -275,10 +288,25 @@ public class AiManagerV2 : MonoBehaviour
     {
         for (int i = 0; i < totalColumns; i++)
         {
-            menace = gridManager.UnitsInCol(SwitchColumn(i));
-            activeResponse = gridManager.UnitsInCol(SwitchColumn(i), true);
+            var enemyMenace = gridManager.UnitsInCol(SwitchColumn(i)) * playerUnitMultiplicatorValue;
 
-            int result = menace - activeResponse;
+            var activeResponse = gridManager.UnitsInCol(SwitchColumn(i), true) * aiUnitMultiplicatorValue;
+
+            var result = enemyMenace - activeResponse;
+
+            AddColumnsWeightValue(result, i);
+        }
+    }
+
+    private void AdjustWeightAllyNumberInColumn()
+    {
+        for (int i = 0; i < totalColumns; i++)
+        {
+            var enemyMenace = gridManager.UnitsInCol(SwitchColumn(i)) * aiUnitMultiplicatorValue;
+            
+            var activeResponse = gridManager.UnitsInCol(SwitchColumn(i), true) * aiUnitMultiplicatorValue;
+
+            var result = enemyMenace - activeResponse;
 
             AddColumnsWeightValue(result, i);
         }
@@ -463,11 +491,6 @@ public class AiManagerV2 : MonoBehaviour
     private void AddColumnsWeightValue(float value, int index)
     {
         columnsWeight[index] += value;
-    }
-
-    private void RemoveColumnsWeightValue(float value, int index)
-    {
-        columnsWeight[index] -= value;
     }
 
     private IEnumerator StartPhases()
