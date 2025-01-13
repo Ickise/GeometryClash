@@ -2056,6 +2056,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerTileMap: {fileID: 1106570832}
   enemyTileMap: {fileID: 169047012}
+  inkUi: {fileID: 1862772409}
   currentTile: {x: 0, y: 0, z: 0}
   previousMousePos: {x: 0, y: 0}
   highLight: {fileID: 6421327242677721126, guid: 6cf34030bd9c86446b5e505e472fa3d1, type: 3}
@@ -6623,12 +6624,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7db62a800e590234c9cd23fa23f936ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  enemyInk: 0
   _inkUI: {fileID: 1862772409}
   interval: 2
   playerInkProduction: 1
   enemyInkProduction: 1
   startingInkStock: 15
-  enemyInk: 0
 --- !u!4 &1335561400
 Transform:
   m_ObjectHideFlags: 0

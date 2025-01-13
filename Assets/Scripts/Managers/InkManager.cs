@@ -5,6 +5,10 @@ public class InkManager : MonoBehaviour
 {
     public static InkManager instance;
 
+    public int playerInk { get; private set; }
+    
+    [HideInInspector] public int enemyInk = 10;
+
     [SerializeField, Header("References")] private InkUI _inkUI;
 
     [SerializeField, Header("Settings"),
@@ -18,12 +22,8 @@ public class InkManager : MonoBehaviour
     [SerializeField, Tooltip("Permet de modifier le nombre d'encre en stock en début de partie")]
     private int startingInkStock = 15;
 
-    private int playerInk = 10;
-
     private float time;
-
-    [HideInInspector] public int enemyInk = 10;
-
+    
     private void Awake()
     {
         PreInitialize();
