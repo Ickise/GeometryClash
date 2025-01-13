@@ -43,8 +43,8 @@ public class PlayerInfo : MonoBehaviour
         if(PlayerPrefs.HasKey("currentRankExperience")) currentRankExperience = PlayerPrefs.GetInt("currentRankExperience");
         else PlayerPrefs.SetInt("currentRankExperience", currentRankExperience);
         
-        if(PlayerPrefs.HasKey("experienceToNextRank")) currentLevel = PlayerPrefs.GetInt("experienceToNextRank");
-        else PlayerPrefs.SetInt("experienceToNextRank", currentLevel);
+        if(PlayerPrefs.HasKey("experienceToNextRank")) experienceToNextRank = PlayerPrefs.GetInt("experienceToNextRank");
+        else PlayerPrefs.SetInt("experienceToNextRank", experienceToNextRank);
         
         if(PlayerPrefs.HasKey("maxRankEver")) maxRankEver = PlayerPrefs.GetInt("maxRankEver");
         
@@ -74,7 +74,7 @@ public class PlayerInfo : MonoBehaviour
         newLevel = true;
         PlayerPrefs.SetInt("PlayerLevel", currentLevel);
         currentExperience -= experienceToNextLevel;
-        experienceToNextLevel *= 2;
+        experienceToNextLevel = currentLevel * 10;
         if (UIManager.manager) UIManager.manager.SetLevel();
         if(currentExperience > experienceToNextLevel) NextLevel();
     }

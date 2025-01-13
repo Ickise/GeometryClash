@@ -22,14 +22,20 @@ public class ShopMenuManager : MonoBehaviour
     void Start()
     {
         Instantiate();
-        if (PlayerInfo.instance.newRank)
+    }
+
+    public void LevelReward(bool rank = false)
+    {
+        chestPanel.SetActive(true);
+        chestOpen.Set();
+        if (rank)
         {
             chestOpen.level = rarity.legendary;
         }
-        else if (PlayerInfo.instance.newLevel)
+        else
         {
-            if(PlayerInfo.instance.currentLevel % 10 != 0) chestOpen.level = rarity.legendary;
-            else if(PlayerInfo.instance.currentLevel % 5 != 0) chestOpen.level = rarity.epic;
+            if(PlayerInfo.instance.currentLevel % 10 == 0) chestOpen.level = rarity.legendary;
+            else if(PlayerInfo.instance.currentLevel % 5 == 0) chestOpen.level = rarity.epic;
             else chestOpen.level = rarity.normal;
         }
     }

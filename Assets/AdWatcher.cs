@@ -51,7 +51,11 @@ public class AdWatcher : MonoBehaviour
     public void ClaimReward()
     {
         if (GameManager.manager) GameManager.manager.WatchedAd();
-        else if (ResourceManager.instance) ResourceManager.instance.AddMoney(100);
+        else if (PlayerInfo.instance)
+        {
+            PlayerInfo.instance.AddMoney(100);
+            if(UIManager.manager) UIManager.manager.UpdateMoney();
+        }
     }
 }
 

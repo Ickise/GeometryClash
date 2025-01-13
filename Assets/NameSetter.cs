@@ -30,6 +30,7 @@ public class NameSetter : MonoBehaviour
 
    public void Reset()
    {
+      PlayerPrefs.DeleteAll();
       var newName = $"Player{Random.Range(12, 156)}";
       PlayerInfo.instance.playerName = newName;
       PlayerPrefs.SetString("PlayerName", newName);
@@ -41,7 +42,13 @@ public class NameSetter : MonoBehaviour
       PlayerInfo.instance.experienceToNextLevel = 10;
       UIManager.manager.SetLevel();
       PlayerPrefs.SetInt("PlayerLevel", 1 );
-      
+      foreach (var unit in CollectionLibrary.manager.allUnits)
+      {
+         unit.number =unit.alwaysUnlocked ? 1: 0;
+         unit.needForLevel = 10;
+         unit.currentLevel = 1;
+         unit.isUnlocked = unit.alwaysUnlocked;
+      }
    }
 }
 

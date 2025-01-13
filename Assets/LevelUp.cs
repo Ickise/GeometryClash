@@ -16,13 +16,15 @@ public class LevelUp : MonoBehaviour
 
     private void Start()
     {
-        if(PlayerInfo.instance.newRank) LevelingUp();
+        if(PlayerInfo.instance.newLevel) LevelingUp();
         else if (PlayerInfo.instance.newRank) LevelingUp(true);
         else panel.SetActive(false);
     }
 
     private void LevelingUp(bool rank = false)
     {
+        ShopMenuManager.manager.LevelReward(rank);
+        panel.SetActive(true);
         title.text = !rank ? "Level Up !" : "New Rank !";
         current.text = rank
             ? $"Current rank is {PlayerInfo.instance.currentRank}"
