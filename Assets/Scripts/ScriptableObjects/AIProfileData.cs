@@ -13,10 +13,12 @@ public class AIProfileData : ScriptableObject
     public int aiLeaguePointProfile;
 
     [Tooltip("Nom de l'IA")] public string aiNameProfile;
-    [Tooltip("Nom de l'IA")] public List<string> potentionNames;
+    [Tooltip("Nom de l'IA")] public string possibleNames;
     [Tooltip("Nom de l'IA")] public string currentName;
-    [Tooltip("Nom de l'IA")] public List<string> potentionLogo;
+    [Tooltip("Nom de l'IA")] public List<Sprite> possiblesLogo;
     [Tooltip("Nom de l'IA")] public Sprite currentLogo;
+    public int level = 2;
+    public int rank = 2;
 
     [Tooltip("Profil de l'IA si elle est offensive, défensive ou bien équilibrée")]
     public AIBehavior aiBehaviorProfile;
