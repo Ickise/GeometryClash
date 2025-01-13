@@ -303,7 +303,7 @@ public class AiManagerV2 : MonoBehaviour
         for (int i = 0; i < totalColumns; i++)
         {
             var enemyMenace = gridManager.UnitsInCol(SwitchColumn(i)) * aiUnitMultiplicatorValue;
-            
+
             var activeResponse = gridManager.UnitsInCol(SwitchColumn(i), true) * aiUnitMultiplicatorValue;
 
             var result = enemyMenace - activeResponse;
