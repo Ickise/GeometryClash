@@ -116,10 +116,8 @@ public class GridManager : MonoBehaviour
             Column.right => enemyTower[2],
             _ => enemyTower[0]
         };
-        return (from unit in col
-            where unit.squad.Count > 1
-            select Vector3.Distance(new Vector3(0, unit.transform.position.y, 0),
-                new Vector3(0, targetTower.transform.position.y, 0))).Prepend(0f).Min();
+        var max = col.Select(test => Vector3.Distance(test.transform.position, targetTower.transform.position)).Prepend(Mathf.Infinity).Min();
+        return max;
     }
 
     public float DistanceAISquad(Column column)
@@ -138,10 +136,8 @@ public class GridManager : MonoBehaviour
             Column.right => playerTower[2],
             _ => playerTower[0]
         };
-        return (from unit in col
-            where unit.squad.Count > 1
-            select Vector3.Distance(new Vector3(0, unit.transform.position.y, 0),
-                new Vector3(0, targetTower.transform.position.y, 0))).Prepend(0f).Min();
+        var max = col.Select(test => Vector3.Distance(test.transform.position, targetTower.transform.position)).Prepend(Mathf.Infinity).Min();
+        return max;
     }
 
     public void DestroyUnit(Unit unit)

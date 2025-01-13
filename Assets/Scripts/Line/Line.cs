@@ -113,13 +113,13 @@ public class Line : MonoBehaviour
                 new Vector2(line.transform.localPosition.x, unit.isPlayer ? 10 : -10), step);
 
             line.transform.localPosition =
-                new Vector2(line.transform.localPosition.x, Mathf.Clamp(line.transform.localPosition.y, -3.5f, 3.5f));
+                new Vector2(line.transform.localPosition.x, Mathf.Clamp(line.transform.localPosition.y, -3f, 3f));
 
             lineCollider.offset = Vector2.MoveTowards(lineCollider.offset,
                 new Vector2(lineCollider.offset.x, unit.isPlayer ? 10 : -10), step);
 
             lineCollider.offset =
-                new Vector2(lineCollider.offset.x, Mathf.Clamp(lineCollider.offset.y, -3.5f, 3.5f));
+                new Vector2(lineCollider.offset.x, Mathf.Clamp(lineCollider.offset.y, -3f, 3f));
         }
     }
 

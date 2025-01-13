@@ -8,7 +8,7 @@ using UnityEngine.UI;
 
 public class DeckManager : MonoBehaviour
 {
-    private List<UnitScriptable> units = new();
+    public List<UnitScriptable> units = new();
     private int maxCount = 5; 
     [SerializeField]private Transform layout; 
     [SerializeField]private CardShow prefabPanel; 
@@ -78,6 +78,7 @@ public class DeckManager : MonoBehaviour
     public void AddUnit(UnitScriptable unit)
     {
         if (units.Count >= maxCount || units.Contains(unit)) return;
+        CollectionLibrary.manager.CreateCards();
         units.Add(unit);
         var currentPanel = Instantiate(prefabPanel, layout);
         currentPanel.data = unit;
@@ -90,6 +91,7 @@ public class DeckManager : MonoBehaviour
     {
         UpdateImage(3);
         if(!units.Contains(data)) return;
+        CollectionLibrary.manager.CreateCards();
         var num = units.IndexOf(data);
         print(num);
         units.RemoveAt(num);

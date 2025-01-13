@@ -109,7 +109,6 @@ public class Unit : MonoBehaviour, IDamageable
     private bool Check(RaycastHit2D hit)
     {
         if (!hit) return false;
-            print(hit.collider.gameObject.GetComponent<Unit>());
             if (!hit.collider.gameObject.GetComponent(typeof(IDamageable))) return false;
             var entity = hit.collider.gameObject.GetComponent<IDamageable>();
             if (!entity.CheckLine(col)) return false;
