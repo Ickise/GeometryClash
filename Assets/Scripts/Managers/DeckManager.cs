@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -27,6 +28,8 @@ public class DeckManager : MonoBehaviour
     [SerializeField] private TMP_Text cardLevelSliderText;
     [SerializeField] private Button levelUpBtn;
     [SerializeField] private Slider levelUpSlider;
+    private Vector3 startPos;
+    private Vector3 endPos;
     
     public static DeckManager Deck { get; private set; }
     private void Awake()
@@ -41,9 +44,23 @@ public class DeckManager : MonoBehaviour
         CheckCards();
     }
 
+    public void Reset()
+    {
+        units.Clear();
+        foreach (var elem in panels)
+        {
+            Destroy(elem);
+        }
+        CollectionLibrary.manager.CreateCards();
+    }
     private void Start()
     {
         CheckCards();
+        endPos = infoPanel.rectTransform.transform.position;
+        startPos = endPos;
+        startPos.y -= 1500;
+        infoPanel.gameObject.SetActive(true);
+        infoPanel.rectTransform.DOMove(startPos, 0);
     }
 
     public bool CanGo() => confirmationButton.interactable;
@@ -96,6 +113,8 @@ public class DeckManager : MonoBehaviour
     {
         selectedCard = card;
         infoPanel.gameObject.SetActive(true);
+        infoPanel.rectTransform.DOMove(startPos, 0);
+        infoPanel.rectTransform.DOMove(endPos, 0.5f);
         infoImage.sprite = card.data.visual;
         infoPanel.color = card.data.rarity switch
         {
@@ -125,6 +144,7 @@ public class DeckManager : MonoBehaviour
     public void HideCardInfo()
     {
         selectedCard.showingInfo = false;
+        infoPanel.rectTransform.DOMove(startPos, 0.5f);
         selectedCard = null;
     }
     

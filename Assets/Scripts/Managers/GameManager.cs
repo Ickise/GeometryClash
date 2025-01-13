@@ -55,7 +55,8 @@ public class GameManager : MonoBehaviour
    private void SetInfos()
    {
       data = PlayerInfo.instance.currentOpponent;
-      enemyName.text = data.aiNameProfile;
+      enemyName.text = data.currentName;
+      enemyLogo.sprite = data.currentLogo;
       playerName.text = PlayerInfo.instance.playerName;
    }
 
@@ -86,8 +87,8 @@ public class GameManager : MonoBehaviour
       var xpPoint = win ? 25 : 5;
       xpWonTxt.text =xpPoint + "XP"; 
       
-      var Rank = win ? 25 : -25;
-      xpWonTxt.text =Rank + " Points"; 
+      var rank = win ? 25 : -25;
+      xpWonTxt.text =rank + " Points"; 
       
       lastMoney = win ? 100 : 10;
       goldWonTtxt.text =lastMoney + "G"; 
@@ -101,7 +102,7 @@ public class GameManager : MonoBehaviour
       wallsDestroyedByIA.text = GridManager.gridManager.playerTower.FindAll(x => x.dead).Count.ToString();
       wallsDestroyedByPlayer.text = GridManager.gridManager.enemyTower.FindAll(x => x.dead).Count.ToString();
       PlayerInfo.instance.AddExperience(xpPoint);
-      //PlayerInfo.instance.AddRankXP(Rank);
+      PlayerInfo.instance.AddRankXP(rank);
       PlayerInfo.instance.AddMoney(lastMoney);
    }
 

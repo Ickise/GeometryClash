@@ -30,6 +30,7 @@ public class SceneLoader : MonoBehaviour
 
    public void LoadScene(string sceneName)
    {
+      Time.timeScale = 1;
       StartCoroutine(LoadingScene(sceneName));
    }
    public void LoadScene(string sceneName, float time)
