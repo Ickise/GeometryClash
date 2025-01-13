@@ -8,7 +8,7 @@ public class Line : MonoBehaviour
 
     [SerializeField, Header("References")] private Image imageBackground;
     [SerializeField] private Image imageLogo;
-    [SerializeField] private GameObject lockImage;
+    [SerializeField] private List<GameObject> disabledGameObjects;
     [SerializeField] private Collider2D lineCollider;
     [SerializeField] private GameObject line;
 
@@ -79,7 +79,11 @@ public class Line : MonoBehaviour
     {
         if (isRevealed)
         {
-            lockImage.SetActive(false);
+            foreach (var disabledObject in disabledGameObjects)
+            {
+                disabledObject.SetActive(false);
+            }
+
             imageLogo.sprite = lineEffect.GetEffectIcon();
         }
     }
