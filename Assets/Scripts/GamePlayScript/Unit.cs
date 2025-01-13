@@ -61,7 +61,7 @@ public class Unit : MonoBehaviour, IDamageable
         grid = GridManager.gridManager;
         sprite = GetComponent<SpriteRenderer>();
         ink = InkManager.instance;
-        life = data.life;
+        life = data.life + (float)data.currentLevel/10;
         if(data.visual) sprite.sprite = data.visual;
         sprite.color = isPlayer ? new Color32(115,140,237,255) : new Color32(237,115,115,255);
         canGo = false;
@@ -283,14 +283,14 @@ public class Unit : MonoBehaviour, IDamageable
         else
         {
             shortRangeAttack.Play();
-            target.TakeDamage(data.attack + data.attack * bonusDamage, data.AttackArea);
+            target.TakeDamage(data.attack + data.attack * bonusDamage + data.attack * data.currentLevel/10, data.AttackArea);
         }
     }
 
     private void Shooting()
     {
         var attack = Instantiate(bullet, transform.position, quaternion.identity);
-        attack.damage = data.attack + data.attack * bonusDamage;
+        attack.damage = data.attack + data.attack * bonusDamage + data.attack * data.currentLevel/10;
         attack.area = data.AttackArea;
         attack.target = target;
         attack.isPlayer = isPlayer;
