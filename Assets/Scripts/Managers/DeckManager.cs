@@ -8,7 +8,7 @@ using UnityEngine.UI;
 
 public class DeckManager : MonoBehaviour
 {
-    private List<UnitScriptable> units = new();
+    public List<UnitScriptable> units = new();
     private int maxCount = 5; 
     [SerializeField]private Transform layout; 
     [SerializeField]private CardShow prefabPanel; 
@@ -78,6 +78,7 @@ public class DeckManager : MonoBehaviour
     public void AddUnit(UnitScriptable unit)
     {
         if (units.Count >= maxCount || units.Contains(unit)) return;
+        CollectionLibrary.manager.CreateCards();
         units.Add(unit);
         var currentPanel = Instantiate(prefabPanel, layout);
         currentPanel.data = unit;
@@ -90,6 +91,7 @@ public class DeckManager : MonoBehaviour
     {
         UpdateImage(3);
         if(!units.Contains(data)) return;
+        CollectionLibrary.manager.CreateCards();
         var num = units.IndexOf(data);
         print(num);
         units.RemoveAt(num);
@@ -129,7 +131,7 @@ public class DeckManager : MonoBehaviour
         infoLogo.color = infoPanel.color;
         var output = card.data.type.ToString().Substring(0, 1).ToUpper() + card.data.type.ToString().Substring(1).ToLower();
         infoType.text = output;
-        infoText.text = $"Name : {card.data.name} \n Cost :{card.data.cost}$  \n Life : {card.data.life} \n Speed : {card.data.moveSpeed} \n Attack : {card.data.attack} \n Attack Range : {card.data.AttackArea} \n Attack Distance : {card.data.attackDistance} \n  Attack Speed : {card.data.attackSpeed}\n Abilities : {card.data.ability + " " + card.data.note} ";
+        infoText.text = $"Name : {card.data.name} \n Cost :{card.data.cost}$  \n Life : {card.data.life += card.data.life * card.data.currentLevel/10} + \n Speed : {card.data.moveSpeed } \n Attack : {card.data.attack  += card.data.attack * card.data.currentLevel/10} \n Attack Range : {card.data.AttackArea} \n Attack Distance : {card.data.attackDistance} \n  Attack Speed : {card.data.attackSpeed  += card.data.attackSpeed * card.data.currentLevel/10 }\n Abilities : {card.data.ability + " " + card.data.note} ";
         var max = card.data.currentLevel == card.data.maxLevel;
         levelUpBtn.gameObject.SetActive(!max && card.data.number >= card.data.needForLevel);
         levelUpSlider.gameObject.SetActive(!max);
