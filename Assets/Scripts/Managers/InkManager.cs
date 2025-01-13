@@ -105,7 +105,6 @@ public class InkManager : MonoBehaviour
     {
         if (isPlayer)
         {
-            print(increaseValue);
             playerInkProduction += increaseValue;
         }
         else

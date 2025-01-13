@@ -110,7 +110,6 @@ public class Line : MonoBehaviour
             }
 
             var step = unit.squadSpeed * Time.deltaTime;
-            Debug.Log(step);
 
             line.transform.localPosition = Vector2.MoveTowards(line.transform.localPosition,
                 new Vector2(line.transform.localPosition.x, unit.isPlayer ? 10 : -10), step);
