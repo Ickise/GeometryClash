@@ -3396,8 +3396,8 @@ MonoBehaviour:
   minDecisionTimeToChooseNewColumn: 0.1
   maxDecisionTimeToChooseNewColumn: 2
   currentAiTowers:
-  - {fileID: 436312960}
   - {fileID: 1739824050}
+  - {fileID: 436312960}
   - {fileID: 1751303715}
   currentPlayerTowers:
   - {fileID: 164683077}
@@ -6055,8 +6055,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 436312957}
   - {fileID: 1739824047}
+  - {fileID: 436312957}
   - {fileID: 1751303716}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

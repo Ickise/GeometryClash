@@ -145,6 +145,17 @@ public class AiManagerV2 : MonoBehaviour
         {
             currentAiTowersLife.Add(currentAiTowers[i].currentLife);
             currentPlayerTowersLife.Add(currentPlayerTowers[i].currentLife);
+            
+           /* if(currentAiTowersLife[i] <= 0)
+            {
+                currentAiTowers.Remove(currentAiTowers[i]);
+                currentAiTowersLife.Remove(currentAiTowersLife[i]);
+            }
+            if(currentPlayerTowersLife[i] <= 0)
+            {
+                currentPlayerTowers.Remove(currentPlayerTowers[i]);
+                currentPlayerTowersLife.Remove(currentPlayerTowersLife[i]);
+            }*/
         }
     }
 
