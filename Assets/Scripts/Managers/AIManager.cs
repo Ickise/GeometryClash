@@ -148,17 +148,6 @@ public class AiManagerV2 : MonoBehaviour
         {
             currentAiTowersLife.Add(currentAiTowers[i].currentLife);
             currentPlayerTowersLife.Add(currentPlayerTowers[i].currentLife);
-
-            /* if(currentAiTowersLife[i] <= 0)
-             {
-                 currentAiTowers.Remove(currentAiTowers[i]);
-                 currentAiTowersLife.Remove(currentAiTowersLife[i]);
-             }
-             if(currentPlayerTowersLife[i] <= 0)
-             {
-                 currentPlayerTowers.Remove(currentPlayerTowers[i]);
-                 currentPlayerTowersLife.Remove(currentPlayerTowersLife[i]);
-             }*/
         }
     }
 
@@ -174,11 +163,30 @@ public class AiManagerV2 : MonoBehaviour
             return -1;
         }
 
-        int minIndex = 0;
-        float minLife = currentTowersLife[0];
+        int minIndex = -1;
+        float minLife = float.MaxValue;
 
-        for (int i = 1; i < currentTowersLife.Count; i++)
+        for (int i = 0; i < currentTowersLife.Count; i++)
         {
+            switch (aIProfileData.aiBehaviorProfile)
+            {
+                case AIBehavior.Defensive:
+                    if (isAi && currentTowersLife[i] <= 0)
+                    {
+                        continue;
+                    }
+
+                    break;
+
+                case AIBehavior.Offensive:
+                    if (!isAi && currentTowersLife[i] <= 0)
+                    {
+                        continue;
+                    }
+
+                    break;
+            }
+
             if (currentTowersLife[i] < minLife)
             {
                 minLife = currentTowersLife[i];
