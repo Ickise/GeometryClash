@@ -9,7 +9,7 @@ public class InkManager : MonoBehaviour
     [SerializeField, Header("Settings"),
      Tooltip(
          "Cette variable permet de modifier le temps qu'il faut pour générer de l'encre et update le visuel du stock d'encre, 1 = 1sec")]
-    private float interval = 1f;
+    private float interval = 2f;
     
     [SerializeField] private int playerInkProduction = 1;
     [SerializeField] private int enemyInkProduction = 1;

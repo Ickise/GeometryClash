@@ -101,7 +101,7 @@ public class GridManager : MonoBehaviour
         };
     }
 
-    public float DistanceSquad(Column column)
+    public float DistancePlayerSquad(Column column)
     {
         var col = column switch
         {
@@ -116,6 +116,28 @@ public class GridManager : MonoBehaviour
             Column.middle => enemyTower[1],
             Column.right => enemyTower[2],
             _ => enemyTower[0]
+        };
+        return (from unit in col
+            where unit.squad.Count > 1
+            select Vector3.Distance(new Vector3(0, unit.transform.position.y, 0),
+                new Vector3(0, targetTower.transform.position.y, 0))).Prepend(0f).Min();
+    }
+    
+    public float DistanceAISquad(Column column)
+    {
+        var col = column switch
+        {
+            Column.left => iaUnitLeft,
+            Column.middle => iaUnitMiddle,
+            Column.right => iaUnitRight,
+            _ => iaUnitLeft
+        };
+        var targetTower = column switch
+        {
+            Column.left => playerTower[0],
+            Column.middle => playerTower[1],
+            Column.right => playerTower[2],
+            _ => playerTower[0]
         };
         return (from unit in col
             where unit.squad.Count > 1

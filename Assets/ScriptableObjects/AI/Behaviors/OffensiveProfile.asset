@@ -15,6 +15,10 @@ MonoBehaviour:
   aiDeckProfile: {fileID: 11400000, guid: 47c85835e531e0c44b40e15482ac4b85, type: 2}
   aiLeaguePointProfile: 0
   aiNameProfile: Offensive
+  potentionNames: []
+  currentName: 
+  potentionLogo: []
+  currentLogo: {fileID: 0}
   aiBehaviorProfile: 1
   aIWallLifeModifier: 10
   playerWallLifeModifier: 30
@@ -24,3 +28,4 @@ MonoBehaviour:
   playerConditionalEffectCompleteModifier: 15
   minProximityThreatModifier: 1
   maxProximityThreatModifier: 20
+  unitMultiplicatorModifier: 2

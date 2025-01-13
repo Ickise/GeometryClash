@@ -26,4 +26,6 @@ public class AIProfileData : ScriptableObject
     [Tooltip("Cette valeur correspond à L’effet conditionnel a-t-il été remporté par le joueur ?")] public float playerConditionalEffectCompleteModifier;
     [Tooltip("Cette valeur correspond à Minimum ProximitéMenace")] public float minProximityThreatModifier;
     [Tooltip("Cette valeur correspond à Maximum ProximitéMenace")] public float maxProximityThreatModifier;
+    [Tooltip("Cette valeur correspond au multiplicateur appliqué au nombre d'unité présente dans la voie")] public float unitMultiplicatorModifier;
+
 }
