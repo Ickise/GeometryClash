@@ -131,7 +131,7 @@ public class DeckManager : MonoBehaviour
         infoLogo.color = infoPanel.color;
         var output = card.data.type.ToString().Substring(0, 1).ToUpper() + card.data.type.ToString().Substring(1).ToLower();
         infoType.text = output;
-        infoText.text = $"Name : {card.data.name} \n Cost :{card.data.cost}$  \n Life : {card.data.life} \n Speed : {card.data.moveSpeed} \n Attack : {card.data.attack} \n Attack Range : {card.data.AttackArea} \n Attack Distance : {card.data.attackDistance} \n  Attack Speed : {card.data.attackSpeed}\n Abilities : {card.data.ability + " " + card.data.note} ";
+        infoText.text = $"Name : {card.data.name} \n Cost :{card.data.cost}$  \n Life : {card.data.life += card.data.life * card.data.currentLevel/10} + \n Speed : {card.data.moveSpeed } \n Attack : {card.data.attack  += card.data.attack * card.data.currentLevel/10} \n Attack Range : {card.data.AttackArea} \n Attack Distance : {card.data.attackDistance} \n  Attack Speed : {card.data.attackSpeed  += card.data.attackSpeed * card.data.currentLevel/10 }\n Abilities : {card.data.ability + " " + card.data.note} ";
         var max = card.data.currentLevel == card.data.maxLevel;
         levelUpBtn.gameObject.SetActive(!max && card.data.number >= card.data.needForLevel);
         levelUpSlider.gameObject.SetActive(!max);
