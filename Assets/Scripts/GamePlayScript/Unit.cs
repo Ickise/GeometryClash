@@ -40,6 +40,8 @@ public class Unit : MonoBehaviour, IDamageable
     public float bonusSpeed;
     public float bonusHealth;
 
+    private InkManager ink;
+
     private GridManager grid;
     public bool sent;
     
@@ -58,6 +60,7 @@ public class Unit : MonoBehaviour, IDamageable
     {
         grid = GridManager.gridManager;
         sprite = GetComponent<SpriteRenderer>();
+        ink = InkManager.instance;
         life = data.life;
         if(data.visual) sprite.sprite = data.visual;
         sprite.color = isPlayer ? new Color32(115,140,237,255) : new Color32(237,115,115,255);
@@ -67,8 +70,9 @@ public class Unit : MonoBehaviour, IDamageable
         if (!isPlayer)
         {
             var vector3 = shortRangeAttack.gameObject.transform.position;
-            vector3.y = 2;
+            vector3.y--;
             shortRangeAttack.gameObject.transform.position = vector3;
+            shortRangeAttack.transform.eulerAngles = new Vector3(0, 0, 180);
         }
         gameObject.layer = isPlayer ? LayerMask.NameToLayer("UnitsPlayer") : LayerMask.NameToLayer("UnitsIA");
         powerSlider.gameObject.SetActive(data.ability != Ability.none);
@@ -151,11 +155,11 @@ public class Unit : MonoBehaviour, IDamageable
         switch (isPlayer)
         {
             case true when transform.position.y > grid.TowerPos(isPlayer):
-                InkManager.instance.IncreaseInk(data.cost, isPlayer);
+                ink.IncreaseInk(data.cost, isPlayer);
                 Death();
                 break;
             case false when transform.position.y < grid.TowerPos(isPlayer):
-                InkManager.instance.IncreaseInk(data.cost, isPlayer);
+                ink.IncreaseInk(data.cost, isPlayer);
                 Death();
                 break;
         }
@@ -242,7 +246,6 @@ public class Unit : MonoBehaviour, IDamageable
 
     void Death()
     {
-        grid.DestroyUnit(this);
         foreach (var unit in squad.Where(unit => unit != this))
         {
             unit.squad.Remove(this);
@@ -258,6 +261,7 @@ public class Unit : MonoBehaviour, IDamageable
         {
             unit.blockedBy.Remove(this);
         }
+        grid.DestroyUnit(this);
         Destroy(gameObject);
     }
 

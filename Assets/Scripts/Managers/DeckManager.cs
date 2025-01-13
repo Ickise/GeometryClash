@@ -44,6 +44,11 @@ public class DeckManager : MonoBehaviour
         CheckCards();
     }
 
+    public void Reset()
+    {
+        units.Clear();
+        CollectionLibrary.manager.CreateCards();
+    }
     private void Start()
     {
         CheckCards();
