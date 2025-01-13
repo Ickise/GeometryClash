@@ -45,9 +45,8 @@ public class AiManagerV2 : MonoBehaviour
     private float decisionTimeToDeployment = 0f;
     private float decisionTimeToChooseNewColumn = 0f;
     private float choosenWeight = 0f;
-    private float unitMultiplicatorValue;
-    private float menace;
-    private float activeResponse;
+    private float playerUnitMultiplicatorValue;
+    private float aiUnitMultiplicatorValue;
 
     private Column choosenColumn;
 
@@ -67,8 +66,8 @@ public class AiManagerV2 : MonoBehaviour
         inkManager = InkManager.instance;
         aIProfileData = chooseAiProfile.GetDrop();
         deckData = chooseAiProfile.GetDeck(aIProfileData);
-        unitMultiplicatorValue = aIProfileData.unitMultiplicatorModifier;
-
+        playerUnitMultiplicatorValue = aIProfileData.playerUnitMultiplicatorModifier;
+        aiUnitMultiplicatorValue = aIProfileData.aiUnitMultiplicatorModifier;
         InitializeColumnsWeight();
         InitializeTowersTransforms();
 
@@ -89,6 +88,7 @@ public class AiManagerV2 : MonoBehaviour
         AdjustWeightProximityThreatAI();
 
         AdjustWeightEnemyNumberInColumn();
+        AdjustWeightAllyNumberInColumn();
 
         choosenColumn = SwitchColumn(ChooseColumn());
 
@@ -252,7 +252,7 @@ public class AiManagerV2 : MonoBehaviour
             switch (lines[i].IsPlayerPossession())
             {
                 case true:
-                    RemoveColumnsWeightValue(aIProfileData.playerConditionalEffectCompleteModifier, i);
+                    AddColumnsWeightValue(aIProfileData.playerConditionalEffectCompleteModifier, i);
                     break;
                 case false:
                     AddColumnsWeightValue(aIProfileData.aIConditionalEffectCompleteModifier, i);
@@ -288,10 +288,25 @@ public class AiManagerV2 : MonoBehaviour
     {
         for (int i = 0; i < totalColumns; i++)
         {
-            menace = gridManager.UnitsInCol(SwitchColumn(i)) * unitMultiplicatorValue;
-            activeResponse = gridManager.UnitsInCol(SwitchColumn(i), true);
+            var enemyMenace = gridManager.UnitsInCol(SwitchColumn(i)) * playerUnitMultiplicatorValue;
 
-            var result = menace - activeResponse;
+            var activeResponse = gridManager.UnitsInCol(SwitchColumn(i), true) * aiUnitMultiplicatorValue;
+
+            var result = enemyMenace - activeResponse;
+
+            AddColumnsWeightValue(result, i);
+        }
+    }
+
+    private void AdjustWeightAllyNumberInColumn()
+    {
+        for (int i = 0; i < totalColumns; i++)
+        {
+            var enemyMenace = gridManager.UnitsInCol(SwitchColumn(i)) * aiUnitMultiplicatorValue;
+            
+            var activeResponse = gridManager.UnitsInCol(SwitchColumn(i), true) * aiUnitMultiplicatorValue;
+
+            var result = enemyMenace - activeResponse;
 
             AddColumnsWeightValue(result, i);
         }
@@ -476,11 +491,6 @@ public class AiManagerV2 : MonoBehaviour
     private void AddColumnsWeightValue(float value, int index)
     {
         columnsWeight[index] += value;
-    }
-
-    private void RemoveColumnsWeightValue(float value, int index)
-    {
-        columnsWeight[index] -= value;
     }
 
     private IEnumerator StartPhases()
