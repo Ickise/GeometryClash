@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef9e7b33abf62bb4684cb7ace85c09e0, type: 3}
+  m_Name: FAKE FRIEND 2
+  m_EditorClassIdentifier: 
+  aiDeckProfile: {fileID: 11400000, guid: e9d7520ee7f71a04dbbef92c6bf3a808, type: 2}
+  aiLeaguePointProfile: 0
+  aiNameProfile: Offensive
+  possibleNames: 1234
+  currentName: TheDevice+Flo
+  possiblesLogo:
+  - {fileID: 21300000, guid: 870007e4ad94dd34995a7fbc4e48ccf7, type: 3}
+  currentLogo: {fileID: 21300000, guid: 870007e4ad94dd34995a7fbc4e48ccf7, type: 3}
+  aiBehaviorProfile: 2
+  aIWallLifeModifier: 10
+  playerWallLifeModifier: 30
+  enemyInColumnModifier: 10
+  conditionalEffectUncompleteModifier: 20
+  aIConditionalEffectCompleteModifier: 10
+  playerConditionalEffectCompleteModifier: 15
+  minProximityThreatModifier: 1
+  maxProximityThreatModifier: 20
