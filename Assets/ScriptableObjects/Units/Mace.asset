@@ -18,7 +18,7 @@ MonoBehaviour:
   life: 80
   attack: 15
   attackSpeed: 3.1
-  attackDistance: 0.25
+  attackDistance: 1
   AttackArea: {x: 2, y: 2}
   moveSpeed: 6.5
   shots: -1

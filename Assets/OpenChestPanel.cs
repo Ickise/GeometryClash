@@ -27,6 +27,7 @@ public class OpenChestPanel : MonoBehaviour
     public void Set(Sprite ChestImg = null)
     {
         btn.gameObject.SetActive(false);
+        logo.GetComponent<Button>().interactable = true;
         layout.gameObject.SetActive(false);
         show.gameObject.SetActive(false);
         if(ChestImg)logo.sprite = ChestImg;
@@ -36,6 +37,7 @@ public class OpenChestPanel : MonoBehaviour
     public void Open()
     {
         opening = true;
+        logo.GetComponent<Button>().interactable = false;
         StartCoroutine(nameof(Opening));
     }
 
