@@ -24,12 +24,12 @@ public class OpenChestPanel : MonoBehaviour
         panel.SetActive(PlayerInfo.instance.newRank || PlayerInfo.instance.newLevel);
     }
 
-    public void Set(Sprite ChestImg)
+    public void Set(Sprite ChestImg = null)
     {
         btn.gameObject.SetActive(false);
         layout.gameObject.SetActive(false);
         show.gameObject.SetActive(false);
-        logo.sprite = ChestImg;
+        if(ChestImg)logo.sprite = ChestImg;
         logo.color = Color.black;
         background.transform.DOScale(1, 0);
     }
