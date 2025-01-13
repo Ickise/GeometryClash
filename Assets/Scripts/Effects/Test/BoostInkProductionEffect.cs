@@ -7,9 +7,10 @@ public class BoostInkProductionEffect : ScriptableObject, IEffect
 {
     [SerializeField] private int boostValue = 1;
 
+    public Sprite effectIcon;
+
     public void ApplyEffect(List<Unit> units, bool isPlayer, Unit unit)
     {
-        Debug.Log("hey");
         if (isPlayer)
         {
             InkManager.instance.IncreaseInkProduction(boostValue, true);
@@ -22,8 +23,6 @@ public class BoostInkProductionEffect : ScriptableObject, IEffect
 
     public void RemoveEffect(List<Unit> units, bool isPlayer)
     {
-        Debug.Log("hey");
-
         if (isPlayer)
         {
             InkManager.instance.DecreaseInkProduction(boostValue, true);
@@ -47,5 +46,10 @@ public class BoostInkProductionEffect : ScriptableObject, IEffect
     public bool AffectEnemy()
     {
         return false;
+    }
+
+    public Sprite GetEffectIcon()
+    {
+        return effectIcon;
     }
 }

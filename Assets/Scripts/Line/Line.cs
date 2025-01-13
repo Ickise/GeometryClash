@@ -4,16 +4,28 @@ using UnityEngine.UI;
 
 public class Line : MonoBehaviour
 {
-    [SerializeField] private Image imageBackground;
+    public IEffect lineEffect { get; private set; }
+
+    [SerializeField, Header("References")] private Image imageBackground;
     [SerializeField] private Image imageLogo;
     [SerializeField] private GameObject lockImage;
+    [SerializeField] private Collider2D lineCollider;
     [SerializeField] private GameObject line;
-    [SerializeField] private Collider2D lineCollider2D;
-    [SerializeField] private int index;
 
-    public IEffect lineEffect { get; private set; }
+    [SerializeField, Header("Settings")] private int index;
+
+    [SerializeField] private Color32 playerBackgroundColor = new Color32(115, 140, 237, 180);
+    [SerializeField] private Color32 nullBackgroundColor = new Color32(128, 128, 128, 180);
+    [SerializeField] private Color32 aiBackgroundColor = new Color32(237, 115, 115, 180);
+    [SerializeField] private Color32 playerLogoColor = new Color32(115, 140, 237, 150);
+    [SerializeField] private Color32 aiLogoColorColor = new Color32(237, 115, 115, 150);
+    [SerializeField] private Color32 nullLogoColorColor = new Color32(128, 128, 128, 150);
+
     private EffectManager effectManager;
     private bool? lastControl;
+
+    private bool playerUnitTouching = false;
+    private bool nonPlayerUnitTouching = false;
 
     private void Start()
     {
@@ -24,7 +36,6 @@ public class Line : MonoBehaviour
 
     private void Update()
     {
-        LinePosition();
         bool? currentControl = IsPlayerPossession();
 
         if (currentControl != lastControl)
@@ -42,7 +53,7 @@ public class Line : MonoBehaviour
             lastControl = currentControl;
         }
 
-        SetTarget(currentControl);
+        SetTarget(IsPlayerPossession());
         SetInfo(effectManager.IsColumnRevealed(index));
     }
 
@@ -52,15 +63,15 @@ public class Line : MonoBehaviour
 
         if (isPlayer.HasValue)
         {
-            imageBackground.color = isPlayer.Value ? new Color32(115,140,237,255) : new Color32(237,115,115,255); 
+            imageBackground.color = isPlayer.Value ? playerBackgroundColor : aiBackgroundColor;
             imageLogo.color = isPlayer.Value
-                ? (lineEffect.AffectEnemy() ?new Color32(237,115,115,255) :new Color32(115,140,237,255))
-                : (lineEffect.AffectEnemy() ? new Color32(115,140,237,255) : new Color32(237,115,115,255));
+                ? (lineEffect.AffectEnemy() ? aiLogoColorColor : playerLogoColor)
+                : (lineEffect.AffectEnemy() ? playerLogoColor : aiLogoColorColor);
         }
         else
         {
-            imageBackground.color = Color.gray;
-            imageLogo.color = Color.gray;
+            imageBackground.color = nullBackgroundColor;
+            imageLogo.color = nullLogoColorColor;
         }
     }
 
@@ -69,25 +80,74 @@ public class Line : MonoBehaviour
         if (isRevealed)
         {
             lockImage.SetActive(false);
+            imageLogo.sprite = lineEffect.GetEffectIcon();
         }
     }
 
-    private void LinePosition()
+    private void OnTriggerStay2D(Collider2D other)
     {
-        line.transform.position =
-            new Vector3(line.transform.position.x, Mathf.Clamp(line.transform.position.y, 1, 4.5f));
+        Unit unit = other.GetComponent<Unit>();
+
+        if (unit != null)
+        {
+            switch (unit.isPlayer)
+            {
+                case true:
+                    playerUnitTouching = true;
+                    break;
+                case false:
+                    nonPlayerUnitTouching = true;
+                    break;
+            }
+
+            if (playerUnitTouching && nonPlayerUnitTouching)
+            {
+                return;
+            }
+
+            var step = unit.squadSpeed * Time.deltaTime;
+
+            line.transform.localPosition = Vector2.MoveTowards(line.transform.localPosition,
+                new Vector2(line.transform.localPosition.x, unit.isPlayer ? 10 : -10), step);
+
+            line.transform.localPosition =
+                new Vector2(line.transform.localPosition.x, Mathf.Clamp(line.transform.localPosition.y, -3.5f, 3.5f));
+
+            lineCollider.offset = Vector2.MoveTowards(lineCollider.offset,
+                new Vector2(lineCollider.offset.x, unit.isPlayer ? 10 : -10), step);
+
+            lineCollider.offset =
+                new Vector2(lineCollider.offset.x, Mathf.Clamp(lineCollider.offset.y, -3.5f, 3.5f));
+        }
+    }
+
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        Unit unit = other.GetComponent<Unit>();
+
+        if (unit != null)
+        {
+            if (unit.isPlayer)
+            {
+                playerUnitTouching = false;
+            }
+            else
+            {
+                nonPlayerUnitTouching = false;
+            }
+        }
     }
 
     public bool? IsPlayerPossession()
     {
-        if (line.transform.position.y > 2.5f)
+        switch (lineCollider.offset.y)
         {
-            return true;
-        }
-
-        if (line.transform.position.y < 2.5f)
-        {
-            return false;
+            case < 0f:
+                return false;
+            case > 0:
+                return true;
+            case 0:
+                return null;
         }
 
         return null;

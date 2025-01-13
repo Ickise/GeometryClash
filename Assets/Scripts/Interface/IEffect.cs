@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using JetBrains.Annotations;
+using UnityEngine;
 
 public interface IEffect
 {
@@ -12,4 +13,6 @@ public interface IEffect
     public bool IsUnlocked();
 
     public bool AffectEnemy();
+    
+    public Sprite GetEffectIcon();
 }   

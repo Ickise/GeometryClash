@@ -5,12 +5,12 @@ using UnityEngine;
 public class UnitAttackBoostEffect : ScriptableObject, IEffect
 {
     [SerializeField, Tooltip("C'est un pourcentage")] private float boostValue = 0.5f;
+    public Sprite effectIcon;
     
     public void ApplyEffect(List<Unit> units, bool isPlayer, Unit unit)
     {
         if (unit != null)
         {
-            unit.bonusDamage = boostValue;
             Debug.Log(unit.bonusDamage);
             return;
         }
@@ -20,7 +20,6 @@ public class UnitAttackBoostEffect : ScriptableObject, IEffect
             for (int i = 0; i < units.Count; i++)
             {
                 units[i].bonusDamage = boostValue;
-                Debug.Log(units[i].bonusDamage);
             }
         }
     }
@@ -32,7 +31,6 @@ public class UnitAttackBoostEffect : ScriptableObject, IEffect
             for (int i = 0; i < units.Count; i++)
             {
                 units[i].bonusDamage = 0;
-                Debug.Log(units[i].bonusDamage);
             }
         }
     }
@@ -50,5 +48,10 @@ public class UnitAttackBoostEffect : ScriptableObject, IEffect
     public bool AffectEnemy()
     {
         return false;
+    }
+
+    public Sprite GetEffectIcon()
+    {
+        return effectIcon;
     }
 }

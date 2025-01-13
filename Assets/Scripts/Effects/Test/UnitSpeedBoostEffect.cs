@@ -6,13 +6,15 @@ public class UnitSpeedBoostEffect : ScriptableObject, IEffect
 {
     [SerializeField, Tooltip("C'est un pourcentage")]
     private float boostValue = 0.5f;
+    
+    public Sprite effectIcon;
+    private IEffect effectImplementation;
 
     public void ApplyEffect(List<Unit> units, bool isPlayer, Unit unit)
     {
         if (unit != null)
         {
             unit.bonusSpeed = boostValue;
-            Debug.Log(unit.bonusSpeed);
             return;
         }
 
@@ -21,7 +23,6 @@ public class UnitSpeedBoostEffect : ScriptableObject, IEffect
             for (int i = 0; i < units.Count; i++)
             {
                 units[i].bonusSpeed = boostValue;
-                Debug.Log(units[i].bonusSpeed);
             }
         }
     }
@@ -31,7 +32,6 @@ public class UnitSpeedBoostEffect : ScriptableObject, IEffect
         for (int i = 0; i < units.Count; i++)
         {
             units[i].bonusSpeed = 0;
-            Debug.Log(units[i].bonusSpeed);
         }
     }
 
@@ -48,5 +48,10 @@ public class UnitSpeedBoostEffect : ScriptableObject, IEffect
     public bool AffectEnemy()
     {
         return false;
+    }
+
+    public Sprite GetEffectIcon()
+    {
+        return effectIcon;
     }
 }

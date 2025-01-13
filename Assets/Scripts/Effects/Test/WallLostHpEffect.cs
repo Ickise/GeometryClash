@@ -5,6 +5,8 @@ using UnityEngine;
 public class WallLostHpEffect : ScriptableObject, IEffect
 {
     [SerializeField] private int hpToLoose;
+    public Sprite effectIcon;
+
     public void ApplyEffect(List<Unit> units, bool isPlayer, Unit unit)
     {
         //à faire avec unit
@@ -54,5 +56,10 @@ public class WallLostHpEffect : ScriptableObject, IEffect
     public bool AffectEnemy()
     {
         return true;
+    }
+
+    public Sprite GetEffectIcon()
+    {
+        return effectIcon;
     }
 }

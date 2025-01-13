@@ -19,7 +19,7 @@ public class GridManager : MonoBehaviour
     [SerializeField] public Unit UnitPrefab;
     [SerializeField] public UnitScriptable testUnit;
     public CardUnit selected;
-    private float cooldown;
+    //private float cooldown;
     public bool isDragingItem;
     
     
@@ -201,7 +201,7 @@ public class GridManager : MonoBehaviour
             }
         }
 
-        if (cooldown > 0) cooldown -= Time.deltaTime;
+     //   if (cooldown > 0) cooldown -= Time.deltaTime;
         if (Inputs.manager.touch.phase == TouchPhase.Moved) SelectSquad();
     }
 
@@ -290,16 +290,16 @@ public class GridManager : MonoBehaviour
 
     public void Spawning(UnitScriptable unit, bool isPlayer = true, Vector2 position = default)
     {
-        if ((isPlayer && EffectManager.instance && !InkManager.instance.CheckPlayerInk(unit.cost) || cooldown > 0) )
+        if ((isPlayer && EffectManager.instance && !InkManager.instance.CheckPlayerInk(unit.cost) ) ) //|| cooldown > 0
         {
             selected = null;
             return;
         }
 
         Vector2 currentPos = isPlayer ? highLight.transform.position : position;
-        if ( !CanBePlacedHere(currentPos, isPlayer)) return;
+        if ( isPlayer && !CanBePlacedHere(currentPos, isPlayer)) return;
         if (isPlayer) isDragingItem = false;
-        cooldown = 0.5f;
+        //cooldown = 0.5f;
         var current = isPlayer
             ? Instantiate(UnitPrefab, highLight.transform.position, Quaternion.identity)
             : Instantiate(UnitPrefab, position, Quaternion.identity);
