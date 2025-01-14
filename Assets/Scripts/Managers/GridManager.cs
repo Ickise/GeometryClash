@@ -83,6 +83,17 @@ public class GridManager : MonoBehaviour
         };
     }
 
+    public bool PlayerHaveMore(Column column)
+    {
+        return column switch
+        {
+            Column.left => playerUnitLeft.Count >iaUnitLeft.Count,
+            Column.middle =>  playerUnitMiddle.Count >iaUnitMiddle.Count,
+            Column.right =>  playerUnitRight.Count >iaUnitRight.Count,
+            _ => throw new ArgumentOutOfRangeException(nameof(column), column, null)
+        };
+    }
+
     public bool EffectInCol(Column column, bool isEnemy = false)
     {
         return column switch
