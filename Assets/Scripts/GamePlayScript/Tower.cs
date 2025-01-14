@@ -50,7 +50,7 @@ public class Tower : MonoBehaviour, IDamageable
       {
          if(!dead)
          {
-            Handheld.Vibrate();
+            //Handheld.Vibrate();
             Camera.main.DOShakePosition(0.25f, 1.5f, 15, 200,true, ShakeRandomnessMode.Full);
             dead = true;
          }

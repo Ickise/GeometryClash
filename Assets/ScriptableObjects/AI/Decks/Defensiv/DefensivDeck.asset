@@ -57,7 +57,7 @@ MonoBehaviour:
     unitsInPattern:
     - unit: {fileID: 11400000, guid: d6cd38f6572ce444981ad3a0c1b8aa2d, type: 2}
       position: {x: 0, y: 1}
-    - unit: {fileID: 0}
+    - unit: {fileID: 11400000, guid: b0bfe007c13ada84fa65a88ffd70e9e8, type: 2}
       position: {x: 1, y: 1}
     - unit: {fileID: 11400000, guid: 04f783f89a8e2084cb443dea67d5a038, type: 2}
       position: {x: 0, y: 0}
