@@ -16,11 +16,11 @@ MonoBehaviour:
   type: 1
   cost: 5
   life: 140
-  attack: 13
+  attack: 11
   attackSpeed: 1.7
-  attackDistance: 1
+  attackDistance: 1.1
   AttackArea: {x: 1, y: 1}
-  moveSpeed: 3.5
+  moveSpeed: 1.75
   shots: -1
   RechargeTime: -1
   ability: 0

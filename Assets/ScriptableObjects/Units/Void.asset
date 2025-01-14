@@ -16,14 +16,14 @@ MonoBehaviour:
   type: 3
   cost: 5
   life: 40
-  attack: 100
+  attack: 150
   attackSpeed: 1.5
-  attackDistance: 1
+  attackDistance: 1.1
   AttackArea: {x: 1, y: 1}
-  moveSpeed: 8
+  moveSpeed: 4
   shots: -1
   RechargeTime: -1
-  ability: 0
+  ability: 4
   rarity: 3
   currentLevel: 1
   number: 0
@@ -32,5 +32,5 @@ MonoBehaviour:
   visual: {fileID: 21300000, guid: 7ae3e1a669e1a744ebd25c0325d07551, type: 3}
   isUnlocked: 0
   alwaysUnlocked: 0
-  note: 
+  note: Die right after attacking
   noteDev: 

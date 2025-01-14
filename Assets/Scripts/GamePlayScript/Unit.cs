@@ -276,15 +276,16 @@ public class Unit : MonoBehaviour, IDamageable
     private void Attacking()
     {
         if(target == null) return;
+        if (data.ability == Ability.Void) Death();
         timer = data.attackSpeed - data.attackSpeed * bonusAttackSpeed;
         if(attackingTower && attackingTower.dead) return;
         if(data.type == Type.ranger) Shooting();
         else
         {
             shortRangeAttack.Play();
-            target?.TakeDamage(data.attack + data.attack * bonusDamage + data.attack * data.currentLevel/10, data.AttackArea);
+            target?.TakeDamage(data.attack + (data.attack * bonusDamage) + (data.attack * (data.currentLevel - 1) / 10), data.AttackArea);
         }
-        if (data.ability == Ability.Void) Death();
+        
     }
 
     private void Shooting()
