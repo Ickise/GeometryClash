@@ -240,11 +240,8 @@ public class Unit : MonoBehaviour, IDamageable
             unit.squad.Remove(this);
             unit.ResetTarget();
         }
-
-        foreach (var unit in blocking)
-        {
-            unit.blockedBy.Remove(this);
-        }
+        foreach (var unit in blocking) unit.blockedBy.Remove(this);
+        foreach (var unit in blockedBy) unit.blocking.Remove(this);
         grid.DestroyUnit(this);
         Destroy(gameObject);
     }
@@ -283,7 +280,7 @@ public class Unit : MonoBehaviour, IDamageable
         else
         {
             shortRangeAttack.Play();
-            target.TakeDamage(data.attack + data.attack * bonusDamage + data.attack * data.currentLevel/10, data.AttackArea);
+            target?.TakeDamage(data.attack + data.attack * bonusDamage + data.attack * data.currentLevel/10, data.AttackArea);
         }
     }
 

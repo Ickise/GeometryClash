@@ -223,7 +223,7 @@ public class AiManagerV2 : MonoBehaviour
 
     private bool ColumnIsRevealed(int columnIndex)
     {
-        bool isRevealed = effectManager.IsColumnRevealed(columnIndex);
+        bool isRevealed =effectManager && effectManager.IsColumnRevealed(columnIndex);
 
         if (!isRevealed)
         {
@@ -435,18 +435,14 @@ public class AiManagerV2 : MonoBehaviour
                     new WaitUntil(() =>
                         randomUnit.unit.cost <= inkManager.enemyInk);
                 DeployUnit(randomUnit.unit, randomUnit.position);
-                Debug.Log(randomUnit.unit.name + " a été déployée.");
                 temporaryUnits.Remove(randomUnit);
                 yield return new WaitForSeconds(0.3f);
             }
             else
             {
-                Debug.LogWarning("Aucune unité valide sélectionnée pour déploiement.");
                 yield break;
             }
         }
-
-        Debug.Log("Toutes les unités du pattern ont été déployées.");
         yield return new WaitForSeconds(decisionTimeToDeployment);
         SendSquadInColumn();
         yield return new WaitForSeconds(decisionTimeToChooseNewColumn);
