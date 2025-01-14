@@ -87,7 +87,7 @@ public class GameManager : MonoBehaviour
       var xpPoint = win ? 25 : 5;
       xpWonTxt.text =xpPoint + "XP"; 
       
-      var rank = win ? 25 : -25;
+      var rank = win ? 5 : -5;
       xpWonTxt.text =rank + " Points"; 
       
       lastMoney = win ? 100 : 10;
