@@ -32,6 +32,7 @@ public class Unit : MonoBehaviour, IDamageable
     [SerializeField] private ParticleSystem hurted;
     [SerializeField] private ParticleSystem regenarate;
     [SerializeField] private ParticleSystem poisoned;
+    [SerializeField] private ParticleSystem def;
     [SerializeField] private Bullet bullet;
     [SerializeField] private ParticleSystem shortRangeAttack;
     public float costReduction;
@@ -135,7 +136,7 @@ public class Unit : MonoBehaviour, IDamageable
                 }
                 else
                 {
-                    unit.targetedBy.Add(this);
+                    if(!unit.targetedBy.Contains(this)) unit.targetedBy.Add(this);
                     if(!blockedBy.Contains(unit) ) blockedBy.Add(unit);
                     if(!unit.blocking.Contains(this)) unit.blocking.Add(this);
                     target = unit;
@@ -184,6 +185,7 @@ public class Unit : MonoBehaviour, IDamageable
         if(data.ability != Ability.Shield && squad.Any(x => x.data.ability == Ability.Shield))
         {
             squad.Find(x => x.data.ability == Ability.Shield).TakeDamage(damage);
+            def.Play();
             return;
         }
         life -= damage;
@@ -276,7 +278,13 @@ public class Unit : MonoBehaviour, IDamageable
     private void Attacking()
     {
         if(target == null) return;
-        if (data.ability == Ability.Void) Death();
+        if (data.ability == Ability.Void)
+        {
+            var effect = Instantiate(poisoned, transform.position, quaternion.identity);
+            effect.Play();
+            Destroy(effect, 0.1f);
+            Death();
+        }
         timer = data.attackSpeed - data.attackSpeed * bonusAttackSpeed;
         if(attackingTower && attackingTower.dead) return;
         if(data.type == Type.ranger) Shooting();

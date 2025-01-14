@@ -13,12 +13,17 @@ public class TimeManager : MonoBehaviour
     [SerializeField] private TMP_Text timerTxt;
 
     private float time;
+    private bool moreTime;
 
     private void Update()
     {
         time += Time.deltaTime;
         var currentTime = (initialTime - time);
-        if (currentTime / initialTime <= 0) GameManager.manager.EndedGame();
+        if (currentTime / initialTime <= 0)
+        {
+            if (moreTime) GameManager.manager.EndedGame();
+            else time -= 60;
+        }
         else
         {
             timerImg.fillAmount = currentTime / initialTime;

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using UnityEngine.UIElements;
 using TouchPhase = UnityEngine.InputSystem.TouchPhase;
 
 public class GridManager : MonoBehaviour
@@ -43,6 +44,10 @@ public class GridManager : MonoBehaviour
     private List<Unit> iaUnitLeft = new();
     private List<Unit> iaUnitMiddle = new();
     private List<Unit> iaUnitRight = new();
+
+    [SerializeField] private GameObject zonePlayerLeft;
+    [SerializeField] private GameObject zonePlayerMiddle;
+    [SerializeField] private GameObject zonePlayerRight;
 
     private IEffect leftEffect;
     private IEffect middleEffect;
@@ -173,6 +178,7 @@ public class GridManager : MonoBehaviour
             unitSquad.squad.Remove(unit);
             unitSquad.ResetTarget();
         }
+        CheckPos();
     }
 
     public void ChangeDrag(bool setTrue)
@@ -243,6 +249,7 @@ public class GridManager : MonoBehaviour
     {
         placementPreview.transform.position = Camera.main.ScreenToWorldPoint(InputManager.manager.GetCurrentPos());
         var vector3 = placementPreview.transform.position;
+        placementPreview.GetComponent<SpriteRenderer>().sprite = selected.data.visual;
         vector3.z = -1;
         placementPreview.transform.position = vector3;
     }
@@ -287,12 +294,12 @@ public class GridManager : MonoBehaviour
     }
 
 
-    bool CanBePlacedHere(Vector3 posToCheck, bool isPlayer)
+    bool CanBePlacedHere(Vector3 posToCheck, bool _isPlayer)
     {
         var noStuckUnit = false;
         var notLimited = true;
         var col = (posToCheck.x < 0.5f ? Column.left : posToCheck.x is < 0.5f and < 3 ? Column.middle : Column.right);
-        if (isPlayer)
+        if (_isPlayer)
         {
             //noStuckUnit = posToCheck.x < 0.5f ? playerTileMap.GetComponent<PoseCase>().left.Any(x => x.sent) : posToCheck.x is < 0.5f and < 3 ? playerTileMap.GetComponent<PoseCase>().middle.Any(x => x.sent) : playerTileMap.GetComponent<PoseCase>().right.Any(x => x.sent);
             notLimited = posToCheck.x < 0.5f ? playerUnitLeft.Count < unitMax : posToCheck.x is < 0.5f and < 3 ? playerUnitMiddle.Count < unitMax : playerUnitRight.Count < unitMax;
@@ -305,18 +312,33 @@ public class GridManager : MonoBehaviour
         var correctCase = !(left.Find(x => x.transform.position == posToCheck) ||
                             middle.Find(x => x.transform.position == posToCheck) ||
                             right.Find(x => x.transform.position == posToCheck));
-        return correctCase && !noStuckUnit && notLimited &&(AllUnitsInCol(col) < unitMaxCol );
-    } 
+        bool zone = col == Column.left ? zonePlayerLeft.activeSelf :
+            col == Column.middle ? zonePlayerMiddle.activeSelf : zonePlayerRight.activeSelf;
+        return correctCase &&  (!_isPlayer || !zone);
+    }
 
+
+    private void CheckPos()
+    {
+        zonePlayerLeft.SetActive(!(playerUnitLeft.Count < unitMax &&
+                                  !playerTileMap.GetComponent<PoseCase>().left.Any(x => x.sent) &&
+                                  AllUnitsInCol(Column.left) < unitMaxCol));
+        zonePlayerMiddle.SetActive(!(playerUnitMiddle.Count < unitMax &&
+                                    !playerTileMap.GetComponent<PoseCase>().middle.Any(x => x.sent) &&
+                                    AllUnitsInCol(Column.middle) < unitMaxCol));
+        zonePlayerRight.SetActive(!(playerUnitRight.Count < unitMax &&
+                                   !playerTileMap.GetComponent<PoseCase>().right.Any(x => x.sent) &&
+                                   AllUnitsInCol(Column.right) < unitMaxCol));
+    }
 
     public void Spawning(UnitScriptable unit, bool isPlayer = true, Vector2 position = default)
     {
+        if (isPlayer) CheckPos();
         if ((isPlayer && EffectManager.instance && !InkManager.instance.CheckPlayerInk(unit.cost))) //|| cooldown > 0
         {
             selected = null;
             return;
         }
-
         Vector2 currentPos = isPlayer ? highLight.transform.position : position;
         if (isPlayer && !CanBePlacedHere(currentPos, isPlayer)) return;
         if (isPlayer) isDragingItem = false;
