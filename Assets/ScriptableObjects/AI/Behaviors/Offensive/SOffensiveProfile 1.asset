@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef9e7b33abf62bb4684cb7ace85c09e0, type: 3}
   m_Name: SOffensiveProfile 1
   m_EditorClassIdentifier: 
-  aiDeckProfile: {fileID: 11400000, guid: 47c85835e531e0c44b40e15482ac4b85, type: 2}
+  aiDeckProfile: {fileID: 11400000, guid: 3e8011f1f22c7dd4594707cee15c4efa, type: 2}
   aiLeaguePointProfile: 0
   aiNameProfile: Offensive
   possibleNames: "Username List  ellined \u03BD\u03B9\u03BA \u03C4\u03B1 \u03BC\u03B5\u03C1
@@ -51,13 +51,13 @@ MonoBehaviour:
   level: 2
   rank: 2
   aiBehaviorProfile: 1
-  aIWallLifeModifier: 10
-  playerWallLifeModifier: 30
-  enemyInColumnModifier: 10
-  conditionalEffectUncompleteModifier: 20
+  aIWallLifeModifier: 0
+  playerWallLifeModifier: 20
+  enemyInColumnModifier: 0
+  conditionalEffectUncompleteModifier: 5
   aIConditionalEffectCompleteModifier: 10
-  playerConditionalEffectCompleteModifier: -15
-  minProximityThreatModifier: 1
-  maxProximityThreatModifier: 20
-  playerUnitMultiplicatorModifier: 0
-  aiUnitMultiplicatorModifier: 0
+  playerConditionalEffectCompleteModifier: -5
+  minProximityThreatModifier: 40
+  maxProximityThreatModifier: -20
+  playerUnitMultiplicatorModifier: -1
+  aiUnitMultiplicatorModifier: 3

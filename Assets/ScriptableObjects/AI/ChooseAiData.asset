@@ -14,9 +14,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   aITable:
   - aiProfileData: {fileID: 11400000, guid: 4211469a5fb1c5b4690df49650f7ad32, type: 2}
-    weight: 100
+    weight: 20
   - aiProfileData: {fileID: 11400000, guid: a6209c8704898c74e9997c0b8f141ea2, type: 2}
-    weight: 100
+    weight: 20
   - aiProfileData: {fileID: 11400000, guid: b6dffa3223276484eabde96c31de1737, type: 2}
-    weight: 100
-  totalWeightAiTable: 0
+    weight: 20
+  - aiProfileData: {fileID: 11400000, guid: 10d78848cc33fd546b84f585d2f7448e, type: 2}
+    weight: 50
+  - aiProfileData: {fileID: 11400000, guid: bff0cabf268188f41b9135d75eaa170c, type: 2}
+    weight: 50
+  - aiProfileData: {fileID: 11400000, guid: fbb9d8a11163fd741a6e0a2ee11c0437, type: 2}
+    weight: 50
+  - aiProfileData: {fileID: 11400000, guid: 8411c7f0eafa4b84381e2752544f8ee0, type: 2}
+    weight: 30
+  - aiProfileData: {fileID: 11400000, guid: 1c500180b2622964389eb557a64d1f76, type: 2}
+    weight: 30
+  - aiProfileData: {fileID: 11400000, guid: fdc2729385726f04e9da6609aa202d91, type: 2}
+    weight: 30
