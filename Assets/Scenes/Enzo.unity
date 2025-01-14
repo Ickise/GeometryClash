@@ -657,7 +657,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f5ea9ae46cb2b6a47addd447bd6187d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxLife: 750
+  maxLife: 10000
   currentLife: 0
   lifeSlider: {fileID: 1564270726}
   coolDown: 0.25
@@ -3347,7 +3347,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   totalColumns: 3
-  maxNumberOfUnits: 5
+  maxNumberOfAIUnits: 6
+  maxNumberOfUnitsInColumn: 8
   minDecisionTimeToDeployment: 0.1
   maxDecisionTimeToDeployment: 2
   minDecisionTimeToChooseNewColumn: 0.1
@@ -7007,7 +7008,7 @@ MonoBehaviour:
   interval: 2
   playerInkProduction: 1
   enemyInkProduction: 1
-  startingInkStock: 15
+  startingInkStock: 1000
 --- !u!4 &1335561400
 Transform:
   m_ObjectHideFlags: 0
@@ -8351,7 +8352,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f5ea9ae46cb2b6a47addd447bd6187d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxLife: 750
+  maxLife: 10000
   currentLife: 0
   lifeSlider: {fileID: 1801838251}
   coolDown: 0.25
@@ -10833,7 +10834,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f5ea9ae46cb2b6a47addd447bd6187d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxLife: 750
+  maxLife: 10000
   currentLife: 0
   lifeSlider: {fileID: 503202197}
   coolDown: 0.25

@@ -20,7 +20,7 @@ MonoBehaviour:
   attackSpeed: 2.9
   attackDistance: 4
   AttackArea: {x: 1, y: 1}
-  moveSpeed: 5.5
+  moveSpeed: 1.25
   shots: 3
   RechargeTime: 2
   ability: 0

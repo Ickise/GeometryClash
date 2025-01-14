@@ -14,13 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   name: Bodyguard
   type: 1
-  cost: 10
+  cost: 8
   life: 300
   attack: 10
-  attackSpeed: 0.9
-  attackDistance: 1
+  attackSpeed: 1.5
+  attackDistance: 1.1
   AttackArea: {x: 1, y: 1}
-  moveSpeed: 1
+  moveSpeed: 0.5
   shots: -1
   RechargeTime: -1
   ability: 1
