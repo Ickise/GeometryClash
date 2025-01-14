@@ -35,24 +35,19 @@ MonoBehaviour:
     weightRange: {x: 21, y: 30}
   - patternName: 31-40
     unitsInPattern:
-    - unit: {fileID: 11400000, guid: b53de9a16ea7d6d458de2baa010e599b, type: 2}
+    - unit: {fileID: 11400000, guid: b41a2dd48515dc64d950bac26c3ab2b0, type: 2}
       position: {x: 0, y: 0}
-    - unit: {fileID: 11400000, guid: b53de9a16ea7d6d458de2baa010e599b, type: 2}
-      position: {x: 1, y: 0}
+    - unit: {fileID: 11400000, guid: 20e2d3adabcf130418d4c0f5b17b1f2c, type: 2}
+      position: {x: 1, y: 1}
+    - unit: {fileID: 11400000, guid: 20e2d3adabcf130418d4c0f5b17b1f2c, type: 2}
+      position: {x: 0, y: 1}
     weightRange: {x: 31, y: 40}
-  - patternName: 41-50
+  - patternName: 51-60
     unitsInPattern:
     - unit: {fileID: 11400000, guid: b53de9a16ea7d6d458de2baa010e599b, type: 2}
       position: {x: 1, y: 0}
     - unit: {fileID: 11400000, guid: 2a27341e273328c4497d0ec29fa54efa, type: 2}
       position: {x: 1, y: 1}
-    weightRange: {x: 41, y: 50}
-  - patternName: 51-60
-    unitsInPattern:
-    - unit: {fileID: 11400000, guid: b53de9a16ea7d6d458de2baa010e599b, type: 2}
-      position: {x: 0, y: 0}
-    - unit: {fileID: 11400000, guid: b53de9a16ea7d6d458de2baa010e599b, type: 2}
-      position: {x: 1, y: 0}
     weightRange: {x: 51, y: 60}
   - patternName: 61-70
     unitsInPattern:
@@ -60,9 +55,16 @@ MonoBehaviour:
       position: {x: 0, y: 0}
     - unit: {fileID: 11400000, guid: b53de9a16ea7d6d458de2baa010e599b, type: 2}
       position: {x: 1, y: 0}
+    weightRange: {x: 61, y: 70}
+  - patternName: 41-50
+    unitsInPattern:
+    - unit: {fileID: 11400000, guid: b53de9a16ea7d6d458de2baa010e599b, type: 2}
+      position: {x: 0, y: 0}
+    - unit: {fileID: 11400000, guid: b53de9a16ea7d6d458de2baa010e599b, type: 2}
+      position: {x: 1, y: 0}
     - unit: {fileID: 11400000, guid: 20e2d3adabcf130418d4c0f5b17b1f2c, type: 2}
       position: {x: 1, y: 1}
-    weightRange: {x: 61, y: 70}
+    weightRange: {x: 41, y: 50}
   - patternName: 71-80
     unitsInPattern:
     - unit: {fileID: 11400000, guid: b53de9a16ea7d6d458de2baa010e599b, type: 2}

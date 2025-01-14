@@ -19,12 +19,12 @@ MonoBehaviour:
     - unit: {fileID: 11400000, guid: 04f783f89a8e2084cb443dea67d5a038, type: 2}
       position: {x: 1, y: 0}
     weightRange: {x: 0, y: 10}
-  - patternName: 11-20
+  - patternName: 21-30
     unitsInPattern:
     - unit: {fileID: 11400000, guid: d6cd38f6572ce444981ad3a0c1b8aa2d, type: 2}
       position: {x: 1, y: 0}
-    weightRange: {x: 11, y: 20}
-  - patternName: 21-30
+    weightRange: {x: 21, y: 30}
+  - patternName: 11-20
     unitsInPattern:
     - unit: {fileID: 11400000, guid: 04f783f89a8e2084cb443dea67d5a038, type: 2}
       position: {x: 0, y: 0}
@@ -40,14 +40,14 @@ MonoBehaviour:
     - unit: {fileID: 11400000, guid: b0bfe007c13ada84fa65a88ffd70e9e8, type: 2}
       position: {x: 1, y: 1}
     weightRange: {x: 31, y: 40}
-  - patternName: 41-50
+  - patternName: 51-60
     unitsInPattern:
     - unit: {fileID: 11400000, guid: 5c1bb3b2396697845a7df8c411479baf, type: 2}
       position: {x: 0, y: 0}
     - unit: {fileID: 11400000, guid: d6cd38f6572ce444981ad3a0c1b8aa2d, type: 2}
       position: {x: 1, y: 0}
-    weightRange: {x: 41, y: 50}
-  - patternName: 51-60
+    weightRange: {x: 51, y: 60}
+  - patternName: 41-50
     unitsInPattern:
     - unit: {fileID: 11400000, guid: 04f783f89a8e2084cb443dea67d5a038, type: 2}
       position: {x: 0, y: 0}
@@ -55,8 +55,8 @@ MonoBehaviour:
       position: {x: 1, y: 0}
     - unit: {fileID: 11400000, guid: b0bfe007c13ada84fa65a88ffd70e9e8, type: 2}
       position: {x: 1, y: 1}
-    weightRange: {x: 51, y: 60}
-  - patternName: 61-70
+    weightRange: {x: 41, y: 50}
+  - patternName: 71-80
     unitsInPattern:
     - unit: {fileID: 11400000, guid: d6cd38f6572ce444981ad3a0c1b8aa2d, type: 2}
       position: {x: 0, y: 0}
@@ -64,8 +64,8 @@ MonoBehaviour:
       position: {x: 1, y: 0}
     - unit: {fileID: 11400000, guid: b0bfe007c13ada84fa65a88ffd70e9e8, type: 2}
       position: {x: 1, y: 1}
-    weightRange: {x: 61, y: 70}
-  - patternName: 71-80
+    weightRange: {x: 71, y: 80}
+  - patternName: 61-70
     unitsInPattern:
     - unit: {fileID: 11400000, guid: 04f783f89a8e2084cb443dea67d5a038, type: 2}
       position: {x: 0, y: 0}
@@ -73,4 +73,4 @@ MonoBehaviour:
       position: {x: 1, y: 0}
     - unit: {fileID: 11400000, guid: d6cd38f6572ce444981ad3a0c1b8aa2d, type: 2}
       position: {x: 0, y: 1}
-    weightRange: {x: 71, y: 80}
+    weightRange: {x: 61, y: 70}
