@@ -48,7 +48,8 @@ public class GridManager : MonoBehaviour
     private IEffect middleEffect;
     private IEffect rightEffect;
 
-    private int unitMax = 4;
+    private int unitMax = 6;
+    private int unitMaxCol = 8;
 
     [SerializeField] private List<Line> lines;
 
@@ -83,30 +84,24 @@ public class GridManager : MonoBehaviour
         };
     }
 
-    public bool PlayerHaveMore(Column column)
+    public int AllUnitsInCol(Column column)
     {
         return column switch
         {
-            Column.left => playerUnitLeft.Count >iaUnitLeft.Count,
-            Column.middle =>  playerUnitMiddle.Count >iaUnitMiddle.Count,
-            Column.right =>  playerUnitRight.Count >iaUnitRight.Count,
+            Column.left =>  iaUnitLeft.Count + playerUnitLeft.Count,
+            Column.middle => iaUnitMiddle.Count + playerUnitMiddle.Count,
+            Column.right => iaUnitRight.Count + playerUnitRight.Count,
             _ => throw new ArgumentOutOfRangeException(nameof(column), column, null)
         };
     }
 
-    public bool EffectInCol(Column column, bool isEnemy = false)
+    public bool? PlayerHaveMore(Column column)
     {
         return column switch
         {
-            Column.left => leftEffect is not null && (leftEffect.IsUnlocked() &&
-                                                      (isEnemy && leftEffect.UnlockedForPlayer(false) ||
-                                                       !isEnemy && leftEffect.UnlockedForPlayer())),
-            Column.middle => middleEffect is not null && (middleEffect.IsUnlocked() &&
-                                                          (isEnemy && middleEffect.UnlockedForPlayer(false) ||
-                                                           !isEnemy && middleEffect.UnlockedForPlayer())),
-            Column.right => rightEffect is not null && (rightEffect.IsUnlocked() &&
-                                                        (isEnemy && rightEffect.UnlockedForPlayer(false) ||
-                                                         !isEnemy && rightEffect.UnlockedForPlayer())),
+            Column.left => playerUnitLeft.Count == iaUnitLeft.Count ? (bool?)null : playerUnitLeft.Count > iaUnitLeft.Count,
+            Column.middle => playerUnitMiddle.Count == iaUnitMiddle.Count ? (bool?)null : playerUnitMiddle.Count > iaUnitMiddle.Count,
+            Column.right => playerUnitRight.Count == iaUnitRight.Count ? (bool?)null : playerUnitRight.Count > iaUnitRight.Count,
             _ => throw new ArgumentOutOfRangeException(nameof(column), column, null)
         };
     }
@@ -127,7 +122,8 @@ public class GridManager : MonoBehaviour
             Column.right => enemyTower[2],
             _ => enemyTower[0]
         };
-        var max = col.Select(test => Vector3.Distance(test.transform.position, targetTower.transform.position)).Prepend(Mathf.Infinity).Min();
+        var max = col.Select(test => Vector3.Distance(test.transform.position, targetTower.transform.position))
+            .Prepend(Mathf.Infinity).Min();
         return max;
     }
 
@@ -147,7 +143,8 @@ public class GridManager : MonoBehaviour
             Column.right => playerTower[2],
             _ => playerTower[0]
         };
-        var max = col.Select(test => Vector3.Distance(test.transform.position, targetTower.transform.position)).Prepend(Mathf.Infinity).Min();
+        var max = col.Select(test => Vector3.Distance(test.transform.position, targetTower.transform.position))
+            .Prepend(Mathf.Infinity).Min();
         return max;
     }
 
@@ -294,29 +291,22 @@ public class GridManager : MonoBehaviour
     {
         var noStuckUnit = false;
         var notLimited = true;
-        /*
+        var col = (posToCheck.x < 0.5f ? Column.left : posToCheck.x is < 0.5f and < 3 ? Column.middle : Column.right);
         if (isPlayer)
         {
-            noStuckUnit = posToCheck.x < 0.5f ? playerTileMap.GetComponent<PoseCase>().left.Any(x => x.sent) :
-                posToCheck.x is < 0.5f and < 3 ? playerTileMap.GetComponent<PoseCase>().middle.Any(x => x.sent) :
-                playerTileMap.GetComponent<PoseCase>().right.Any(x => x.sent);
-            notLimited = posToCheck.x < 0.5f ? playerUnitLeft.Count < unitMax :
-                posToCheck.x is < 0.5f and < 3 ? playerUnitMiddle.Count < unitMax : playerUnitRight.Count < unitMax;
+            //noStuckUnit = posToCheck.x < 0.5f ? playerTileMap.GetComponent<PoseCase>().left.Any(x => x.sent) : posToCheck.x is < 0.5f and < 3 ? playerTileMap.GetComponent<PoseCase>().middle.Any(x => x.sent) : playerTileMap.GetComponent<PoseCase>().right.Any(x => x.sent);
+            notLimited = posToCheck.x < 0.5f ? playerUnitLeft.Count < unitMax : posToCheck.x is < 0.5f and < 3 ? playerUnitMiddle.Count < unitMax : playerUnitRight.Count < unitMax;
         }
         else
         {
-            noStuckUnit = posToCheck.x < 0.5f ? enemyTileMap.GetComponent<PoseCase>().left.Any(x => x.sent) :
-                posToCheck.x is < 0.5f and < 3 ? enemyTileMap.GetComponent<PoseCase>().middle.Any(x => x.sent) :
-                enemyTileMap.GetComponent<PoseCase>().right.Any(x => x.sent);
-            notLimited = posToCheck.x < 0.5f ? iaUnitLeft.Count < unitMax :
-                posToCheck.x is < 0.5f and < 3 ? iaUnitMiddle.Count < unitMax : iaUnitRight.Count < unitMax;
+            //noStuckUnit = posToCheck.x < 0.5f ? enemyTileMap.GetComponent<PoseCase>().left.Any(x => x.sent) : posToCheck.x is < 0.5f and < 3 ? enemyTileMap.GetComponent<PoseCase>().middle.Any(x => x.sent) : enemyTileMap.GetComponent<PoseCase>().right.Any(x => x.sent);
+            notLimited = posToCheck.x < 0.5f ? iaUnitLeft.Count < unitMax : posToCheck.x is < 0.5f and < 3 ? iaUnitMiddle.Count < unitMax : iaUnitRight.Count < unitMax;
         }
-*/
         var correctCase = !(left.Find(x => x.transform.position == posToCheck) ||
                             middle.Find(x => x.transform.position == posToCheck) ||
                             right.Find(x => x.transform.position == posToCheck));
-        return correctCase && !noStuckUnit && notLimited;
-    }
+        return correctCase && !noStuckUnit && notLimited &&(AllUnitsInCol(col) < unitMaxCol );
+    } 
 
 
     public void Spawning(UnitScriptable unit, bool isPlayer = true, Vector2 position = default)

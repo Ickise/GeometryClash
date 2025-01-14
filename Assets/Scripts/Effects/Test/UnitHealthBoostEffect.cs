@@ -37,16 +37,6 @@ public class UnitHealthBoostEffect : ScriptableObject, IEffect
         }
     }
 
-    public bool UnlockedForPlayer(bool isPlayer = true)
-    {
-        throw new System.NotImplementedException();
-    }
-
-    public bool IsUnlocked()
-    {
-        throw new System.NotImplementedException();
-    }
-
     public bool AffectEnemy()
     {
         return false;

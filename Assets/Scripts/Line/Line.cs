@@ -1,6 +1,5 @@
 using UnityEngine;
 using System.Collections.Generic;
-using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 public class Line : MonoBehaviour
@@ -12,6 +11,7 @@ public class Line : MonoBehaviour
     [SerializeField] private GameObject disabledGameObject;
     [SerializeField] private Collider2D lineCollider;
     [SerializeField] private GameObject line;
+    [SerializeField] private EffectBar effectBar;
 
     [SerializeField, Header("Settings")] private int index;
 
@@ -37,7 +37,7 @@ public class Line : MonoBehaviour
 
     private void Update()
     {
-        bool? currentControl = IsPlayerPossession();
+        bool? currentControl = effectBar.IsPlayerPossession();
 
         if (currentControl != lastControl)
         {
@@ -54,7 +54,7 @@ public class Line : MonoBehaviour
             lastControl = currentControl;
         }
 
-        SetTarget(IsPlayerPossession());
+        SetTarget(effectBar.IsPlayerPossession());
         SetInfo(effectManager.IsColumnRevealed(index));
     }
 
@@ -86,7 +86,7 @@ public class Line : MonoBehaviour
         }
     }
 
-    private void OnTriggerStay2D(Collider2D other)
+  /*  private void OnTriggerStay2D(Collider2D other)
     {
         Unit unit = other.GetComponent<Unit>();
 
@@ -138,7 +138,7 @@ public class Line : MonoBehaviour
             }
         }
     }
-
+*/
     public bool? IsPlayerPossession()
     {
         switch (lineCollider.offset.y)

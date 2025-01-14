@@ -122,7 +122,6 @@ GameObject:
   - component: {fileID: 7097988386420938845}
   - component: {fileID: 8726418365213853033}
   - component: {fileID: 2363646898330805814}
-  - component: {fileID: 6852488473112414016}
   - component: {fileID: 3060512673753901037}
   m_Layer: 6
   m_Name: UnitBase
@@ -236,33 +235,6 @@ MonoBehaviour:
   bonusSpeed: 0
   bonusHealth: 0
   sent: 0
---- !u!50 &6852488473112414016
-Rigidbody2D:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1245261315674672640}
-  m_BodyType: 0
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 0.0001
-  m_LinearDrag: 0
-  m_AngularDrag: 0.05
-  m_GravityScale: 0
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 4
 --- !u!58 &3060512673753901037
 CircleCollider2D:
   m_ObjectHideFlags: 0
