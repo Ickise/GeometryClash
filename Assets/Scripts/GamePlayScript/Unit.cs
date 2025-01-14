@@ -276,7 +276,11 @@ public class Unit : MonoBehaviour, IDamageable
     private void Attacking()
     {
         if(target == null) return;
-        if (data.ability == Ability.Void) Death();
+        if (data.ability == Ability.Void)
+        {
+            poisoned.Play();
+            Invoke(nameof(Death), 1);
+        }
         timer = data.attackSpeed - data.attackSpeed * bonusAttackSpeed;
         if(attackingTower && attackingTower.dead) return;
         if(data.type == Type.ranger) Shooting();
