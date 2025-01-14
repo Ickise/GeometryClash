@@ -213,6 +213,8 @@ public class Unit : MonoBehaviour, IDamageable
             case Ability.Regeneration:
                 if (regenerationTimer <= 0) RegenerateSquad();
                 break;
+            case Ability.Void:
+                break;
             default:
                 throw new ArgumentOutOfRangeException();
         }
@@ -282,11 +284,7 @@ public class Unit : MonoBehaviour, IDamageable
             shortRangeAttack.Play();
             target?.TakeDamage(data.attack + data.attack * bonusDamage + data.attack * data.currentLevel/10, data.AttackArea);
         }
-
-        if (data.ability == Ability.Poison)
-        {
-            
-        }
+        if (data.ability == Ability.Void) Death();
     }
 
     private void Shooting()
