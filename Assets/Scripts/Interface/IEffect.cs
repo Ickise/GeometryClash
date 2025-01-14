@@ -8,10 +8,6 @@ public interface IEffect
 
     public void RemoveEffect(List<Unit> units, bool isPlayer);
     
-    public bool UnlockedForPlayer(bool isPlayer = true);
-
-    public bool IsUnlocked();
-
     public bool AffectEnemy();
     
     public Sprite GetEffectIcon();

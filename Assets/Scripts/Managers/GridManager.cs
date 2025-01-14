@@ -95,30 +95,13 @@ public class GridManager : MonoBehaviour
         };
     }
 
-    public bool PlayerHaveMore(Column column)
+    public bool? PlayerHaveMore(Column column)
     {
         return column switch
         {
-            Column.left => playerUnitLeft.Count >iaUnitLeft.Count,
-            Column.middle =>  playerUnitMiddle.Count >iaUnitMiddle.Count,
-            Column.right =>  playerUnitRight.Count >iaUnitRight.Count,
-            _ => throw new ArgumentOutOfRangeException(nameof(column), column, null)
-        };
-    }
-
-    public bool EffectInCol(Column column, bool isEnemy = false)
-    {
-        return column switch
-        {
-            Column.left => leftEffect is not null && (leftEffect.IsUnlocked() &&
-                                                      (isEnemy && leftEffect.UnlockedForPlayer(false) ||
-                                                       !isEnemy && leftEffect.UnlockedForPlayer())),
-            Column.middle => middleEffect is not null && (middleEffect.IsUnlocked() &&
-                                                          (isEnemy && middleEffect.UnlockedForPlayer(false) ||
-                                                           !isEnemy && middleEffect.UnlockedForPlayer())),
-            Column.right => rightEffect is not null && (rightEffect.IsUnlocked() &&
-                                                        (isEnemy && rightEffect.UnlockedForPlayer(false) ||
-                                                         !isEnemy && rightEffect.UnlockedForPlayer())),
+            Column.left => playerUnitLeft.Count == iaUnitLeft.Count ? (bool?)null : playerUnitLeft.Count > iaUnitLeft.Count,
+            Column.middle => playerUnitMiddle.Count == iaUnitMiddle.Count ? (bool?)null : playerUnitMiddle.Count > iaUnitMiddle.Count,
+            Column.right => playerUnitRight.Count == iaUnitRight.Count ? (bool?)null : playerUnitRight.Count > iaUnitRight.Count,
             _ => throw new ArgumentOutOfRangeException(nameof(column), column, null)
         };
     }
@@ -139,7 +122,8 @@ public class GridManager : MonoBehaviour
             Column.right => enemyTower[2],
             _ => enemyTower[0]
         };
-        var max = col.Select(test => Vector3.Distance(test.transform.position, targetTower.transform.position)).Prepend(Mathf.Infinity).Min();
+        var max = col.Select(test => Vector3.Distance(test.transform.position, targetTower.transform.position))
+            .Prepend(Mathf.Infinity).Min();
         return max;
     }
 
@@ -159,7 +143,8 @@ public class GridManager : MonoBehaviour
             Column.right => playerTower[2],
             _ => playerTower[0]
         };
-        var max = col.Select(test => Vector3.Distance(test.transform.position, targetTower.transform.position)).Prepend(Mathf.Infinity).Min();
+        var max = col.Select(test => Vector3.Distance(test.transform.position, targetTower.transform.position))
+            .Prepend(Mathf.Infinity).Min();
         return max;
     }
 

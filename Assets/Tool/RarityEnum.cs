@@ -37,4 +37,5 @@ public enum Ability
     Shield,
     Poison,
     Regeneration,
+    Void
 }
