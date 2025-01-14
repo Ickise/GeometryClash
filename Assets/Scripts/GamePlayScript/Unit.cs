@@ -282,6 +282,11 @@ public class Unit : MonoBehaviour, IDamageable
             shortRangeAttack.Play();
             target?.TakeDamage(data.attack + data.attack * bonusDamage + data.attack * data.currentLevel/10, data.AttackArea);
         }
+
+        if (data.ability == Ability.Poison)
+        {
+            
+        }
     }
 
     private void Shooting()
