@@ -51,13 +51,13 @@ MonoBehaviour:
   level: 2
   rank: 2
   aiBehaviorProfile: 1
-  aIWallLifeModifier: 10
-  playerWallLifeModifier: 30
-  enemyInColumnModifier: 10
-  conditionalEffectUncompleteModifier: 20
+  aIWallLifeModifier: 0
+  playerWallLifeModifier: 20
+  enemyInColumnModifier: 0
+  conditionalEffectUncompleteModifier: 5
   aIConditionalEffectCompleteModifier: 10
-  playerConditionalEffectCompleteModifier: -15
-  minProximityThreatModifier: 1
-  maxProximityThreatModifier: 20
-  playerUnitMultiplicatorModifier: 0
-  aiUnitMultiplicatorModifier: 0
+  playerConditionalEffectCompleteModifier: -5
+  minProximityThreatModifier: 40
+  maxProximityThreatModifier: -20
+  playerUnitMultiplicatorModifier: -1
+  aiUnitMultiplicatorModifier: 3
