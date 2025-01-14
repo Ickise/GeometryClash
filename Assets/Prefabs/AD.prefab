@@ -194,6 +194,9 @@ MonoBehaviour:
   - img: {fileID: 21300000, guid: d31fa632fdb9db042a7d0db81c590df4, type: 3}
     name: BlockRush
     time: 10
+  - img: {fileID: 21300000, guid: b06c9a89c152684479323c1cddf128e7, type: 3}
+    name: Starlight Journey
+    time: 5
 --- !u!1 &4030670736730981685
 GameObject:
   m_ObjectHideFlags: 0

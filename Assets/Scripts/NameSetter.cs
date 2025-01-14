@@ -41,7 +41,9 @@ public class NameSetter : MonoBehaviour
       PlayerInfo.instance.currentLevel = 1;
       PlayerInfo.instance.currentRank = 1;
       PlayerInfo.instance.experienceToNextLevel = 10;
+      PlayerInfo.instance.money = 1000;
       UIManager.manager.SetLevel();
+      UIManager.manager.UpdateMoney();
       DeckManager.Deck.Reset();
       if (PlayerInfo.instance.deck != null) PlayerInfo.instance.deck.Clear();
       PlayerPrefs.SetInt("PlayerLevel", 1 );
