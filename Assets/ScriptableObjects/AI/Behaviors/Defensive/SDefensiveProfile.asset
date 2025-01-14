@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ef9e7b33abf62bb4684cb7ace85c09e0, type: 3}
-  m_Name: DefensiveProfile 1
+  m_Name: SDefensiveProfile
   m_EditorClassIdentifier: 
-  aiDeckProfile: {fileID: 11400000, guid: e9d7520ee7f71a04dbbef92c6bf3a808, type: 2}
+  aiDeckProfile: {fileID: 11400000, guid: aa789d8b375ea8642936dfc95f9c500b, type: 2}
   aiLeaguePointProfile: 0
   aiNameProfile: Defensive
   possibleNames: "Username List  ellined \u03BD\u03B9\u03BA \u03C4\u03B1 \u03BC\u03B5\u03C1
