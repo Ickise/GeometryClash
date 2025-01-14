@@ -8,7 +8,8 @@ public class AiManagerV2 : MonoBehaviour
 {
     [SerializeField, Header("Settings")] private int totalColumns = 3;
 
-    [SerializeField] private int maxNumberOfUnits = 5;
+    [SerializeField, Tooltip("ATTENTION, il faut mettre le même max que dans GridManager")]
+    private int maxNumberOfUnits = 4;
 
     [SerializeField, Tooltip("Temps de décision minimum pour envoyer l'escouade")]
     private float minDecisionTimeToDeployment = 0.1f;
@@ -223,7 +224,7 @@ public class AiManagerV2 : MonoBehaviour
 
     private bool ColumnIsRevealed(int columnIndex)
     {
-        bool isRevealed =effectManager && effectManager.IsColumnRevealed(columnIndex);
+        bool isRevealed = effectManager && effectManager.IsColumnRevealed(columnIndex);
 
         if (!isRevealed)
         {
@@ -327,11 +328,6 @@ public class AiManagerV2 : MonoBehaviour
 
         for (int i = 0; i < totalColumns; i++)
         {
-            if (gridManager.UnitsInCol(SwitchColumn(i), true) >= maxNumberOfUnits)
-            {
-                columnsWeight[i] = 0;
-            }
-
             if (columnsWeight[i] > biggestWeight)
             {
                 biggestWeight = columnsWeight[i];
@@ -426,14 +422,20 @@ public class AiManagerV2 : MonoBehaviour
     private IEnumerator DeployRandomUnitsFromPattern(DeckPattern pattern)
     {
         List<PatternUnit> temporaryUnits = new List<PatternUnit>(pattern.unitsInPattern);
+
+        int test = gridManager.UnitsInCol(choosenColumn, true);
+
         while (temporaryUnits.Count > 0)
         {
+            if (test >= maxNumberOfUnits)
+            {
+                break;
+            }
+
             PatternUnit randomUnit = ChooseRandomUnitFromTemporaryList(temporaryUnits);
             if (randomUnit != null)
             {
-                yield return
-                    new WaitUntil(() =>
-                        randomUnit.unit.cost <= inkManager.enemyInk);
+                yield return new WaitUntil(() => randomUnit.unit.cost <= inkManager.enemyInk);
                 DeployUnit(randomUnit.unit, randomUnit.position);
                 temporaryUnits.Remove(randomUnit);
                 yield return new WaitForSeconds(0.3f);
@@ -443,6 +445,7 @@ public class AiManagerV2 : MonoBehaviour
                 yield break;
             }
         }
+
         yield return new WaitForSeconds(decisionTimeToDeployment);
         SendSquadInColumn();
         yield return new WaitForSeconds(decisionTimeToChooseNewColumn);
