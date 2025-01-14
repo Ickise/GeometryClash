@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ef9e7b33abf62bb4684cb7ace85c09e0, type: 3}
-  m_Name: BalancedProfile 1
+  m_Name: DDefensiveProfile 1
   m_EditorClassIdentifier: 
-  aiDeckProfile: {fileID: 11400000, guid: 5087886eed1993d499c30e43e4b73e62, type: 2}
+  aiDeckProfile: {fileID: 11400000, guid: 06aa2d6fefa3bd04d929671683cc4e9f, type: 2}
   aiLeaguePointProfile: 0
-  aiNameProfile: Balanced
+  aiNameProfile: Defensive
   possibleNames: "Username List  ellined \u03BD\u03B9\u03BA \u03C4\u03B1 \u03BC\u03B5\u03C1
     oofie_moment 4rtem1s 0hRxksi ausm Fyxle l6yn sethx Kyizl fortnitelover543 myje 
     Mxodz dormiindo  FraiseTaille b23B2NQ1p3k21W5n skw0u1z1 pAINK terrakid noKap
@@ -50,14 +50,14 @@ MonoBehaviour:
   currentLogo: {fileID: 0}
   level: 2
   rank: 2
-  aiBehaviorProfile: 0
-  aIWallLifeModifier: 20
-  playerWallLifeModifier: 20
-  enemyInColumnModifier: 15
-  conditionalEffectUncompleteModifier: 15
+  aiBehaviorProfile: 2
+  aIWallLifeModifier: 30
+  playerWallLifeModifier: 10
+  enemyInColumnModifier: 20
+  conditionalEffectUncompleteModifier: 10
   aIConditionalEffectCompleteModifier: 10
-  playerConditionalEffectCompleteModifier: 10
+  playerConditionalEffectCompleteModifier: 5
   minProximityThreatModifier: 1
-  maxProximityThreatModifier: 25
+  maxProximityThreatModifier: 30
   playerUnitMultiplicatorModifier: 0
   aiUnitMultiplicatorModifier: 0

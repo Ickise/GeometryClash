@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef9e7b33abf62bb4684cb7ace85c09e0, type: 3}
+  m_Name: SBalancedProfile
+  m_EditorClassIdentifier: 
+  aiDeckProfile: {fileID: 11400000, guid: 509fb1aa3cb6bae489ad1a4e0951d190, type: 2}
+  aiLeaguePointProfile: 0
+  aiNameProfile: Balanced
+  possibleNames: "Username List  ellined \u03BD\u03B9\u03BA \u03C4\u03B1 \u03BC\u03B5\u03C1
+    oofie_moment 4rtem1s 0hRxksi ausm Fyxle l6yn sethx Kyizl fortnitelover543 myje 
+    Mxodz dormiindo  FraiseTaille b23B2NQ1p3k21W5n skw0u1z1 pAINK terrakid noKap
+    Maglo Jdisli pudleF TimeBomb7 CaitVi4Life BillyEyelash Aximem123 BIMCOLAS EGO.mp4
+    Fiction4lF4tes Internetgurl YOJca leylay666 RUB1K4 SKZ_lover notTGR John.Doe
+    Charlie.C Yan_DPR KenMoss RealXCXCharly DavidDmn 2Lipa MorganA MarinaandtheGems
+    TYDEE0213546879 Ru5tSh4dOw5 6feet_ WoodHymn NomaeMo Kevin.Sky SSERAFIM.txt TheDevice+Flo
+    R1ez0h MillerM1999 xX_EverBright_Xx HFHW Saint_Hotel KenyaG sTRANGLER imbatman
+    nottherealAngel Half_Dead666 O.Rodrigo __5SoS__ TheLukaCase piktureDrag0ns 4l4n_runner
+    Grnl.Julien IneffableHusbands C4LC1FER unknown8568455 xryjkhkxtr TheReehanah
+    Vitalis2004 TheOGCrowley Sp1deyP0wers little_thief MerryNewtmas N0B0DY TheAtlas
+    le_comte_de_menthe_et_cristaux Tony_Stark_93 Kris:3 KennyS S1mple nicodorsSTP
+    Ryujin Typhoneur LevalDeFysik SigmaBoi "
+  currentName: 
+  possiblesLogo:
+  - {fileID: 21300000, guid: 870007e4ad94dd34995a7fbc4e48ccf7, type: 3}
+  - {fileID: 21300000, guid: 3adf8d5d6955a1b468004fb6c75f12f6, type: 3}
+  - {fileID: 21300000, guid: e0f62f774bd38ce468ecd628af250713, type: 3}
+  - {fileID: 21300000, guid: fc730dd09f281c047b4da1ee51aad3c5, type: 3}
+  - {fileID: 21300000, guid: 3b30d9d4c45a0f440a98f94130e39945, type: 3}
+  - {fileID: 21300000, guid: bc21c84e83255f247a7e2f13e0a5cc81, type: 3}
+  - {fileID: 21300000, guid: e9952c12f3762c84f8321512208e6ece, type: 3}
+  - {fileID: 21300000, guid: 885e8110926ff21469a17901e83bf08a, type: 3}
+  - {fileID: 21300000, guid: 3faf015106e1895468ca74dd94f4fb00, type: 3}
+  - {fileID: 21300000, guid: 71d60f88cd447f1449814077fcfaa542, type: 3}
+  - {fileID: 21300000, guid: 606dd049f29365c42ba8e25427ba5712, type: 3}
+  - {fileID: 21300000, guid: 44c71ef80b0457441bf26235f01df05e, type: 3}
+  - {fileID: 21300000, guid: 0978166530d749143b9226ea51ae4495, type: 3}
+  - {fileID: 21300000, guid: bdaeeb1fb093b614ab91c17e5e592db9, type: 3}
+  - {fileID: 21300000, guid: f03ab3ca7aaa4114cb4603e58db04f61, type: 3}
+  - {fileID: 21300000, guid: 7ae3e1a669e1a744ebd25c0325d07551, type: 3}
+  - {fileID: 21300000, guid: 8b2367edec4f4b442879e521513b9f23, type: 3}
+  currentLogo: {fileID: 0}
+  level: 2
+  rank: 2
+  aiBehaviorProfile: 0
+  aIWallLifeModifier: 20
+  playerWallLifeModifier: 20
+  enemyInColumnModifier: 15
+  conditionalEffectUncompleteModifier: 15
+  aIConditionalEffectCompleteModifier: 10
+  playerConditionalEffectCompleteModifier: 10
+  minProximityThreatModifier: 1
+  maxProximityThreatModifier: 25
+  playerUnitMultiplicatorModifier: 0
+  aiUnitMultiplicatorModifier: 0
