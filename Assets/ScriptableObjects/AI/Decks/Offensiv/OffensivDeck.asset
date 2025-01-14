@@ -16,71 +16,71 @@ MonoBehaviour:
   patterns:
   - patternName: 0-10
     unitsInPattern:
-    - unit: {fileID: 11400000, guid: 5c1bb3b2396697845a7df8c411479baf, type: 2}
+    - unit: {fileID: 11400000, guid: 899bbf35ec268054e828b430b54fa6d8, type: 2}
       position: {x: 0, y: 0}
     weightRange: {x: 0, y: 10}
   - patternName: 11-20
     unitsInPattern:
-    - unit: {fileID: 11400000, guid: d9bbe0ba87ff6ed4d98d9a080d5e44de, type: 2}
+    - unit: {fileID: 11400000, guid: 04f783f89a8e2084cb443dea67d5a038, type: 2}
       position: {x: 0, y: 0}
-    - unit: {fileID: 11400000, guid: d9bbe0ba87ff6ed4d98d9a080d5e44de, type: 2}
+    - unit: {fileID: 11400000, guid: b41a2dd48515dc64d950bac26c3ab2b0, type: 2}
       position: {x: 1, y: 0}
     weightRange: {x: 11, y: 20}
   - patternName: 21-30
     unitsInPattern:
-    - unit: {fileID: 11400000, guid: b53de9a16ea7d6d458de2baa010e599b, type: 2}
-      position: {x: 1, y: 1}
-    - unit: {fileID: 11400000, guid: d9bbe0ba87ff6ed4d98d9a080d5e44de, type: 2}
+    - unit: {fileID: 11400000, guid: b41a2dd48515dc64d950bac26c3ab2b0, type: 2}
+      position: {x: 1, y: 0}
+    - unit: {fileID: 11400000, guid: 04f783f89a8e2084cb443dea67d5a038, type: 2}
       position: {x: 0, y: 0}
     - unit: {fileID: 11400000, guid: f982738a2ad19154e9f5ae56695ad89e, type: 2}
-      position: {x: 1, y: 0}
+      position: {x: 1, y: 1}
     weightRange: {x: 21, y: 30}
   - patternName: 31-40
     unitsInPattern:
-    - unit: {fileID: 11400000, guid: b53de9a16ea7d6d458de2baa010e599b, type: 2}
+    - unit: {fileID: 11400000, guid: 899bbf35ec268054e828b430b54fa6d8, type: 2}
       position: {x: 0, y: 0}
-    - unit: {fileID: 11400000, guid: 9041b2c17253a7646af1af2a81be35e4, type: 2}
+    - unit: {fileID: 11400000, guid: 899bbf35ec268054e828b430b54fa6d8, type: 2}
       position: {x: 1, y: 0}
     weightRange: {x: 31, y: 40}
   - patternName: 41-50
     unitsInPattern:
-    - unit: {fileID: 11400000, guid: b53de9a16ea7d6d458de2baa010e599b, type: 2}
-      position: {x: 0, y: 1}
-    - unit: {fileID: 11400000, guid: 20e2d3adabcf130418d4c0f5b17b1f2c, type: 2}
+    - unit: {fileID: 11400000, guid: b41a2dd48515dc64d950bac26c3ab2b0, type: 2}
       position: {x: 0, y: 0}
     - unit: {fileID: 11400000, guid: 20e2d3adabcf130418d4c0f5b17b1f2c, type: 2}
+      position: {x: 0, y: 1}
+    - unit: {fileID: 11400000, guid: 04f783f89a8e2084cb443dea67d5a038, type: 2}
       position: {x: 1, y: 0}
     weightRange: {x: 41, y: 50}
   - patternName: 51-60
     unitsInPattern:
-    - unit: {fileID: 11400000, guid: 9041b2c17253a7646af1af2a81be35e4, type: 2}
+    - unit: {fileID: 11400000, guid: f982738a2ad19154e9f5ae56695ad89e, type: 2}
       position: {x: 0, y: 1}
-    - unit: {fileID: 11400000, guid: e72b79175edb11441ab714193cdb6d08, type: 2}
+    - unit: {fileID: 11400000, guid: f982738a2ad19154e9f5ae56695ad89e, type: 2}
       position: {x: 1, y: 1}
     - unit: {fileID: 11400000, guid: 04f783f89a8e2084cb443dea67d5a038, type: 2}
       position: {x: 0, y: 0}
-    - unit: {fileID: 11400000, guid: 9041b2c17253a7646af1af2a81be35e4, type: 2}
+    - unit: {fileID: 11400000, guid: 04f783f89a8e2084cb443dea67d5a038, type: 2}
       position: {x: 1, y: 0}
     weightRange: {x: 51, y: 60}
   - patternName: 61-70
     unitsInPattern:
-    - unit: {fileID: 11400000, guid: d6cd38f6572ce444981ad3a0c1b8aa2d, type: 2}
+    - unit: {fileID: 11400000, guid: f982738a2ad19154e9f5ae56695ad89e, type: 2}
       position: {x: 0, y: 1}
-    - unit: {fileID: 11400000, guid: d6cd38f6572ce444981ad3a0c1b8aa2d, type: 2}
+    - unit: {fileID: 11400000, guid: f982738a2ad19154e9f5ae56695ad89e, type: 2}
       position: {x: 1, y: 1}
-    - unit: {fileID: 11400000, guid: b53de9a16ea7d6d458de2baa010e599b, type: 2}
+    - unit: {fileID: 11400000, guid: 899bbf35ec268054e828b430b54fa6d8, type: 2}
       position: {x: 0, y: 0}
-    - unit: {fileID: 11400000, guid: b53de9a16ea7d6d458de2baa010e599b, type: 2}
+    - unit: {fileID: 11400000, guid: 04f783f89a8e2084cb443dea67d5a038, type: 2}
       position: {x: 1, y: 0}
     weightRange: {x: 61, y: 70}
   - patternName: 71-80
     unitsInPattern:
-    - unit: {fileID: 11400000, guid: 04f783f89a8e2084cb443dea67d5a038, type: 2}
+    - unit: {fileID: 11400000, guid: 20e2d3adabcf130418d4c0f5b17b1f2c, type: 2}
       position: {x: 1, y: 1}
-    - unit: {fileID: 11400000, guid: 04f783f89a8e2084cb443dea67d5a038, type: 2}
+    - unit: {fileID: 11400000, guid: f982738a2ad19154e9f5ae56695ad89e, type: 2}
       position: {x: 0, y: 1}
-    - unit: {fileID: 11400000, guid: b53de9a16ea7d6d458de2baa010e599b, type: 2}
+    - unit: {fileID: 11400000, guid: 899bbf35ec268054e828b430b54fa6d8, type: 2}
       position: {x: 0, y: 0}
-    - unit: {fileID: 11400000, guid: 2a27341e273328c4497d0ec29fa54efa, type: 2}
+    - unit: {fileID: 11400000, guid: 899bbf35ec268054e828b430b54fa6d8, type: 2}
       position: {x: 1, y: 0}
     weightRange: {x: 71, y: 80}
