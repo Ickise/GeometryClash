@@ -51,7 +51,6 @@ public class ChooseAiProfile : ScriptableObject
 
             if (currentProbability > randomNumber)
             {
-                Debug.Log($"Le profile choisit pour cette partie est {drop.aiProfileData.aiNameProfile}");
 
                 return drop.aiProfileData;
             }
@@ -64,8 +63,6 @@ public class ChooseAiProfile : ScriptableObject
     {
         if (selectedProfile == null)
         {
-            Debug.LogError(
-                "Le profil de l'IA n'a pas été initialisé, il faut faire InitializeAiProfile() avant GetDeck()");
             return null;
         }
 

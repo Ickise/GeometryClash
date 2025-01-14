@@ -282,7 +282,8 @@ public class GridManager : MonoBehaviour
     bool CanBePlacedHere(Vector3 posToCheck, bool isPlayer)
     {
         var noStuckUnit = false;
-        var notLimited = false;
+        var notLimited = true;
+        /*
         if (isPlayer)
         {
             noStuckUnit = posToCheck.x < 0.5f ? playerTileMap.GetComponent<PoseCase>().left.Any(x => x.sent) :
@@ -299,7 +300,7 @@ public class GridManager : MonoBehaviour
             notLimited = posToCheck.x < 0.5f ? iaUnitLeft.Count < unitMax :
                 posToCheck.x is < 0.5f and < 3 ? iaUnitMiddle.Count < unitMax : iaUnitRight.Count < unitMax;
         }
-
+*/
         var correctCase = !(left.Find(x => x.transform.position == posToCheck) ||
                             middle.Find(x => x.transform.position == posToCheck) ||
                             right.Find(x => x.transform.position == posToCheck));
