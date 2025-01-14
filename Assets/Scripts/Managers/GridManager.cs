@@ -48,7 +48,8 @@ public class GridManager : MonoBehaviour
     private IEffect middleEffect;
     private IEffect rightEffect;
 
-    private int unitMax = 4;
+    private int unitMax = 6;
+    private int unitMaxCol = 8;
 
     [SerializeField] private List<Line> lines;
 
@@ -79,6 +80,17 @@ public class GridManager : MonoBehaviour
             Column.left => isEnemy ? iaUnitLeft.Count : playerUnitLeft.Count,
             Column.middle => isEnemy ? iaUnitMiddle.Count : playerUnitMiddle.Count,
             Column.right => isEnemy ? iaUnitRight.Count : playerUnitRight.Count,
+            _ => throw new ArgumentOutOfRangeException(nameof(column), column, null)
+        };
+    }
+
+    public int AllUnitsInCol(Column column)
+    {
+        return column switch
+        {
+            Column.left =>  iaUnitLeft.Count + playerUnitLeft.Count,
+            Column.middle => iaUnitMiddle.Count + playerUnitMiddle.Count,
+            Column.right => iaUnitRight.Count + playerUnitRight.Count,
             _ => throw new ArgumentOutOfRangeException(nameof(column), column, null)
         };
     }
@@ -294,29 +306,22 @@ public class GridManager : MonoBehaviour
     {
         var noStuckUnit = false;
         var notLimited = true;
-        /*
+        var col = (posToCheck.x < 0.5f ? Column.left : posToCheck.x is < 0.5f and < 3 ? Column.middle : Column.right);
         if (isPlayer)
         {
-            noStuckUnit = posToCheck.x < 0.5f ? playerTileMap.GetComponent<PoseCase>().left.Any(x => x.sent) :
-                posToCheck.x is < 0.5f and < 3 ? playerTileMap.GetComponent<PoseCase>().middle.Any(x => x.sent) :
-                playerTileMap.GetComponent<PoseCase>().right.Any(x => x.sent);
-            notLimited = posToCheck.x < 0.5f ? playerUnitLeft.Count < unitMax :
-                posToCheck.x is < 0.5f and < 3 ? playerUnitMiddle.Count < unitMax : playerUnitRight.Count < unitMax;
+            //noStuckUnit = posToCheck.x < 0.5f ? playerTileMap.GetComponent<PoseCase>().left.Any(x => x.sent) : posToCheck.x is < 0.5f and < 3 ? playerTileMap.GetComponent<PoseCase>().middle.Any(x => x.sent) : playerTileMap.GetComponent<PoseCase>().right.Any(x => x.sent);
+            notLimited = posToCheck.x < 0.5f ? playerUnitLeft.Count < unitMax : posToCheck.x is < 0.5f and < 3 ? playerUnitMiddle.Count < unitMax : playerUnitRight.Count < unitMax;
         }
         else
         {
-            noStuckUnit = posToCheck.x < 0.5f ? enemyTileMap.GetComponent<PoseCase>().left.Any(x => x.sent) :
-                posToCheck.x is < 0.5f and < 3 ? enemyTileMap.GetComponent<PoseCase>().middle.Any(x => x.sent) :
-                enemyTileMap.GetComponent<PoseCase>().right.Any(x => x.sent);
-            notLimited = posToCheck.x < 0.5f ? iaUnitLeft.Count < unitMax :
-                posToCheck.x is < 0.5f and < 3 ? iaUnitMiddle.Count < unitMax : iaUnitRight.Count < unitMax;
+            //noStuckUnit = posToCheck.x < 0.5f ? enemyTileMap.GetComponent<PoseCase>().left.Any(x => x.sent) : posToCheck.x is < 0.5f and < 3 ? enemyTileMap.GetComponent<PoseCase>().middle.Any(x => x.sent) : enemyTileMap.GetComponent<PoseCase>().right.Any(x => x.sent);
+            notLimited = posToCheck.x < 0.5f ? iaUnitLeft.Count < unitMax : posToCheck.x is < 0.5f and < 3 ? iaUnitMiddle.Count < unitMax : iaUnitRight.Count < unitMax;
         }
-*/
         var correctCase = !(left.Find(x => x.transform.position == posToCheck) ||
                             middle.Find(x => x.transform.position == posToCheck) ||
                             right.Find(x => x.transform.position == posToCheck));
-        return correctCase && !noStuckUnit && notLimited;
-    }
+        return correctCase && !noStuckUnit && notLimited &&(AllUnitsInCol(col) < unitMaxCol );
+    } 
 
 
     public void Spawning(UnitScriptable unit, bool isPlayer = true, Vector2 position = default)
