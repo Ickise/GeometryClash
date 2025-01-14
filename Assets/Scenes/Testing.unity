@@ -2038,6 +2038,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerTileMap: {fileID: 1106570832}
   enemyTileMap: {fileID: 169047012}
+  inkUi: {fileID: 0}
   currentTile: {x: 0, y: 0, z: 0}
   previousMousePos: {x: 0, y: 0}
   highLight: {fileID: 6421327242677721126, guid: 6cf34030bd9c86446b5e505e472fa3d1, type: 3}
@@ -2060,6 +2061,9 @@ MonoBehaviour:
   IAleft: []
   IAmiddle: []
   IAright: []
+  zonePlayerLeft: {fileID: 0}
+  zonePlayerMiddle: {fileID: 0}
+  zonePlayerRight: {fileID: 0}
   lines:
   - {fileID: 0}
   - {fileID: 0}
@@ -8639,7 +8643,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1942633304}
-  - component: {fileID: 1942633303}
   m_Layer: 0
   m_Name: EventManager
   m_TagString: Untagged
@@ -8647,18 +8650,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1942633303
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1942633302}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5d96eeb2dfbb443489efcfe3a5e0e97f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!4 &1942633304
 Transform:
   m_ObjectHideFlags: 0

@@ -314,7 +314,7 @@ public class GridManager : MonoBehaviour
                             right.Find(x => x.transform.position == posToCheck));
         bool zone = col == Column.left ? zonePlayerLeft.activeSelf :
             col == Column.middle ? zonePlayerMiddle.activeSelf : zonePlayerRight.activeSelf;
-        return correctCase &&  (!_isPlayer || !zone);
+        return (correctCase && (!_isPlayer || !zone) || !EffectManager.instance);
     }
 
 
