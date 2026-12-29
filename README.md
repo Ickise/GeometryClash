@@ -2,6 +2,7 @@
 
 Mobile lane battler prototype: build a deck, spend ink to send units down three lanes and break the opponent's walls.
 
+<!-- Need to add gif or screen -->
 <p align="center"><img src="Visuals/Gameplay.gif" width="392" alt="Geometry Clash gameplay: placing units, then sending them down a lane"></p>
 
 Team project made in Unity at Rubika, October 2024 to January 2025.
