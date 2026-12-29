@@ -2,9 +2,6 @@
 
 Mobile lane battler prototype: build a deck, spend ink to send units down three lanes and break the opponent's walls.
 
-<!-- Need to add gif or screen -->
-<p align="center"><img src="Visuals/Gameplay.gif" width="392" alt="Geometry Clash gameplay: placing units, then sending them down a lane"></p>
-
 Team project made in Unity at Rubika, October 2024 to January 2025.
 
 ## Team
@@ -13,8 +10,8 @@ Team project made in Unity at Rubika, October 2024 to January 2025.
 - **Nicolas Burns Garrido (Nicolas-Burns-Garrido):** AI balancing, game balancing and game design
 - **Pierre-Antoine Chalaron (PierreAC29):** AI balancing, economy design and game design
 - **Eliot Denue (Unielde):** AI design, game design and UI design
-- **Pix Farin (IdkHowButHereIAm):** gameplay programming, tool programming, UI desing and UI programming (grid, units, deck, card collection, shop and menus)
-- **Enzo Dufour:** AI programming, gampelay programming and tool programming (opponent AI and its design tools, lane effects, ink system and first version of the menus)
+- **Pix Farin (IdkHowButHereIAm):** gameplay programming, tool programming, UI design and UI programming (grid, units, deck, card collection, shop and menus)
+- **Enzo Dufour:** AI programming, gameplay programming and tool programming (opponent AI and its design tools, lane effects, ink system and first version of the menus)
 
 ## Opponent AI, lane effects and ink (Enzo Dufour)
 
